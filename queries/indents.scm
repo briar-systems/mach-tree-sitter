@@ -11,6 +11,7 @@
   (initializer_list)
   (parameter_list)
   (argument_list)
+  (asm_statement)
 ] @indent
 
 ; Dedent on closing brackets
