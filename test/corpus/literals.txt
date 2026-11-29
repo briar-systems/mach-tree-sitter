@@ -9,7 +9,8 @@ val x: i64 = 42;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -23,7 +24,8 @@ val x: i64 = 0;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -37,7 +39,8 @@ val x: i64 = 1_000_000;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -51,7 +54,8 @@ val x: i64 = 0xFF;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -65,7 +69,8 @@ val x: i64 = 0XAB;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -79,7 +84,8 @@ val x: i64 = 0xFF_FF;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -93,7 +99,8 @@ val x: i64 = 0b1010;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -107,7 +114,8 @@ val x: i64 = 0B1100;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -121,7 +129,8 @@ val x: i64 = 0b1111_0000;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -135,7 +144,8 @@ val x: i64 = 0o77;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -149,7 +159,8 @@ val x: i64 = 0O77;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -163,7 +174,8 @@ val x: i64 = 42i64;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -177,7 +189,8 @@ val x: u8 = 255u8;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -191,7 +204,8 @@ val x: u32 = 100u32;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -205,7 +219,8 @@ val x: i8 = 127i8;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -219,7 +234,8 @@ val x: u32 = 0xFFu32;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -233,7 +249,8 @@ val x: u8 = 0b1010u8;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -247,7 +264,8 @@ val x: i32 = 0o77i32;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -261,7 +279,8 @@ val x: f64 = 3.14;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal)))
 
 ================================================================================
@@ -275,7 +294,8 @@ val x: f64 = 0.0;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal)))
 
 ================================================================================
@@ -289,7 +309,8 @@ val x: f64 = 1_000.5_0;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal)))
 
 ================================================================================
@@ -303,7 +324,8 @@ val x: f64 = 3.5f64;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal)))
 
 ================================================================================
@@ -317,7 +339,8 @@ val x: f32 = 1.0f32;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal)))
 
 ================================================================================
@@ -331,7 +354,8 @@ val x: f64 = 1.5e10;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal)))
 
 ================================================================================
@@ -345,7 +369,8 @@ val x: f64 = 1.5E10;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal)))
 
 ================================================================================
@@ -359,7 +384,8 @@ val x: f64 = 1.5e-3;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal)))
 
 ================================================================================
@@ -373,7 +399,8 @@ val x: f64 = 2.0E+5;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal)))
 
 ================================================================================
@@ -387,7 +414,8 @@ val x: f64 = 1.0e2f64;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal)))
 
 ================================================================================
@@ -401,7 +429,8 @@ val c: u8 = 'a';
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (char_literal)))
 
 ================================================================================
@@ -415,7 +444,8 @@ val c: u8 = '0';
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (char_literal)))
 
 ================================================================================
@@ -429,7 +459,8 @@ val c: u8 = '\n';
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (char_literal)))
 
 ================================================================================
@@ -443,7 +474,8 @@ val c: u8 = '\t';
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (char_literal)))
 
 ================================================================================
@@ -457,7 +489,8 @@ val c: u8 = '\\';
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (char_literal)))
 
 ================================================================================
@@ -471,7 +504,8 @@ val c: u8 = '\'';
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (char_literal)))
 
 ================================================================================
@@ -485,7 +519,8 @@ val c: u8 = '\0';
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (char_literal)))
 
 ================================================================================
@@ -499,7 +534,8 @@ val c: u8 = '\r';
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (char_literal)))
 
 ================================================================================
@@ -513,7 +549,8 @@ val c: u8 = '\x41';
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (char_literal)))
 
 ================================================================================
@@ -617,7 +654,8 @@ val p: ptr = nil;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (nil_literal)))
 
 ================================================================================
@@ -633,7 +671,8 @@ val x: i64 = 1;
   (comment)
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -647,7 +686,8 @@ val x: i64 = 1; # trailing comment
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal))
   (comment))
 
@@ -664,13 +704,15 @@ val r: res[u32, Fail] = res[u32, Fail].ok{42};
     name: (identifier)
     type: (generic_type
       name: (identifier)
-      (primitive_type)
+      (type_identifier
+        (identifier))
       (type_identifier
         (identifier)))
     value: (tag_literal
       type: (generic_type
         name: (identifier)
-        (primitive_type)
+        (type_identifier
+          (identifier))
         (type_identifier
           (identifier)))
       case: (identifier)
@@ -720,7 +762,8 @@ fun f() { ret std.res[u32, Fail].err{failure}; }
             name: (type_identifier
               (identifier)
               (identifier))
-            (primitive_type)
+            (type_identifier
+              (identifier))
             (type_identifier
               (identifier)))
           case: (identifier)
@@ -781,15 +824,18 @@ val c: u64 = 7u64;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal))
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (float_literal))
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -809,45 +855,58 @@ val e: u64 = $type_id(*Point);
     name: (identifier)
     type: (type_identifier
       (identifier))
-    value: (comptime_expression
-      name: (identifier)
-      type: (pointer_type
-        (type_identifier
-          (identifier)))))
+    value: (call_expression
+      function: (comptime_identifier
+        name: (identifier))
+      arguments: (argument_list
+        type: (pointer_type
+          (type_identifier
+            (identifier))))))
   (value_declaration
     name: (identifier)
     type: (type_identifier
       (identifier))
-    value: (comptime_expression
-      name: (identifier)
-      type: (array_type
-        size: (integer_literal)
-        element: (primitive_type))))
+    value: (call_expression
+      function: (comptime_identifier
+        name: (identifier))
+      arguments: (argument_list
+        type: (array_type
+          size: (integer_literal)
+          element: (type_identifier
+            (identifier))))))
   (value_declaration
     name: (identifier)
     type: (type_identifier
       (identifier))
-    value: (comptime_expression
-      name: (identifier)
-      type: (secret_type
-        type: (primitive_type))))
+    value: (call_expression
+      function: (comptime_identifier
+        name: (identifier))
+      arguments: (argument_list
+        type: (secret_type
+          type: (type_identifier
+            (identifier))))))
   (value_declaration
     name: (identifier)
     type: (type_identifier
       (identifier))
-    value: (comptime_expression
-      name: (identifier)
-      type: (type_identifier
-        (identifier))
-      (identifier)))
+    value: (call_expression
+      function: (comptime_identifier
+        name: (identifier))
+      arguments: (argument_list
+        type: (type_identifier
+          (identifier))
+        (identifier))))
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
-    value: (comptime_expression
-      name: (identifier)
-      type: (pointer_type
-        (type_identifier
-          (identifier))))))
+    type: (type_identifier
+      (identifier))
+    value: (call_expression
+      function: (comptime_identifier
+        name: (identifier))
+      arguments: (argument_list
+        type: (pointer_type
+          (type_identifier
+            (identifier)))))))
 
 ================================================================================
 comptime: numeric shape predicates take a type operand
@@ -865,33 +924,43 @@ val d: bool = $is_float(f32);
     name: (identifier)
     type: (type_identifier
       (identifier))
-    value: (comptime_expression
-      name: (identifier)
-      type: (pointer_type
-        (type_identifier
-          (identifier)))))
+    value: (call_expression
+      function: (comptime_identifier
+        name: (identifier))
+      arguments: (argument_list
+        type: (pointer_type
+          (type_identifier
+            (identifier))))))
   (value_declaration
     name: (identifier)
     type: (type_identifier
       (identifier))
-    value: (comptime_expression
-      name: (identifier)
-      type: (secret_type
-        type: (primitive_type))))
+    value: (call_expression
+      function: (comptime_identifier
+        name: (identifier))
+      arguments: (argument_list
+        type: (secret_type
+          type: (type_identifier
+            (identifier))))))
   (value_declaration
     name: (identifier)
     type: (type_identifier
       (identifier))
-    value: (comptime_expression
-      name: (identifier)
-      type: (array_type
-        size: (integer_literal)
-        element: (type_identifier
-          (identifier)))))
+    value: (call_expression
+      function: (comptime_identifier
+        name: (identifier))
+      arguments: (argument_list
+        type: (array_type
+          size: (integer_literal)
+          element: (type_identifier
+            (identifier))))))
   (value_declaration
     name: (identifier)
     type: (type_identifier
       (identifier))
-    value: (comptime_expression
-      name: (identifier)
-      type: (primitive_type))))
+    value: (call_expression
+      function: (comptime_identifier
+        name: (identifier))
+      arguments: (argument_list
+        type: (type_identifier
+          (identifier))))))

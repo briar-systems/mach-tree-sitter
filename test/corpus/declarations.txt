@@ -84,7 +84,8 @@ val CONSTANT: i64 = 42;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -99,7 +100,8 @@ val p: *u8 = nil;
   (value_declaration
     name: (identifier)
     type: (pointer_type
-      (primitive_type))
+      (type_identifier
+        (identifier)))
     value: (nil_literal)))
 
 ================================================================================
@@ -113,7 +115,8 @@ var x: i64;
 (source_file
   (variable_declaration
     name: (identifier)
-    type: (primitive_type)))
+    type: (type_identifier
+      (identifier))))
 
 ================================================================================
 var: with initializer
@@ -126,34 +129,29 @@ var x: i64 = 10;
 (source_file
   (variable_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
-val: inferred type
+val: a binding without a type is refused
+:error
 ================================================================================
 
 val n = 42;
 
 --------------------------------------------------------------------------------
 
-(source_file
-  (value_declaration
-    name: (identifier)
-    value: (integer_literal)))
 
 ================================================================================
-var: inferred type
+var: a binding without a type is refused
+:error
 ================================================================================
 
 var n = 42;
 
 --------------------------------------------------------------------------------
 
-(source_file
-  (variable_declaration
-    name: (identifier)
-    value: (integer_literal)))
 
 ================================================================================
 def: type alias for primitive
@@ -166,7 +164,8 @@ def Age: i64;
 (source_file
   (type_alias_declaration
     name: (identifier)
-    type: (primitive_type)))
+    type: (type_identifier
+      (identifier))))
 
 ================================================================================
 def: bodyless handle and abi types
@@ -210,7 +209,8 @@ def Ptr: ptr;
 (source_file
   (type_alias_declaration
     name: (identifier)
-    type: (primitive_type)))
+    type: (type_identifier
+      (identifier))))
 
 ================================================================================
 def: type alias for anonymous record
@@ -227,10 +227,12 @@ def IntPair: rec { a: i64; b: i64; };
       (field_declaration_list
         (field_declaration
           name: (identifier)
-          type: (primitive_type))
+          type: (type_identifier
+            (identifier)))
         (field_declaration
           name: (identifier)
-          type: (primitive_type))))))
+          type: (type_identifier
+            (identifier)))))))
 
 ================================================================================
 rec: simple record
@@ -249,10 +251,12 @@ rec Point {
     (field_declaration_list
       (field_declaration
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (field_declaration
         name: (identifier)
-        type: (primitive_type)))))
+        type: (type_identifier
+          (identifier))))))
 
 ================================================================================
 rec: generic record single param
@@ -323,7 +327,8 @@ rec Outer {
           (identifier)))
       (field_declaration
         name: (identifier)
-        type: (primitive_type)))))
+        type: (type_identifier
+          (identifier))))))
 
 ================================================================================
 uni: simple union
@@ -342,10 +347,12 @@ uni IntOrFloat {
     (field_declaration_list
       (field_declaration
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (field_declaration
         name: (identifier)
-        type: (primitive_type)))))
+        type: (type_identifier
+          (identifier))))))
 
 ================================================================================
 uni: union with array field
@@ -364,12 +371,14 @@ uni WordBytes {
     (field_declaration_list
       (field_declaration
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (field_declaration
         name: (identifier)
         type: (array_type
           size: (integer_literal)
-          element: (primitive_type))))))
+          element: (type_identifier
+            (identifier)))))))
 
 ================================================================================
 fun: simple function
@@ -387,11 +396,14 @@ fun add(a: i64, b: i64) i64 {
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (parameter
         name: (identifier)
-        type: (primitive_type)))
-    return_type: (primitive_type)
+        type: (type_identifier
+          (identifier))))
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (binary_expression
@@ -455,9 +467,11 @@ fun sum(count: i64, ...) i64 {
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (variadic_parameter))
-    return_type: (primitive_type)
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (integer_literal)))))
@@ -478,11 +492,14 @@ fun make($N: u32, x: u32) u32 {
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (parameter
         name: (identifier)
-        type: (primitive_type)))
-    return_type: (primitive_type)
+        type: (type_identifier
+          (identifier))))
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (identifier)))))
@@ -503,8 +520,10 @@ ext fun puts(s: *u8) i32;
       (parameter
         name: (identifier)
         type: (pointer_type
-          (primitive_type))))
-    return_type: (primitive_type)))
+          (type_identifier
+            (identifier)))))
+    return_type: (type_identifier
+      (identifier))))
 
 ================================================================================
 test: simple test declaration
@@ -532,6 +551,8 @@ test "label" { }
 
 --------------------------------------------------------------------------------
 
+
+
 ================================================================================
 pub: public value
 ================================================================================
@@ -544,7 +565,8 @@ pub val CONSTANT: i64 = 42;
   (value_declaration
     (modifiers)
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -564,11 +586,14 @@ pub fun add(a: i64, b: i64) i64 {
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (parameter
         name: (identifier)
-        type: (primitive_type)))
-    return_type: (primitive_type)
+        type: (type_identifier
+          (identifier))))
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (binary_expression
@@ -593,10 +618,12 @@ pub rec Point {
     (field_declaration_list
       (field_declaration
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (field_declaration
         name: (identifier)
-        type: (primitive_type)))))
+        type: (type_identifier
+          (identifier))))))
 
 ================================================================================
 ext: extern function signature
@@ -613,15 +640,19 @@ ext fun write(fd: i32, buf: *u8, count: u64) i64;
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (parameter
         name: (identifier)
         type: (pointer_type
-          (primitive_type)))
+          (type_identifier
+            (identifier))))
       (parameter
         name: (identifier)
-        type: (primitive_type)))
-    return_type: (primitive_type)))
+        type: (type_identifier
+          (identifier))))
+    return_type: (type_identifier
+      (identifier))))
 
 ================================================================================
 pub ext: combined flags
@@ -638,9 +669,11 @@ pub ext fun malloc(size: u64) *u8;
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type)))
+        type: (type_identifier
+          (identifier))))
     return_type: (pointer_type
-      (primitive_type))))
+      (type_identifier
+        (identifier)))))
 
 ================================================================================
 multiple declarations in sequence
@@ -672,10 +705,12 @@ val PRIVATE_CONST: i64 = 123;
     (field_declaration_list
       (field_declaration
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (field_declaration
         name: (identifier)
-        type: (primitive_type))))
+        type: (type_identifier
+          (identifier)))))
   (function_declaration
     name: (identifier)
     (parameter_list
@@ -684,7 +719,8 @@ val PRIVATE_CONST: i64 = 123;
         type: (pointer_type
           (type_identifier
             (identifier)))))
-    return_type: (primitive_type)
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (binary_expression
@@ -696,7 +732,8 @@ val PRIVATE_CONST: i64 = 123;
             field: (identifier))))))
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -718,8 +755,10 @@ fun fast(x: i64) i64 {
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type)))
-    return_type: (primitive_type)
+        type: (type_identifier
+          (identifier))))
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (binary_expression
@@ -746,13 +785,16 @@ fun entry(argc: i64, argv: **u8) i64 {
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (parameter
         name: (identifier)
         type: (pointer_type
           (pointer_type
-            (primitive_type)))))
-    return_type: (primitive_type)
+            (type_identifier
+              (identifier))))))
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (integer_literal)))))
@@ -776,7 +818,8 @@ pub var g_lit64: u8 = 7;
       (string_literal))
     (modifiers)
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -792,13 +835,16 @@ pub var g_cmp: u8 = 9;
   (variable_declaration
     (decorator
       name: (identifier)
-      (comptime_expression
-        name: (identifier)
-        type: (type_identifier
-          (identifier))))
+      (call_expression
+        function: (comptime_identifier
+          name: (identifier))
+        arguments: (argument_list
+          type: (type_identifier
+            (identifier)))))
     (modifiers)
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (integer_literal)))
 
 ================================================================================
@@ -822,8 +868,10 @@ fun f_hot(x: i64) i64 { ret x + 1; }
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type)))
-    return_type: (primitive_type)
+        type: (type_identifier
+          (identifier))))
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (binary_expression
@@ -848,7 +896,8 @@ rec Over { a: u8; }
     (field_declaration_list
       (field_declaration
         name: (identifier)
-        type: (primitive_type)))))
+        type: (type_identifier
+          (identifier))))))
 
 ================================================================================
 decorator: ext function with library and symbol
@@ -872,12 +921,15 @@ ext fun wsa_startup(ver: u16, data: *u8) i32;
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (parameter
         name: (identifier)
         type: (pointer_type
-          (primitive_type))))
-    return_type: (primitive_type)))
+          (type_identifier
+            (identifier)))))
+    return_type: (type_identifier
+      (identifier))))
 
 ================================================================================
 fun: pack variadic parameter
@@ -895,7 +947,8 @@ fun sum(va: ...) i64 {
     (parameter_list
       (pack_parameter
         name: (identifier)))
-    return_type: (primitive_type)
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (integer_literal)))))
@@ -916,10 +969,12 @@ fun bias(base: i64, va: ...) i64 {
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (pack_parameter
         name: (identifier)))
-    return_type: (primitive_type)
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (identifier)))))
@@ -935,11 +990,12 @@ val ver: i64 = $project.version;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
-    value: (comptime_expression
-      (comptime_field_path
-        (identifier)
-        (identifier)))))
+    type: (type_identifier
+      (identifier))
+    value: (field_expression
+      object: (comptime_identifier
+        name: (identifier))
+      field: (identifier))))
 
 ================================================================================
 comptime: $bin.name root
@@ -952,11 +1008,12 @@ val name: i64 = $bin.name;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
-    value: (comptime_expression
-      (comptime_field_path
-        (identifier)
-        (identifier)))))
+    type: (type_identifier
+      (identifier))
+    value: (field_expression
+      object: (comptime_identifier
+        name: (identifier))
+      field: (identifier))))
 
 ================================================================================
 comptime: $mach.version path
@@ -969,29 +1026,32 @@ val v: i64 = $mach.version;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
-    value: (comptime_expression
-      (comptime_field_path
-        (identifier)
-        (identifier)))))
+    type: (type_identifier
+      (identifier))
+    value: (field_expression
+      object: (comptime_identifier
+        name: (identifier))
+      field: (identifier))))
 
 ================================================================================
-comptime: $mach.os.linux tag
+comptime: $mach.sys.linux tag
 ================================================================================
 
-val x: i64 = $mach.os.linux;
+val x: i64 = $mach.sys.linux;
 
 --------------------------------------------------------------------------------
 
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
-    value: (comptime_expression
-      (comptime_field_path
-        (identifier)
-        (identifier)
-        (identifier)))))
+    type: (type_identifier
+      (identifier))
+    value: (field_expression
+      object: (field_expression
+        object: (comptime_identifier
+          name: (identifier))
+        field: (identifier))
+      field: (identifier))))
 
 ================================================================================
 decorator: empty argument list
@@ -1011,22 +1071,24 @@ fun annotated() {}
     (block)))
 
 ================================================================================
-comptime: $project.target.os string
+comptime: $project.target.sys string
 ================================================================================
 
-val os: i64 = $project.target.os;
+val sys: i64 = $project.target.sys;
 
 --------------------------------------------------------------------------------
 
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
-    value: (comptime_expression
-      (comptime_field_path
-        (identifier)
-        (identifier)
-        (identifier)))))
+    type: (type_identifier
+      (identifier))
+    value: (field_expression
+      object: (field_expression
+        object: (comptime_identifier
+          name: (identifier))
+        field: (identifier))
+      field: (identifier))))
 
 ================================================================================
 tag declaration: cases with and without payload
@@ -1044,23 +1106,27 @@ pub tag Shape: u8 {
   (tag_declaration
     (modifiers)
     name: (identifier)
-    discriminator: (primitive_type)
+    discriminator: (type_identifier
+      (identifier))
     (tag_case_list
       (tag_case
         name: (identifier))
       (tag_case
         name: (identifier)
-        payload: (primitive_type))
+        payload: (type_identifier
+          (identifier)))
       (tag_case
         name: (identifier)
         payload: (record_type
           (field_declaration_list
             (field_declaration
               name: (identifier)
-              type: (primitive_type))
+              type: (type_identifier
+                (identifier)))
             (field_declaration
               name: (identifier)
-              type: (primitive_type))))))))
+              type: (type_identifier
+                (identifier)))))))))
 
 ================================================================================
 tag declaration: generic with decorated case
@@ -1084,7 +1150,8 @@ tag Result[T, E]: u32 {
     (type_parameters
       (identifier)
       (identifier))
-    discriminator: (primitive_type)
+    discriminator: (type_identifier
+      (identifier))
     (tag_case_list
       (tag_case
         name: (identifier)
