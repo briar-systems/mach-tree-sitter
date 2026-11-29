@@ -341,7 +341,8 @@ fun f() i64 {
   (function_declaration
     name: (identifier)
     (parameter_list)
-    return_type: (primitive_type)
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (integer_literal)))))
@@ -360,7 +361,8 @@ fun f() i64 {
   (function_declaration
     name: (identifier)
     (parameter_list)
-    return_type: (primitive_type)
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (binary_expression
@@ -416,11 +418,11 @@ fun f() {
           (continue_statement))))))
 
 ================================================================================
-fin: defer expression statement
+fin: block body
 ================================================================================
 
 fun f() {
-    fin x = 1;
+    fin { x = 1; }
 }
 
 --------------------------------------------------------------------------------
@@ -430,18 +432,19 @@ fun f() {
     name: (identifier)
     (parameter_list)
     (block
-      (defer_statement
-        (expression_statement
-          (assignment_expression
-            left: (identifier)
-            right: (integer_literal)))))))
+      (fin_statement
+        (block
+          (expression_statement
+            (assignment_expression
+              left: (identifier)
+              right: (integer_literal))))))))
 
 ================================================================================
-fin: defer deref assignment
+fin: deref assignment
 ================================================================================
 
 fun f() {
-    fin @out = 2;
+    fin { @out = 2; }
 }
 
 --------------------------------------------------------------------------------
@@ -451,21 +454,22 @@ fun f() {
     name: (identifier)
     (parameter_list)
     (block
-      (defer_statement
-        (expression_statement
-          (assignment_expression
-            left: (unary_expression
-              operand: (identifier))
-            right: (integer_literal)))))))
+      (fin_statement
+        (block
+          (expression_statement
+            (assignment_expression
+              left: (unary_expression
+                operand: (identifier))
+              right: (integer_literal))))))))
 
 ================================================================================
-fin: defer in block scope
+fin: in block scope
 ================================================================================
 
 fun f() {
     {
-        fin x = x * 2;
-        fin x = x + 5;
+        fin { x = x * 2; }
+        fin { x = x + 5; }
     }
 }
 
@@ -477,28 +481,30 @@ fun f() {
     (parameter_list)
     (block
       (block
-        (defer_statement
-          (expression_statement
-            (assignment_expression
-              left: (identifier)
-              right: (binary_expression
+        (fin_statement
+          (block
+            (expression_statement
+              (assignment_expression
                 left: (identifier)
-                right: (integer_literal)))))
-        (defer_statement
-          (expression_statement
-            (assignment_expression
-              left: (identifier)
-              right: (binary_expression
+                right: (binary_expression
+                  left: (identifier)
+                  right: (integer_literal))))))
+        (fin_statement
+          (block
+            (expression_statement
+              (assignment_expression
                 left: (identifier)
-                right: (integer_literal)))))))))
+                right: (binary_expression
+                  left: (identifier)
+                  right: (integer_literal))))))))))
 
 ================================================================================
-fin: defer in loop
+fin: in loop
 ================================================================================
 
 fun f() {
     for (i < 3) {
-        fin x = x + 1;
+        fin { x = x + 1; }
         i = i + 1;
     }
 }
@@ -515,13 +521,14 @@ fun f() {
           left: (identifier)
           right: (integer_literal))
         (block
-          (defer_statement
-            (expression_statement
-              (assignment_expression
-                left: (identifier)
-                right: (binary_expression
+          (fin_statement
+            (block
+              (expression_statement
+                (assignment_expression
                   left: (identifier)
-                  right: (integer_literal)))))
+                  right: (binary_expression
+                    left: (identifier)
+                    right: (integer_literal))))))
           (expression_statement
             (assignment_expression
               left: (identifier)
@@ -534,7 +541,7 @@ asm: simple inline assembly
 ================================================================================
 
 fun f() {
-    asm x86_64 { ud2 }
+    asm x86-64 { ud2 }
 }
 
 --------------------------------------------------------------------------------
@@ -545,7 +552,7 @@ fun f() {
     (parameter_list)
     (block
       (asm_statement
-        isa: (identifier)
+        head: (asm_head)
         body: (asm_body)))))
 
 ================================================================================
@@ -553,7 +560,7 @@ asm: multi-line body
 ================================================================================
 
 fun f() {
-    asm x86_64 {
+    asm x86-64 {
         mov rax, 0
         ret
     }
@@ -567,7 +574,7 @@ fun f() {
     (parameter_list)
     (block
       (asm_statement
-        isa: (identifier)
+        head: (asm_head)
         body: (asm_body)))))
 
 ================================================================================
@@ -588,7 +595,8 @@ $if (1 == 1) {
     (declaration_block
       (variable_declaration
         name: (identifier)
-        type: (primitive_type)
+        type: (type_identifier
+          (identifier))
         value: (integer_literal)))))
 
 ================================================================================
@@ -611,13 +619,15 @@ $if (1 == 0) {
     (declaration_block
       (variable_declaration
         name: (identifier)
-        type: (primitive_type)
+        type: (type_identifier
+          (identifier))
         value: (integer_literal)))
     (comptime_or_declaration_clause
       (declaration_block
         (variable_declaration
           name: (identifier)
-          type: (primitive_type)
+          type: (type_identifier
+            (identifier))
           value: (integer_literal))))))
 
 ================================================================================
@@ -645,7 +655,8 @@ $if (1 == 1) {
         (declaration_block
           (variable_declaration
             name: (identifier)
-            type: (primitive_type)
+            type: (type_identifier
+              (identifier))
             value: (integer_literal)))))))
 
 ================================================================================
@@ -672,24 +683,26 @@ fun f() {
         (block
           (variable_declaration
             name: (identifier)
-            type: (primitive_type)
+            type: (type_identifier
+              (identifier))
             value: (integer_literal)))))))
 
 ================================================================================
 comptime: deep field path
 ================================================================================
 
-$mach.build.os;
+$mach.build.sys;
 
 --------------------------------------------------------------------------------
 
 (source_file
-  (comptime_expression_statement
-    (comptime_expression
-      (comptime_field_path
-        (identifier)
-        (identifier)
-        (identifier)))))
+  (comptime_directive
+    (field_expression
+      (field_expression
+        (comptime_identifier
+          (identifier))
+        (identifier))
+      (identifier))))
 
 ================================================================================
 comptime: intrinsic call
@@ -700,10 +713,12 @@ $error("not implemented");
 --------------------------------------------------------------------------------
 
 (source_file
-  (comptime_expression_statement
-    (comptime_expression
-      name: (identifier)
-      (string_literal))))
+  (comptime_directive
+    (call_expression
+      function: (comptime_identifier
+        name: (identifier))
+      arguments: (argument_list
+        (string_literal)))))
 
 ================================================================================
 comptime: intrinsic with type argument
@@ -716,11 +731,14 @@ val n: u32 = $size_of(Point);
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
-    value: (comptime_expression
-      name: (identifier)
-      type: (type_identifier
-        (identifier)))))
+    type: (type_identifier
+      (identifier))
+    value: (call_expression
+      function: (comptime_identifier
+        name: (identifier))
+      arguments: (argument_list
+        type: (type_identifier
+          (identifier))))))
 
 ================================================================================
 comptime: declaration-scope $if chain
@@ -753,13 +771,15 @@ $if (1 == 2) {
       (declaration_block
         (type_alias_declaration
           name: (identifier)
-          type: (primitive_type))))
+          type: (type_identifier
+            (identifier)))))
     (comptime_or_declaration_clause
       (declaration_block
         (type_alias_declaration
           (modifiers)
           name: (identifier)
-          type: (primitive_type))))))
+          type: (type_identifier
+            (identifier)))))))
 
 ================================================================================
 val and var inside function body
@@ -780,15 +800,18 @@ fun f() {
     (block
       (value_declaration
         name: (identifier)
-        type: (primitive_type)
+        type: (type_identifier
+          (identifier))
         value: (integer_literal))
       (variable_declaration
         name: (identifier)
-        type: (primitive_type)
+        type: (type_identifier
+          (identifier))
         value: (integer_literal))
       (variable_declaration
         name: (identifier)
-        type: (primitive_type)))))
+        type: (type_identifier
+          (identifier))))))
 
 ================================================================================
 mixed statements in function body
@@ -812,8 +835,10 @@ fun classify(x: i64) i64 {
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type)))
-    return_type: (primitive_type)
+        type: (type_identifier
+          (identifier))))
+    return_type: (type_identifier
+      (identifier))
     (block
       (if_statement
         condition: (binary_expression
@@ -854,11 +879,13 @@ fun sum(va: ...) i64 {
     (parameter_list
       (pack_parameter
         name: (identifier)))
-    return_type: (primitive_type)
+    return_type: (type_identifier
+      (identifier))
     (block
       (variable_declaration
         name: (identifier)
-        type: (primitive_type)
+        type: (type_identifier
+          (identifier))
         value: (integer_literal))
       (comptime_each_statement
         iterator: (identifier)
@@ -891,14 +918,17 @@ fun f(v: i64) {
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type)))
+        type: (type_identifier
+          (identifier))))
     (block
       (comptime_each_statement
         iterator: (identifier)
-        iterable: (comptime_expression
-          name: (identifier)
-          type: (type_identifier
-            (identifier)))
+        iterable: (call_expression
+          function: (comptime_identifier
+            name: (identifier))
+          arguments: (argument_list
+            type: (type_identifier
+              (identifier))))
         (block
           (expression_statement
             (assignment_expression
@@ -923,12 +953,13 @@ fun outer(va: ...) i64 {
     (parameter_list
       (pack_parameter
         name: (identifier)))
-    return_type: (primitive_type)
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (call_expression
           function: (identifier)
-          (argument_list
+          arguments: (argument_list
             (pack_spread_expression
               pack: (identifier))))))))
 
@@ -948,8 +979,10 @@ fun f(v: i64) i64 {
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type)))
-    return_type: (primitive_type)
+        type: (type_identifier
+          (identifier))))
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (projection_expression
@@ -957,10 +990,10 @@ fun f(v: i64) i64 {
           index: (identifier))))))
 
 ================================================================================
-comptime: $mach.build.os in $if condition
+comptime: $mach.build.sys in $if condition
 ================================================================================
 
-$if ($mach.build.os == $mach.os.linux) {
+$if ($mach.build.sys == $mach.sys.linux) {
     use std.runtime.linux.x86_64;
 }
 
@@ -969,16 +1002,18 @@ $if ($mach.build.os == $mach.os.linux) {
 (source_file
   (comptime_if_declaration
     condition: (binary_expression
-      left: (comptime_expression
-        (comptime_field_path
-          (identifier)
-          (identifier)
-          (identifier)))
-      right: (comptime_expression
-        (comptime_field_path
-          (identifier)
-          (identifier)
-          (identifier))))
+      left: (field_expression
+        object: (field_expression
+          object: (comptime_identifier
+            name: (identifier))
+          field: (identifier))
+        field: (identifier))
+      right: (field_expression
+        object: (field_expression
+          object: (comptime_identifier
+            name: (identifier))
+          field: (identifier))
+        field: (identifier)))
     (declaration_block
       (use_declaration
         path: (module_path
@@ -1009,7 +1044,8 @@ fun f() {
     (block
       (value_declaration
         name: (identifier)
-        type: (primitive_type)
+        type: (type_identifier
+          (identifier))
         value: (integer_literal))
       (expression_statement
         (assignment_expression
@@ -1066,12 +1102,170 @@ fun f(
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (parameter
         name: (identifier)
         type: (pointer_type
-          (primitive_type))))
-    return_type: (primitive_type)
+          (type_identifier
+            (identifier)))))
+    return_type: (type_identifier
+      (identifier))
     (block
       (return_statement
         (identifier)))))
+
+================================================================================
+asm: noreturn decorator on a block
+================================================================================
+
+fun leave(code: i64) {
+    #[noreturn]
+    asm x86-64 {
+        mov rdi, {code}  # exit status }
+        mov eax, 60
+        syscall
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    (block
+      (asm_statement
+        (decorator
+          name: (identifier))
+        head: (asm_head)
+        body: (asm_body)))))
+
+================================================================================
+asm: aarch64 dialect comments and char constants
+================================================================================
+
+fun f() {
+    asm armv8-a {
+        // a brace } in a comment
+        mov x0, #'{'
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list)
+    (block
+      (asm_statement
+        head: (asm_head)
+        body: (asm_body)))))
+
+================================================================================
+asm: risc-v head
+================================================================================
+
+fun f(code: i64) {
+    asm rv64i {
+        mv a0, {code}  # a brace { in a comment
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    (block
+      (asm_statement
+        head: (asm_head)
+        body: (asm_body)))))
+
+================================================================================
+asm: webassembly dialect comments
+================================================================================
+
+fun f(code: i64) {
+    asm mvp {
+        ;; a brace } in a line comment
+        (; a block (; nested } ;) comment ;)
+        local.get {code}
+        drop
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    (block
+      (asm_statement
+        head: (asm_head)
+        body: (asm_body)))))
+
+================================================================================
+asm: head with extensions
+================================================================================
+
+fun f() {
+    asm x86-64,avx2 {
+        vzeroupper
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list)
+    (block
+      (asm_statement
+        head: (asm_head)
+        body: (asm_body)))))
+
+================================================================================
+asm: identifier named asm outside statement start
+================================================================================
+
+fun f(xs: [2]i64) {
+    val asm: i64 = xs[0];
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (array_type
+          size: (integer_literal)
+          element: (type_identifier
+            (identifier)))))
+    (block
+      (value_declaration
+        name: (identifier)
+        type: (type_identifier
+          (identifier))
+        value: (index_expression
+          object: (identifier)
+          index: (integer_literal))))))

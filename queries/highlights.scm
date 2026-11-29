@@ -29,6 +29,8 @@
 
 ; Assembly
 "asm" @keyword
+"each" @keyword.repeat
+"in" @keyword.repeat
 
 ; Literals
 (integer_literal) @number
@@ -37,10 +39,14 @@
 (string_literal) @string
 (nil_literal) @constant.builtin
 
-; Types
-(primitive_type) @type.builtin
+; Types: the primitive names are not keywords, so they are told apart by
+; spelling: u1, the integer and float widths, ptr, and the vector form
+; <u|i|f><width>x<lanes>
+((type_identifier) @type.builtin
+  (#match? @type.builtin "^(u1|[ui](8|16|32|64|128|256|512)|f(16|32|64)|ptr|[uif](8|16|32|64)x[0-9]+)$"))
 
-(type_identifier) @type
+((type_identifier) @type
+  (#not-match? @type "^(u1|[ui](8|16|32|64|128|256|512)|f(16|32|64)|ptr|[uif](8|16|32|64)x[0-9]+)$"))
 
 (record_declaration
   name: (identifier) @type.definition)
@@ -83,8 +89,16 @@
 (parameter
   name: (identifier) @variable.parameter)
 
+(parameter
+  comptime: "$" @keyword.directive)
+
 (pack_parameter
   name: (identifier) @variable.parameter)
+
+(pack_parameter
+  "..." @punctuation.special)
+
+(variadic_parameter) @punctuation.special
 
 (call_expression
   function: (identifier) @function.call)
@@ -155,18 +169,29 @@
   "each" @keyword.directive
   "in" @keyword.directive)
 
-(comptime_expression
+(comptime_identifier
   "$" @keyword.directive)
 
-(comptime_expression
+; the intrinsics, kept to the compiler's set by script/mach-conformance.js
+((comptime_identifier
   name: (identifier) @function.builtin)
+  (#any-of? @function.builtin
+    "size_of" "align_of" "offset_of" "length_of" "type_id" "type_name"
+    "is_record" "is_union" "is_tag" "is_pointer" "is_secret" "holds_secret"
+    "is_integer" "is_float" "type_of" "pointee_of" "discriminant_of"
+    "fields" "cases" "error" "zeroize"))
 
-(comptime_field_path
-  (identifier) @variable.builtin)
+; a comptime read, as $mach.build.sys or $project.version
+((comptime_identifier
+  name: (identifier) @variable.builtin)
+  (#not-any-of? @variable.builtin
+    "size_of" "align_of" "offset_of" "length_of" "type_id" "type_name"
+    "is_record" "is_union" "is_tag" "is_pointer" "is_secret" "holds_secret"
+    "is_integer" "is_float" "type_of" "pointee_of" "discriminant_of"
+    "fields" "cases" "error" "zeroize"))
 
-; Assembly
-(asm_statement
-  isa: (identifier) @attribute)
+; Assembly: the head is masc's selection, the body raw instructions
+(asm_head) @attribute
 
 (asm_body) @string.special
 

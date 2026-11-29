@@ -9,7 +9,8 @@ val x: i64 = 1 + 2;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (integer_literal)
       right: (integer_literal))))
@@ -25,7 +26,8 @@ val x: i64 = 10 - 3;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (integer_literal)
       right: (integer_literal))))
@@ -41,7 +43,8 @@ val x: i64 = 4 * 5;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (integer_literal)
       right: (integer_literal))))
@@ -57,7 +60,8 @@ val x: i64 = 10 / 2;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (integer_literal)
       right: (integer_literal))))
@@ -73,7 +77,8 @@ val x: i64 = 10 % 3;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (integer_literal)
       right: (integer_literal))))
@@ -89,7 +94,8 @@ val x: i64 = a == b;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (identifier)
       right: (identifier))))
@@ -105,7 +111,8 @@ val x: i64 = a != b;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (identifier)
       right: (identifier))))
@@ -121,7 +128,8 @@ val x: i64 = a < b;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (identifier)
       right: (identifier))))
@@ -137,7 +145,8 @@ val x: i64 = a >= b;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (identifier)
       right: (identifier))))
@@ -153,7 +162,8 @@ val x: i64 = a && b;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (identifier)
       right: (identifier))))
@@ -169,7 +179,8 @@ val x: i64 = a || b;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (identifier)
       right: (identifier))))
@@ -185,7 +196,8 @@ val x: i64 = a & b;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (identifier)
       right: (identifier))))
@@ -201,7 +213,8 @@ val x: i64 = a | b;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (identifier)
       right: (identifier))))
@@ -217,7 +230,8 @@ val x: i64 = a ^ b;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (identifier)
       right: (identifier))))
@@ -233,7 +247,8 @@ val x: i64 = a << 2;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (identifier)
       right: (integer_literal))))
@@ -249,7 +264,8 @@ val x: i64 = a >> 2;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (identifier)
       right: (integer_literal))))
@@ -265,7 +281,8 @@ val x: i64 = 1 + 2 * 3;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (integer_literal)
       right: (binary_expression
@@ -283,7 +300,8 @@ val x: i64 = 1 + 2 + 3;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (binary_expression
         left: (integer_literal)
@@ -301,7 +319,8 @@ val x: i64 = a < b && c > d;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (binary_expression
         left: (identifier)
@@ -321,7 +340,8 @@ val x: i64 = -a;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (unary_expression
       operand: (identifier))))
 
@@ -336,7 +356,8 @@ val x: i64 = !a;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (unary_expression
       operand: (identifier))))
 
@@ -351,7 +372,8 @@ val x: i64 = ~a;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (unary_expression
       operand: (identifier))))
 
@@ -367,7 +389,8 @@ val p: *i64 = ?x;
   (value_declaration
     name: (identifier)
     type: (pointer_type
-      (primitive_type))
+      (type_identifier
+        (identifier)))
     value: (unary_expression
       operand: (identifier))))
 
@@ -382,7 +405,8 @@ val x: i64 = @p;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (unary_expression
       operand: (identifier))))
 
@@ -397,10 +421,12 @@ val x: u8 = y::u8;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (cast_expression
       value: (identifier)
-      type: (primitive_type))))
+      type: (type_identifier
+        (identifier)))))
 
 ================================================================================
 cast: pointer cast
@@ -413,10 +439,12 @@ val p: ptr = q::ptr;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (cast_expression
       value: (identifier)
-      type: (primitive_type))))
+      type: (type_identifier
+        (identifier)))))
 
 ================================================================================
 cast: cast to pointer type
@@ -430,11 +458,13 @@ val p: *i64 = raw::*i64;
   (value_declaration
     name: (identifier)
     type: (pointer_type
-      (primitive_type))
+      (type_identifier
+        (identifier)))
     value: (cast_expression
       value: (identifier)
       type: (pointer_type
-        (primitive_type)))))
+        (type_identifier
+          (identifier))))))
 
 ================================================================================
 cast: parenthesized expression cast
@@ -447,13 +477,15 @@ val x: u8 = ('0' + rem)::u8;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (cast_expression
       value: (parenthesized_expression
         (binary_expression
           left: (char_literal)
           right: (identifier)))
-      type: (primitive_type))))
+      type: (type_identifier
+        (identifier)))))
 
 ================================================================================
 cast: bit reinterpret
@@ -466,10 +498,12 @@ val p: ptr = f:~ptr;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (cast_expression
       value: (identifier)
-      type: (primitive_type))))
+      type: (type_identifier
+        (identifier)))))
 
 ================================================================================
 call: simple function call
@@ -482,10 +516,11 @@ val x: i64 = add(1, 2);
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (call_expression
       function: (identifier)
-      (argument_list
+      arguments: (argument_list
         (integer_literal)
         (integer_literal)))))
 
@@ -500,10 +535,11 @@ val x: i64 = get();
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (call_expression
       function: (identifier)
-      (argument_list))))
+      arguments: (argument_list))))
 
 ================================================================================
 call: generic function call
@@ -516,12 +552,14 @@ val x: i64 = identity[i64](42);
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (call_expression
       function: (identifier)
       (type_arguments
-        (primitive_type))
-      (argument_list
+        (type_identifier
+          (identifier)))
+      arguments: (argument_list
         (integer_literal)))))
 
 ================================================================================
@@ -540,9 +578,11 @@ val p: Pair = make_pair[i64, u64](7, 11);
     value: (call_expression
       function: (identifier)
       (type_arguments
-        (primitive_type)
-        (primitive_type))
-      (argument_list
+        (type_identifier
+          (identifier))
+        (type_identifier
+          (identifier)))
+      arguments: (argument_list
         (integer_literal)
         (integer_literal)))))
 
@@ -557,12 +597,13 @@ val s: i64 = p.sum();
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (call_expression
       function: (field_expression
         object: (identifier)
         field: (identifier))
-      (argument_list))))
+      arguments: (argument_list))))
 
 ================================================================================
 call: chained method
@@ -575,16 +616,17 @@ val s: i64 = obj.foo().bar();
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (call_expression
       function: (field_expression
         object: (call_expression
           function: (field_expression
             object: (identifier)
             field: (identifier))
-          (argument_list))
+          arguments: (argument_list))
         field: (identifier))
-      (argument_list))))
+      arguments: (argument_list))))
 
 ================================================================================
 call: module-qualified call
@@ -597,12 +639,13 @@ val x: i64 = h.add(10, 20);
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (call_expression
       function: (field_expression
         object: (identifier)
         field: (identifier))
-      (argument_list
+      arguments: (argument_list
         (integer_literal)
         (integer_literal)))))
 
@@ -617,10 +660,11 @@ val s: i64 = sum(2, 10i64, 20i64);
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (call_expression
       function: (identifier)
-      (argument_list
+      arguments: (argument_list
         (integer_literal)
         (integer_literal)
         (integer_literal)))))
@@ -636,7 +680,8 @@ val x: u8 = buf[0];
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (index_expression
       object: (identifier)
       index: (integer_literal))))
@@ -652,7 +697,8 @@ val x: u8 = buf[i + 1];
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (index_expression
       object: (identifier)
       index: (binary_expression
@@ -694,7 +740,8 @@ val x: i64 = p.x;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (field_expression
       object: (identifier)
       field: (identifier))))
@@ -710,7 +757,8 @@ val x: i64 = o.inner.x;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (field_expression
       object: (field_expression
         object: (identifier)
@@ -728,7 +776,8 @@ val x: i64 = pp.x;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (field_expression
       object: (identifier)
       field: (identifier))))
@@ -829,7 +878,8 @@ val x: i64 = (1 + 2) * 3;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (binary_expression
       left: (parenthesized_expression
         (binary_expression
@@ -874,13 +924,17 @@ val p: Pair[i64, i64] = Pair[i64, i64]{left: 3, right: 4};
     name: (identifier)
     type: (generic_type
       name: (identifier)
-      (primitive_type)
-      (primitive_type))
+      (type_identifier
+        (identifier))
+      (type_identifier
+        (identifier)))
     value: (typed_literal
       type: (generic_type
         name: (identifier)
-        (primitive_type)
-        (primitive_type))
+        (type_identifier
+          (identifier))
+        (type_identifier
+          (identifier)))
       (initializer_list
         (initializer_field
           name: (identifier)
@@ -970,7 +1024,8 @@ fun f(x: i64, ...) {
     (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       (variadic_parameter))
     (block)))
 
@@ -985,13 +1040,15 @@ val x: i64 = (buf + offset)::ptr;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (cast_expression
       value: (parenthesized_expression
         (binary_expression
           left: (identifier)
           right: (identifier)))
-      type: (primitive_type))))
+      type: (type_identifier
+        (identifier)))))
 
 ================================================================================
 complex: address-of index expression
@@ -1005,7 +1062,8 @@ val p: *u8 = ?buf[i];
   (value_declaration
     name: (identifier)
     type: (pointer_type
-      (primitive_type))
+      (type_identifier
+        (identifier)))
     value: (unary_expression
       operand: (index_expression
         object: (identifier)
@@ -1022,7 +1080,8 @@ val x: u8 = @(buf + 3);
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (unary_expression
       operand: (parenthesized_expression
         (binary_expression
@@ -1040,10 +1099,12 @@ val public: u32 = secret:>u32;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (secret_strip_expression
       value: (identifier)
-      type: (primitive_type))))
+      type: (type_identifier
+        (identifier)))))
 
 ================================================================================
 declassify: explicit compound target
@@ -1057,11 +1118,13 @@ val public: *u8 = secret:>*u8;
   (value_declaration
     name: (identifier)
     type: (pointer_type
-      (primitive_type))
+      (type_identifier
+        (identifier)))
     value: (secret_strip_expression
       value: (identifier)
       type: (pointer_type
-        (primitive_type)))))
+        (type_identifier
+          (identifier))))))
 
 ================================================================================
 declassify: xor operand retains infix caret
@@ -1074,13 +1137,15 @@ val public: u32 = (left ^ right):>u32;
 (source_file
   (value_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier
+      (identifier))
     value: (secret_strip_expression
       value: (parenthesized_expression
         (binary_expression
           left: (identifier)
           right: (identifier)))
-      type: (primitive_type))))
+      type: (type_identifier
+        (identifier)))))
 
 ================================================================================
 declassify: adjacent comparison keeps :> whole
@@ -1098,7 +1163,8 @@ val ok: bool = a:>u32 >= b;
     value: (binary_expression
       left: (secret_strip_expression
         value: (identifier)
-        type: (primitive_type))
+        type: (type_identifier
+          (identifier)))
       right: (identifier))))
 
 ================================================================================
@@ -1166,3 +1232,170 @@ val hit: bool = sel v.[c];
       operand: (projection_expression
         object: (identifier)
         index: (identifier)))))
+
+================================================================================
+comptime: a call through a comptime read
+================================================================================
+
+val HARDWARE: u8 = $mach.build.ct_mul(low, 64);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (identifier)
+    type: (type_identifier
+      (identifier))
+    value: (call_expression
+      function: (field_expression
+        object: (field_expression
+          object: (comptime_identifier
+            name: (identifier))
+          field: (identifier))
+        field: (identifier))
+      arguments: (argument_list
+        (identifier)
+        (integer_literal)))))
+
+================================================================================
+comptime: $zeroize statement
+================================================================================
+
+fun wipe(p: *^u8, n: u64) {
+    $zeroize(p, n);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (pointer_type
+          (secret_type
+            type: (type_identifier
+              (identifier)))))
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    (block
+      (expression_statement
+        (call_expression
+          function: (comptime_identifier
+            name: (identifier))
+          arguments: (argument_list
+            (identifier)
+            (identifier)))))))
+
+================================================================================
+comptime: $holds_secret takes a type operand
+================================================================================
+
+fun f() {
+    $if ($holds_secret(Wide)) { counter = counter + 1; }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list)
+    (block
+      (comptime_if_statement
+        condition: (call_expression
+          function: (comptime_identifier
+            name: (identifier))
+          arguments: (argument_list
+            type: (type_identifier
+              (identifier))))
+        (block
+          (expression_statement
+            (assignment_expression
+              left: (identifier)
+              right: (binary_expression
+                left: (identifier)
+                right: (integer_literal)))))))))
+
+================================================================================
+typed literal: vector literal
+================================================================================
+
+fun scale(v: f32x4) f32x4 {
+    ret v * f32x4{2.0, 2.0, 2.0, 2.0};
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    return_type: (type_identifier
+      (identifier))
+    (block
+      (return_statement
+        (binary_expression
+          left: (identifier)
+          right: (typed_literal
+            type: (type_identifier
+              (identifier))
+            (initializer_list
+              (initializer_field
+                value: (float_literal))
+              (initializer_field
+                value: (float_literal))
+              (initializer_field
+                value: (float_literal))
+              (initializer_field
+                value: (float_literal)))))))))
+
+================================================================================
+tag literal: negative payload
+================================================================================
+
+val d: Shape = Shape.line{-1};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (identifier)
+    type: (type_identifier
+      (identifier))
+    value: (typed_literal
+      type: (type_identifier
+        (identifier)
+        (identifier))
+      (initializer_list
+        (initializer_field
+          value: (unary_expression
+            operand: (integer_literal)))))))
+
+================================================================================
+cast: bit reinterpret then convert
+================================================================================
+
+val bits: u64 = 1.5f16:~u16::u64;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (identifier)
+    type: (type_identifier
+      (identifier))
+    value: (cast_expression
+      value: (cast_expression
+        value: (float_literal)
+        type: (type_identifier
+          (identifier)))
+      type: (type_identifier
+        (identifier)))))
