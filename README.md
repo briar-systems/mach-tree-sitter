@@ -25,7 +25,7 @@ local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
 parser_config.mach = {
   install_info = {
     url = "https://github.com/briar-systems/mach-tree-sitter",
-    files = { "src/parser.c" },
+    files = { "src/parser.c", "src/scanner.c" },
     branch = "main",
   },
   filetype = "mach",
@@ -85,7 +85,7 @@ Tests are defined in `test/corpus/` as Tree-sitter test files. Each file contain
 npm run conformance
 ```
 
-This fetches the Mach release pinned in `.mach-version`, parses every `.mach` file outside `test/fuzz`, and checks that `intrinsics.js` matches the compiler's type-operand intrinsics. Set `MACH_SRC` to a local Mach checkout to check that tree instead. Bump `.mach-version` with each Mach release. CI runs this on every pull request.
+This fetches the Mach release pinned in `.mach-version`, parses every `.mach` file outside `test/refuse` (the compiler's deliberately invalid sources), and checks that `intrinsics.js` and the intrinsic lists in `queries/highlights.scm` match the compiler's intrinsic registry. Set `MACH_SRC` to a local Mach checkout to check that tree instead. Bump `.mach-version` with each Mach release. CI runs this on every pull request.
 
 ### Parse a file
 
@@ -103,32 +103,34 @@ npx tree-sitter highlight path/to/file.mach
 
 The grammar covers the full Mach language surface:
 
-| Feature                                                          | Status |
-| ---------------------------------------------------------------- | ------ |
-| Comments (`#`)                                                   | ✅     |
-| Imports and re-exports (`use`, `fwd`)                            | ✅     |
-| Flags (`pub`, `ext`)                                             | ✅     |
-| Bindings (`val`, `var`) and aliases (`def`)                      | ✅     |
-| Handle and ABI types (bodyless `def Name;`)                      | ✅     |
-| Records, unions and tags (`rec`, `uni`, `tag Name: u8 { ... }`)  | ✅     |
-| Tag construction (`T.case{...}`, `T[U].case{}`, `T.[c]{...}`)    | ✅     |
-| Case tests (`sel place.case`, `sel place.[case]`)                | ✅     |
-| Functions (`fun`), comptime params (`$name`)                     | ✅     |
-| Control flow (`if`, `or`, `for`, `ret`, `brk`, `cnt`, `fin`)     | ✅     |
-| Generics (`Type[T]`, `fun name[T]()`)                            | ✅     |
-| Pointers (`*T`, `**T`), address-of (`?`), deref (`@`)            | ✅     |
-| Arrays (`[N]T`)                                                  | ✅     |
-| Type casts (`::` value, `:~` bit reinterpret)                    | ✅     |
-| Secret types (`^T`) and declassification (`expr:>T`)             | ✅     |
-| Decorators on any declaration (`#[name]`, `#[deprecated("m")]`)  | ✅     |
-| Composite literals (`Type{ ... }`, `[N]T{ ... }`)                | ✅     |
-| Inline assembly (`asm <isa> { ... }`)                            | ✅     |
-| Compile-time (`$if`, `$each`, `$mach.*`, `$size_of`, `$cases`)   | ✅     |
-| Comptime types (`$pointee_of(T)`, `$discriminant_of(T)`)         | ✅     |
-| Tests (`test "name" { ... }`)                                    | ✅     |
-| All operators and precedence levels                              | ✅     |
+| Feature                                                                     | Status |
+| --------------------------------------------------------------------------- | ------ |
+| Comments (`#`)                                                              | ✅     |
+| Imports and re-exports (`use`, `fwd`)                                       | ✅     |
+| Flags (`pub`, `ext`), `ext fun` and `ext var`                               | ✅     |
+| Bindings (`val`, `var`) and aliases (`def`)                                 | ✅     |
+| Handle and ABI types (bodyless `def Name;`)                                 | ✅     |
+| Records, unions and tags (`rec`, `uni`, `tag Name: u8 { ... }`)             | ✅     |
+| Tag construction (`T.case{...}`, `T[U].case{}`, `T.[c]{...}`)               | ✅     |
+| Case tests (`sel place.case`, `sel place.[case]`)                           | ✅     |
+| Functions (`fun`), comptime params (`$name`), packs (`va: ...`, `va...`)    | ✅     |
+| Control flow (`if`, `or`, `for`, `ret`, `brk`, `cnt`, `fin { }`)            | ✅     |
+| Generics (`Type[T]`, `fun name[T]()`, `f[T](x)`)                            | ✅     |
+| Pointers (`*T`, `**T`), address-of (`?`), deref (`@`)                       | ✅     |
+| Arrays (`[N]T`, `[_]T`), indexing and ranges (`x[i]`, `x[start, n]`)        | ✅     |
+| Primitive, wide and vector types (`u1`, `u512`, `f16`, `f32x4`, `ptr`)      | ✅     |
+| Type casts (`::` value, `:~` bit reinterpret)                               | ✅     |
+| Secret types (`^T`) and declassification (`expr:>T`)                        | ✅     |
+| Decorators (`#[name]`, `#[name("arg")]`, `#[gpu.stage("compute")]`)         | ✅     |
+| Composite literals (`Type{ ... }`, `[N]T{ ... }`, `f32x4{ ... }`)           | ✅     |
+| Strings, including multiline (`\\` lines)                                   | ✅     |
+| Inline assembly (`asm x86-64 { ... }`, `#[noreturn] asm`), per dialect      | ✅     |
+| Compile-time (`$if`, `$or`, `$each`, `$error`, `$mach.*`, intrinsics)       | ✅     |
+| Comptime types (`$pointee_of(T)`, `$discriminant_of(T)`)                    | ✅     |
+| Tests (`test name { ... }`)                                                 | ✅     |
+| All operators and precedence levels                                         | ✅     |
 
-The grammar tracks Mach 5.0 (compiler v5.0.0, std 2.0.0).
+The grammar tracks Mach 7.4 (compiler v7.4.0, std 10.3.0).
 
 ## Project Structure
 
