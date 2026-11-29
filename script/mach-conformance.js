@@ -1,15 +1,16 @@
-// parses the pinned mach release with this grammar and checks the type-operand
-// intrinsic list against the compiler. MACH_SRC points at a local source tree
-// instead of fetching the release
+// parses the pinned mach release with this grammar and checks the intrinsic
+// lists, and the highlight query's, against the compiler's registry. MACH_SRC
+// points at a local source tree instead of fetching the release
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
-import { TYPE_OPERAND_INTRINSICS } from "../intrinsics.js";
+import { INTRINSICS, TYPE_OPERAND_INTRINSICS } from "../intrinsics.js";
 
 const root = new URL("..", import.meta.url).pathname;
 const version = readFileSync(join(root, ".mach-version"), "utf8").trim();
-const excluded = [join("test", "fuzz") + sep];
+// the refuse cases are deliberately invalid source
+const excluded = [join("test", "refuse") + sep];
 
 function fetchRelease(ver) {
     const dir = mkdtempSync(join(tmpdir(), "mach-src-"));
@@ -43,13 +44,34 @@ function parseFailures(dir, files) {
         .map((l) => relative(dir, l.split(/\s+/)[0]) + "  " + l.slice(l.lastIndexOf("(")));
 }
 
+// the rows of the compiler's intrinsic registry, in order
 function compilerIntrinsics(dir) {
-    const path = join(dir, "src", "lang", "fe", "comptime.mach");
-    const body = readFileSync(path, "utf8").match(/fun intrinsic_takes_type_operand\b[^{]*\{([\s\S]*?)\n\}/);
-    if (!body) throw new Error(`intrinsic_takes_type_operand not found in ${relative(dir, path)}`);
-    const names = [...body[1].matchAll(/view_eq_str\(\s*text\s*,\s*"([^"]+)"\s*\)/g)].map((m) => m[1]);
-    if (names.length === 0) throw new Error("intrinsic_takes_type_operand lists no names");
-    return names;
+    const path = join(dir, "src", "front", "comptime", "intrinsic.mach");
+    const rows = [...readFileSync(path, "utf8").matchAll(/Row\{[^}]*\bname:\s*"([^"]+)"[^}]*\btype_operand:\s*(true|false)[^}]*\}/g)]
+        .map((m) => ({ name: m[1], typeOperand: m[2] === "true" }));
+    if (rows.length === 0) throw new Error(`no intrinsic rows in ${relative(dir, path)}`);
+    return rows;
+}
+
+// the names the highlight query captures as intrinsics
+function highlightIntrinsics() {
+    const text = readFileSync(join(root, "queries", "highlights.scm"), "utf8");
+    const lists = [...text.matchAll(/#(?:not-)?any-of\? @(?:function|variable)\.builtin((?:\s+"[^"]+")+)\)/g)]
+        .map((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((n) => n[1]));
+    if (lists.length === 0) throw new Error("highlights.scm captures no intrinsic list");
+    return lists;
+}
+
+// whether two lists hold the same names in the same order, reporting the difference
+function compare(label, compiler, grammar) {
+    console.log(`${label}: ${compiler.length} in compiler, ${grammar.length} here`);
+    const missing = compiler.filter((n) => !grammar.includes(n));
+    const extra = grammar.filter((n) => !compiler.includes(n));
+    if (missing.length) console.log(`  missing: ${missing.join(", ")}`);
+    if (extra.length) console.log(`  not in the compiler: ${extra.join(", ")}`);
+    const ordered = missing.length === 0 && extra.length === 0 && compiler.every((n, i) => grammar[i] === n);
+    if (!ordered && missing.length === 0 && extra.length === 0) console.log("  order differs from the compiler's");
+    return ordered;
 }
 
 const dir = process.env.MACH_SRC || fetchRelease(version);
@@ -62,13 +84,10 @@ console.log(`parse: ${files.length - failures.length}/${files.length} files clea
 for (const f of failures) console.log(`  ${f}`);
 failed ||= failures.length > 0;
 
-const compiler = new Set(compilerIntrinsics(dir));
-const grammar = new Set(TYPE_OPERAND_INTRINSICS);
-const missing = [...compiler].filter((n) => !grammar.has(n));
-const extra = [...grammar].filter((n) => !compiler.has(n));
-console.log(`type-operand intrinsics: ${compiler.size} in compiler, ${grammar.size} in grammar`);
-if (missing.length) console.log(`  missing from intrinsics.js: ${missing.join(", ")}`);
-if (extra.length) console.log(`  not in the compiler: ${extra.join(", ")}`);
-failed ||= missing.length > 0 || extra.length > 0;
+const rows = compilerIntrinsics(dir);
+const all = rows.map((r) => r.name);
+failed ||= !compare("intrinsics", all, INTRINSICS);
+failed ||= !compare("type-operand intrinsics", rows.filter((r) => r.typeOperand).map((r) => r.name), TYPE_OPERAND_INTRINSICS);
+for (const list of highlightIntrinsics()) failed ||= !compare("highlights.scm intrinsics", all, list);
 
 process.exit(failed ? 1 : 0);

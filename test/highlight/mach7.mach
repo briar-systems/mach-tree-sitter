@@ -1,0 +1,48 @@
+fwd io: std.io;
+# <- keyword.import
+#   ^ variable.module
+#[gpu.storage(0, 0)]
+#  ^ attribute
+#      ^ attribute
+var data: Buf;
+rec Wide {
+    flag: u1;
+#         ^ type.builtin
+    big: u512;
+#        ^ type.builtin
+    lane: f32x4;
+#         ^ type.builtin
+    key: ^u64;
+#        ^ type.qualifier
+#         ^ type.builtin
+    buf: Buf;
+#        ^ type
+}
+val ON: u1 = $mach.build.sys == $mach.sys.linux;
+#            ^ keyword.directive
+#             ^ variable.builtin
+#                  ^ property
+fun wipe(p: *^u8, n: u64, va: ...) {
+#                             ^ punctuation.special
+    fin { $zeroize(p, n); }
+#   ^ keyword.control
+#          ^ function.builtin
+    $each a in va { }
+#    ^ keyword.directive
+#           ^ keyword.directive
+    #[noreturn]
+    asm x86-64 {
+        ud2
+    }
+#   ^ punctuation.bracket
+}
+fun leave() {
+    asm x86-64 { ud2 }
+#   ^ keyword
+#       ^ attribute
+#                ^ string.special
+}
+test wipes {
+# <- keyword.function
+#    ^ function.definition
+}
