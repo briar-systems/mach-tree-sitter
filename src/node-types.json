@@ -2,7 +2,50 @@
   {
     "type": "argument_list",
     "named": true,
-    "fields": {},
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "array_type",
+            "named": true
+          },
+          {
+            "type": "comptime_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic_type",
+            "named": true
+          },
+          {
+            "type": "pointer_type",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "secret_type",
+            "named": true
+          },
+          {
+            "type": "type_identifier",
+            "named": true
+          },
+          {
+            "type": "union_type",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
@@ -32,7 +75,7 @@
           "named": true
         },
         {
-          "type": "comptime_expression",
+          "type": "comptime_identifier",
           "named": true
         },
         {
@@ -65,10 +108,6 @@
         },
         {
           "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "primitive_type",
           "named": true
         },
         {
@@ -158,10 +197,6 @@
             "named": true
           },
           {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
             "type": "record_type",
             "named": true
           },
@@ -208,7 +243,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -241,10 +276,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -293,7 +324,7 @@
     "fields": {
       "body": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "asm_body",
@@ -301,16 +332,26 @@
           }
         ]
       },
-      "isa": {
+      "head": {
         "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "identifier",
+            "type": "asm_head",
             "named": true
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "decorator",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -346,7 +387,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -379,10 +420,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -452,7 +489,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -485,10 +522,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -564,7 +597,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -597,10 +630,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -748,7 +777,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -781,10 +810,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -852,10 +877,6 @@
           "named": true
         },
         {
-          "type": "comptime_expression_statement",
-          "named": true
-        },
-        {
           "type": "comptime_if_statement",
           "named": true
         },
@@ -864,11 +885,11 @@
           "named": true
         },
         {
-          "type": "defer_statement",
+          "type": "expression_statement",
           "named": true
         },
         {
-          "type": "expression_statement",
+          "type": "fin_statement",
           "named": true
         },
         {
@@ -903,6 +924,16 @@
     "type": "call_expression",
     "named": true,
     "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "argument_list",
+            "named": true
+          }
+        ]
+      },
       "function": {
         "multiple": false,
         "required": true,
@@ -913,6 +944,10 @@
           },
           {
             "type": "char_literal",
+            "named": true
+          },
+          {
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -948,10 +983,6 @@
             "named": true
           },
           {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
             "type": "projection_expression",
             "named": true
           },
@@ -963,13 +994,9 @@
       }
     },
     "children": {
-      "multiple": true,
-      "required": true,
+      "multiple": false,
+      "required": false,
       "types": [
-        {
-          "type": "argument_list",
-          "named": true
-        },
         {
           "type": "type_arguments",
           "named": true
@@ -1020,10 +1047,6 @@
             "named": true
           },
           {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
             "type": "record_type",
             "named": true
           },
@@ -1070,7 +1093,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -1103,10 +1126,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -1150,6 +1169,113 @@
     }
   },
   {
+    "type": "comptime_directive",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "assignment_expression",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "cast_expression",
+          "named": true
+        },
+        {
+          "type": "char_literal",
+          "named": true
+        },
+        {
+          "type": "comptime_identifier",
+          "named": true
+        },
+        {
+          "type": "field_expression",
+          "named": true
+        },
+        {
+          "type": "float_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "index_expression",
+          "named": true
+        },
+        {
+          "type": "integer_literal",
+          "named": true
+        },
+        {
+          "type": "nil_literal",
+          "named": true
+        },
+        {
+          "type": "pack_spread_expression",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "projection_expression",
+          "named": true
+        },
+        {
+          "type": "record_literal",
+          "named": true
+        },
+        {
+          "type": "secret_strip_expression",
+          "named": true
+        },
+        {
+          "type": "sel_expression",
+          "named": true
+        },
+        {
+          "type": "string_literal",
+          "named": true
+        },
+        {
+          "type": "tag_literal",
+          "named": true
+        },
+        {
+          "type": "typed_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "union_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "comptime_each_statement",
     "named": true,
     "fields": {
@@ -1182,7 +1308,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -1215,10 +1341,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -1282,205 +1404,19 @@
     }
   },
   {
-    "type": "comptime_expression",
+    "type": "comptime_identifier",
     "named": true,
     "fields": {
       "name": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": "identifier",
             "named": true
           }
         ]
-      },
-      "type": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "array_type",
-            "named": true
-          },
-          {
-            "type": "comptime_type",
-            "named": true
-          },
-          {
-            "type": "function_type",
-            "named": true
-          },
-          {
-            "type": "generic_type",
-            "named": true
-          },
-          {
-            "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
-            "type": "record_type",
-            "named": true
-          },
-          {
-            "type": "secret_type",
-            "named": true
-          },
-          {
-            "type": "type_identifier",
-            "named": true
-          },
-          {
-            "type": "union_type",
-            "named": true
-          }
-        ]
       }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "assignment_expression",
-          "named": true
-        },
-        {
-          "type": "binary_expression",
-          "named": true
-        },
-        {
-          "type": "call_expression",
-          "named": true
-        },
-        {
-          "type": "cast_expression",
-          "named": true
-        },
-        {
-          "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "comptime_expression",
-          "named": true
-        },
-        {
-          "type": "comptime_field_path",
-          "named": true
-        },
-        {
-          "type": "field_expression",
-          "named": true
-        },
-        {
-          "type": "float_literal",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "index_expression",
-          "named": true
-        },
-        {
-          "type": "integer_literal",
-          "named": true
-        },
-        {
-          "type": "nil_literal",
-          "named": true
-        },
-        {
-          "type": "pack_spread_expression",
-          "named": true
-        },
-        {
-          "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "primitive_type",
-          "named": true
-        },
-        {
-          "type": "projection_expression",
-          "named": true
-        },
-        {
-          "type": "record_literal",
-          "named": true
-        },
-        {
-          "type": "secret_strip_expression",
-          "named": true
-        },
-        {
-          "type": "sel_expression",
-          "named": true
-        },
-        {
-          "type": "string_literal",
-          "named": true
-        },
-        {
-          "type": "tag_literal",
-          "named": true
-        },
-        {
-          "type": "typed_literal",
-          "named": true
-        },
-        {
-          "type": "unary_expression",
-          "named": true
-        },
-        {
-          "type": "union_literal",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "comptime_expression_statement",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "comptime_expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "comptime_field_path",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "identifier",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -1516,7 +1452,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -1549,10 +1485,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -1642,7 +1574,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -1675,10 +1607,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -1768,7 +1696,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -1801,10 +1729,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -1890,7 +1814,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -1923,10 +1847,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -2018,10 +1938,6 @@
             "named": true
           },
           {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
             "type": "record_type",
             "named": true
           },
@@ -2055,7 +1971,7 @@
       "required": false,
       "types": [
         {
-          "type": "comptime_expression_statement",
+          "type": "comptime_directive",
           "named": true
         },
         {
@@ -2149,7 +2065,7 @@
           "named": true
         },
         {
-          "type": "comptime_expression",
+          "type": "comptime_identifier",
           "named": true
         },
         {
@@ -2182,10 +2098,6 @@
         },
         {
           "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "primitive_type",
           "named": true
         },
         {
@@ -2228,73 +2140,6 @@
     }
   },
   {
-    "type": "defer_statement",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "asm_statement",
-          "named": true
-        },
-        {
-          "type": "block",
-          "named": true
-        },
-        {
-          "type": "break_statement",
-          "named": true
-        },
-        {
-          "type": "comptime_each_statement",
-          "named": true
-        },
-        {
-          "type": "comptime_expression_statement",
-          "named": true
-        },
-        {
-          "type": "comptime_if_statement",
-          "named": true
-        },
-        {
-          "type": "continue_statement",
-          "named": true
-        },
-        {
-          "type": "defer_statement",
-          "named": true
-        },
-        {
-          "type": "expression_statement",
-          "named": true
-        },
-        {
-          "type": "for_statement",
-          "named": true
-        },
-        {
-          "type": "if_statement",
-          "named": true
-        },
-        {
-          "type": "return_statement",
-          "named": true
-        },
-        {
-          "type": "value_declaration",
-          "named": true
-        },
-        {
-          "type": "variable_declaration",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "expression_statement",
     "named": true,
     "fields": {},
@@ -2327,7 +2172,7 @@
           "named": true
         },
         {
-          "type": "comptime_expression",
+          "type": "comptime_identifier",
           "named": true
         },
         {
@@ -2360,10 +2205,6 @@
         },
         {
           "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "primitive_type",
           "named": true
         },
         {
@@ -2409,16 +2250,6 @@
     "type": "field_declaration",
     "named": true,
     "fields": {
-      "comptime": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "$",
-            "named": false
-          }
-        ]
-      },
       "name": {
         "multiple": false,
         "required": true,
@@ -2451,10 +2282,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -2519,6 +2346,10 @@
             "named": true
           },
           {
+            "type": "comptime_identifier",
+            "named": true
+          },
+          {
             "type": "field_expression",
             "named": true
           },
@@ -2551,10 +2382,6 @@
             "named": true
           },
           {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
             "type": "projection_expression",
             "named": true
           },
@@ -2564,6 +2391,21 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "fin_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2599,7 +2441,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -2632,10 +2474,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -2763,10 +2601,6 @@
             "named": true
           },
           {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
             "type": "record_type",
             "named": true
           },
@@ -2841,10 +2675,6 @@
             "named": true
           },
           {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
             "type": "record_type",
             "named": true
           },
@@ -2885,10 +2715,6 @@
         },
         {
           "type": "pointer_type",
-          "named": true
-        },
-        {
-          "type": "primitive_type",
           "named": true
         },
         {
@@ -2958,10 +2784,6 @@
           "named": true
         },
         {
-          "type": "primitive_type",
-          "named": true
-        },
-        {
           "type": "record_type",
           "named": true
         },
@@ -3013,7 +2835,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -3046,10 +2868,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -3139,7 +2957,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -3172,10 +2990,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -3245,7 +3059,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -3278,10 +3092,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -3335,6 +3145,10 @@
             "named": true
           },
           {
+            "type": "comptime_identifier",
+            "named": true
+          },
+          {
             "type": "field_expression",
             "named": true
           },
@@ -3364,10 +3178,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -3425,7 +3235,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -3458,10 +3268,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -3572,7 +3378,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -3605,10 +3411,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -3694,6 +3496,10 @@
             "named": true
           },
           {
+            "type": "comptime_identifier",
+            "named": true
+          },
+          {
             "type": "field_expression",
             "named": true
           },
@@ -3723,10 +3529,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -3787,10 +3589,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -3869,7 +3667,7 @@
           "named": true
         },
         {
-          "type": "comptime_expression",
+          "type": "comptime_identifier",
           "named": true
         },
         {
@@ -3902,10 +3700,6 @@
         },
         {
           "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "primitive_type",
           "named": true
         },
         {
@@ -3976,10 +3770,6 @@
           "named": true
         },
         {
-          "type": "primitive_type",
-          "named": true
-        },
-        {
           "type": "record_type",
           "named": true
         },
@@ -3997,11 +3787,6 @@
         }
       ]
     }
-  },
-  {
-    "type": "primitive_type",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "projection_expression",
@@ -4036,7 +3821,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -4069,10 +3854,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -4126,6 +3907,10 @@
             "named": true
           },
           {
+            "type": "comptime_identifier",
+            "named": true
+          },
+          {
             "type": "field_expression",
             "named": true
           },
@@ -4155,10 +3940,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -4278,7 +4059,7 @@
           "named": true
         },
         {
-          "type": "comptime_expression",
+          "type": "comptime_identifier",
           "named": true
         },
         {
@@ -4311,10 +4092,6 @@
         },
         {
           "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "primitive_type",
           "named": true
         },
         {
@@ -4395,10 +4172,6 @@
             "named": true
           },
           {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
             "type": "record_type",
             "named": true
           },
@@ -4445,7 +4218,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -4478,10 +4251,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -4563,10 +4332,6 @@
             "named": true
           },
           {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
             "type": "record_type",
             "named": true
           },
@@ -4619,7 +4384,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -4652,10 +4417,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -4708,7 +4469,7 @@
       "required": false,
       "types": [
         {
-          "type": "comptime_expression_statement",
+          "type": "comptime_directive",
           "named": true
         },
         {
@@ -4797,10 +4558,6 @@
             "named": true
           },
           {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
             "type": "record_type",
             "named": true
           },
@@ -4871,10 +4628,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -4972,7 +4725,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -5005,10 +4758,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -5148,10 +4897,6 @@
             "named": true
           },
           {
-            "type": "primitive_type",
-            "named": true
-          },
-          {
             "type": "record_type",
             "named": true
           },
@@ -5211,10 +4956,6 @@
         },
         {
           "type": "pointer_type",
-          "named": true
-        },
-        {
-          "type": "primitive_type",
           "named": true
         },
         {
@@ -5329,7 +5070,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -5362,10 +5103,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -5562,7 +5299,7 @@
       },
       "type": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": "array_type",
@@ -5582,10 +5319,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -5635,7 +5368,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -5668,10 +5401,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -5744,7 +5473,7 @@
       },
       "type": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": "array_type",
@@ -5764,10 +5493,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -5817,7 +5542,7 @@
             "named": true
           },
           {
-            "type": "comptime_expression",
+            "type": "comptime_identifier",
             "named": true
           },
           {
@@ -5850,10 +5575,6 @@
           },
           {
             "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "primitive_type",
             "named": true
           },
           {
@@ -6060,6 +5781,10 @@
     "named": true
   },
   {
+    "type": "asm_head",
+    "named": true
+  },
+  {
     "type": "brk",
     "named": false
   },
@@ -6089,14 +5814,6 @@
     "named": false
   },
   {
-    "type": "f32",
-    "named": false
-  },
-  {
-    "type": "f64",
-    "named": false
-  },
-  {
     "type": "fin",
     "named": false
   },
@@ -6114,22 +5831,6 @@
   },
   {
     "type": "fwd",
-    "named": false
-  },
-  {
-    "type": "i16",
-    "named": false
-  },
-  {
-    "type": "i32",
-    "named": false
-  },
-  {
-    "type": "i64",
-    "named": false
-  },
-  {
-    "type": "i8",
     "named": false
   },
   {
@@ -6154,10 +5855,6 @@
   },
   {
     "type": "or",
-    "named": false
-  },
-  {
-    "type": "ptr",
     "named": false
   },
   {
@@ -6186,22 +5883,6 @@
   },
   {
     "type": "test",
-    "named": false
-  },
-  {
-    "type": "u16",
-    "named": false
-  },
-  {
-    "type": "u32",
-    "named": false
-  },
-  {
-    "type": "u64",
-    "named": false
-  },
-  {
-    "type": "u8",
     "named": false
   },
   {

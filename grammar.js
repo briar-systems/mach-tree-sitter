@@ -1,9 +1,9 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-import { TYPE_OPERAND_INTRINSICS } from "./intrinsics.js";
+import { TYPE_CONSTRUCTORS, TYPE_OPERAND_INTRINSICS } from "./intrinsics.js";
 
-// Precedence levels matching Mach's operator precedence (lowest to highest).
+// binding powers of mach's binary operators (token.infix_precedence), lowest first
 const PREC = {
     ASSIGNMENT: 1,
     LOGICAL_OR: 2,
@@ -21,25 +21,25 @@ const PREC = {
     PRIMARY: 14,
 };
 
-// Numeric type suffixes as the lexer scans them: a width letter and digits
-// (e.g. 42i64, 0xFFu32, 3.0f32); the width is checked later, not lexed.
+// a numeric suffix as the lexer scans it: a width letter and digits (42i64,
+// 0xFFu32, 3.0f32). the width is checked later, not lexed
 const INT_SUFFIX = /[uif][0-9]*/;
 const FLOAT_SUFFIX = /f[0-9]*/;
 
 const TYPE_OPERAND_INTRINSIC = choice(...TYPE_OPERAND_INTRINSICS);
+const TYPE_CONSTRUCTOR = choice(...TYPE_CONSTRUCTORS);
 
 export default grammar({
     name: "mach",
 
     extras: ($) => [/\s/, $.comment],
 
-    externals: ($) => [$.asm_body],
+    // asm_head and asm_body are the raw-text tokens of an inline-assembly
+    // block. _error_sentinel is never in the grammar: the scanner sees it valid
+    // only during error recovery, where it declines
+    externals: ($) => [$.asm_head, $.asm_body, $._error_sentinel],
 
     conflicts: ($) => [
-        // comptime path can appear as both a statement and an expression atom
-        [$.comptime_expression_statement, $._expression],
-        // a $-path: single identifier matches both call name and bare path head
-        [$.comptime_expression, $.comptime_field_path],
         // a `$` after a comptime-if block: continue the chain or start anew
         [$.comptime_if_declaration],
         [$.comptime_if_statement],
@@ -49,8 +49,6 @@ export default grammar({
         [$._primary_expression, $.generic_type, $.type_identifier],
         // identifier `[` in type position: generic_type or end of type_identifier
         [$.generic_type, $.type_identifier],
-        // a primitive name inside `[` is either an index value or a type arg
-        [$._primary_expression, $._type],
         // rec/uni `{` is a field block (type) or an initializer list (literal)
         [$.field_declaration_list, $.initializer_list],
         // function type optional return-type lookahead
@@ -70,14 +68,16 @@ export default grammar({
     rules: {
         source_file: ($) => repeat($._declaration),
 
-        // `#` is a line comment EXCEPT when immediately followed by `[` (a decorator)
+        // `#` is a line comment except when immediately followed by `[`, which
+        // opens a decorator
         comment: ($) => token(/#([^\[\r\n][^\r\n]*)?/),
 
-        // bracket decorator: #[name] or #[name(args)]; attaches to the following decl
+        // #[name] or #[name(args)]; a dotted name (`gpu.storage`) is one name
+        // only where nothing stands between its words, so it is one token
         decorator: ($) =>
             seq(
                 "#[",
-                field("name", $.identifier),
+                field("name", alias(token(/[a-zA-Z_][a-zA-Z0-9_]*(\.[a-zA-Z_][a-zA-Z0-9_]*)*/), $.identifier)),
                 optional(
                     seq(
                         "(",
@@ -88,7 +88,6 @@ export default grammar({
                 "]",
             ),
 
-        // any declaration may carry leading pub/ext flags in any order
         _declaration: ($) =>
             choice(
                 $.use_declaration,
@@ -102,13 +101,13 @@ export default grammar({
                 $.function_declaration,
                 $.test_declaration,
                 $.comptime_if_declaration,
-                $.comptime_expression_statement,
+                $.comptime_directive,
             ),
 
-        // pub / ext visibility and linkage flags, any order, zero or more
+        // pub / ext flags, any order, any count
         modifiers: ($) => repeat1(choice("pub", "ext")),
 
-        // [`decorator`...] [flags] use [alias:] module.path;
+        // [decorator...] [flags] use [alias:] module.path;
         use_declaration: ($) =>
             seq(
                 repeat($.decorator),
@@ -119,7 +118,7 @@ export default grammar({
                 ";",
             ),
 
-        // [`decorator`...] fwd [alias:] module.path;  (re-export; always public, never `pub`)
+        // [decorator...] fwd [alias:] module.path;  (a re-export, always public)
         forward_declaration: ($) =>
             seq(
                 repeat($.decorator),
@@ -131,7 +130,7 @@ export default grammar({
 
         module_path: ($) => sep1($.identifier, "."),
 
-        // [`decorator`...] [flags] def Alias: type;
+        // [decorator...] [flags] def Alias: type;
         // a bodyless `def Name;` declares a handle or abi type
         type_alias_declaration: ($) =>
             seq(
@@ -143,7 +142,7 @@ export default grammar({
                 ";",
             ),
 
-        // [`decorator`...] [flags] rec Name[T, U] { field: type; ... }
+        // [decorator...] [flags] rec Name[T, U] { field: type; ... }
         record_declaration: ($) =>
             seq(
                 repeat($.decorator),
@@ -154,7 +153,7 @@ export default grammar({
                 $.field_declaration_list,
             ),
 
-        // [`decorator`...] [flags] uni Name[T, U] { variant: type; ... }
+        // [decorator...] [flags] uni Name[T, U] { variant: type; ... }
         union_declaration: ($) =>
             seq(
                 repeat($.decorator),
@@ -165,7 +164,7 @@ export default grammar({
                 $.field_declaration_list,
             ),
 
-        // [`decorator`...] [flags] tag Name[T]: disc { case; case: payload; }
+        // [decorator...] [flags] tag Name[T]: discriminator { case; case: payload; }
         tag_declaration: ($) =>
             seq(
                 repeat($.decorator),
@@ -180,7 +179,7 @@ export default grammar({
 
         tag_case_list: ($) => seq("{", repeat($.tag_case), "}"),
 
-        // [`decorator`...] name [: payload];
+        // [decorator...] name [: payload];
         tag_case: ($) =>
             seq(
                 repeat($.decorator),
@@ -192,10 +191,8 @@ export default grammar({
         field_declaration_list: ($) =>
             seq("{", repeat($.field_declaration), "}"),
 
-        // a leading `$` marks a comptime field (shared typed-name grammar)
         field_declaration: ($) =>
             seq(
-                optional(field("comptime", "$")),
                 field("name", $.identifier),
                 ":",
                 field("type", $._type),
@@ -205,16 +202,15 @@ export default grammar({
         type_parameters: ($) =>
             seq("[", optional(seq(sep1($.identifier, ","), optional(","))), "]"),
 
-        // [`decorator`...] [flags] val name [: type] [= expr];
+        // [decorator...] [flags] val name: type [= expr];
         value_declaration: ($) =>
             seq(repeat($.decorator), optional($.modifiers), $._value_binding),
 
-        // [`decorator`...] [flags] var name [: type] [= expr];
+        // [decorator...] [flags] var name: type [= expr];
         variable_declaration: ($) =>
             seq(repeat($.decorator), optional($.modifiers), $._variable_binding),
 
-        // a local binding takes neither decorators nor flags, so `ext`, `pub`
-        // and `#[` at statement start are ordinary identifiers and errors
+        // a local binding takes neither decorators nor flags
         local_value_declaration: ($) => $._value_binding,
 
         local_variable_declaration: ($) => $._variable_binding,
@@ -223,7 +219,8 @@ export default grammar({
             seq(
                 "val",
                 field("name", $.identifier),
-                optional(seq(":", field("type", $._type))),
+                ":",
+                field("type", $._type),
                 optional(seq("=", field("value", $._expression))),
                 ";",
             ),
@@ -232,12 +229,13 @@ export default grammar({
             seq(
                 "var",
                 field("name", $.identifier),
-                optional(seq(":", field("type", $._type))),
+                ":",
+                field("type", $._type),
                 optional(seq("=", field("value", $._expression))),
                 ";",
             ),
 
-        // [`decorator`...] [flags] fun name[T](params) [return_type] (block | ;)
+        // [decorator...] [flags] fun name[T](params) [return_type] (block | ;)
         function_declaration: ($) =>
             seq(
                 repeat($.decorator),
@@ -250,22 +248,20 @@ export default grammar({
                 choice($.block, ";"),
             ),
 
+        // a pack ends the list and may take a trailing comma; a c-variadic
+        // `...` follows at least one fixed parameter
         parameter_list: ($) =>
             seq(
                 "(",
                 optional(
                     choice(
-                        // C-style variadic only: fun f(...)
-                        $.variadic_parameter,
-                        // comptime pack only: fun f(va: ...)
                         $.pack_parameter,
                         seq(
                             sep1($.parameter, ","),
                             optional(
                                 seq(
                                     ",",
-                                    // trailing C-style ... or named pack va: ...
-                                    optional(choice($.variadic_parameter, $.pack_parameter)),
+                                    optional(choice($.variadic_parameter, seq($.pack_parameter, optional(",")))),
                                 ),
                             ),
                         ),
@@ -283,14 +279,14 @@ export default grammar({
                 field("type", $._type),
             ),
 
-        // C-style variadic marker (trailing ...)
+        // the c-variadic marker, a trailing bare `...`
         variadic_parameter: ($) => "...",
 
-        // comptime variadic pack parameter: name: ...
+        // a comptime variadic pack: name: ...
         pack_parameter: ($) =>
             seq(field("name", $.identifier), ":", "..."),
 
-        // [`decorator`...] [flags] test name { body }
+        // [decorator...] [flags] test name { body }
         test_declaration: ($) =>
             seq(
                 repeat($.decorator),
@@ -300,7 +296,7 @@ export default grammar({
                 $.block,
             ),
 
-        // declaration-scope: $if (cond) { decls } $or (cond) { decls } $or { decls }
+        // declaration scope: $if (cond) { decls } $or (cond) { decls } $or { decls }
         comptime_if_declaration: ($) =>
             seq(
                 "$",
@@ -327,7 +323,10 @@ export default grammar({
 
         declaration_block: ($) => seq("{", repeat($._declaration), "}"),
 
-        // statement-scope: $if (cond) { stmts } $or (cond) { stmts } $or { stmts }
+        // a comptime directive at declaration scope, as `$error("msg");`
+        comptime_directive: ($) => seq($._expression, ";"),
+
+        // statement scope: $if (cond) { stmts } $or (cond) { stmts } $or { stmts }
         comptime_if_statement: ($) =>
             seq(
                 "$",
@@ -352,7 +351,8 @@ export default grammar({
                 seq("$", "or", $.block),
             ),
 
-        // $each iterator in iterable { body } — comptime unroll over a pack or $fields(T)
+        // $each iterator in iterable { body }: a comptime unroll over a pack,
+        // $fields(T), $cases(T) or a constant array
         comptime_each_statement: ($) =>
             seq(
                 "$",
@@ -362,40 +362,6 @@ export default grammar({
                 field("iterable", $._expression),
                 $.block,
             ),
-
-        // $intrinsic(args);  or  $path.chain;  (attribute-setter `$sym.attr = value` removed in v2.0.0)
-        comptime_expression_statement: ($) =>
-            seq($.comptime_expression, optional(";")),
-
-        // $intrinsic(args) | $size_of(T, ...) | $mach.build.os | $project.version
-        comptime_expression: ($) =>
-            seq(
-                "$",
-                choice(
-                    // $size_of(*T), $fields(T), $offset_of(T, field): the first
-                    // operand of these intrinsics is a type, so `*T`, `[N]T`,
-                    // `^T` and `Name[T]` read as types rather than expressions
-                    seq(
-                        field("name", alias(TYPE_OPERAND_INTRINSIC, $.identifier)),
-                        "(",
-                        field("type", $._type),
-                        repeat(seq(",", $._expression)),
-                        optional(","),
-                        ")",
-                    ),
-                    // $error("msg"), $type_of(e), $assert(cond, "msg")
-                    seq(
-                        field("name", $.identifier),
-                        "(",
-                        optional(seq(sep1($._expression, ","), optional(","))),
-                        ")",
-                    ),
-                    // $mach.build.os, $project.version, $bin.name  (bare comptime path)
-                    $.comptime_field_path,
-                ),
-            ),
-
-        comptime_field_path: ($) => sep1($.identifier, "."),
 
         block: ($) => seq("{", repeat($._statement), "}"),
 
@@ -408,11 +374,10 @@ export default grammar({
                 $.return_statement,
                 $.break_statement,
                 $.continue_statement,
-                $.defer_statement,
+                $.fin_statement,
                 $.asm_statement,
                 $.comptime_if_statement,
                 $.comptime_each_statement,
-                $.comptime_expression_statement,
                 $.block,
                 $.expression_statement,
             ),
@@ -452,21 +417,22 @@ export default grammar({
 
         continue_statement: ($) => prec(1, seq("cnt", ";")),
 
-        // fin statement (runs at scope exit — Mach's defer)
-        defer_statement: ($) => seq("fin", $._statement),
+        // fin { body }: runs the block when the enclosing block exits
+        fin_statement: ($) => seq("fin", $.block),
 
-        // asm <isa> { raw assembly body }
+        // [#[noreturn]] asm <selection> { raw assembly }: the head is masc's
+        // selection, raw text to the `{` on its line, and the body is raw text
+        // brace-balanced in the head's dialect
         asm_statement: ($) =>
             seq(
+                repeat($.decorator),
                 "asm",
-                field("isa", $.identifier),
+                field("head", $.asm_head),
                 "{",
-                field("body", $.asm_body),
+                optional(field("body", $.asm_body)),
                 "}",
             ),
 
-        // _expression is the top-level expression rule covering assignment and
-        // all non-assignment forms; precedence climbing falls out of the table.
         _expression: ($) =>
             choice(
                 $.assignment_expression,
@@ -480,12 +446,11 @@ export default grammar({
                 $.array_literal,
                 $.record_literal,
                 $.union_literal,
-                $.comptime_expression,
                 $._postfix_expression,
             ),
 
         // call, index, field access, projection, and pack spread form a single
-        // left-recursive chain so the LR parser keeps `[ ( . .[` as valid shifts.
+        // left-recursive chain so the LR parser keeps `[ ( . .[` as valid shifts
         _postfix_expression: ($) =>
             choice(
                 $.call_expression,
@@ -501,15 +466,17 @@ export default grammar({
             choice(
                 $.identifier,
                 $._keyword_identifier,
-                // primitive type names are ordinary identifiers; they appear in
-                // value position as type arguments to intrinsics ($size_of(u32))
-                $.primitive_type,
+                $.comptime_identifier,
                 $.integer_literal,
                 $.float_literal,
                 $.char_literal,
                 $.string_literal,
                 $.nil_literal,
             ),
+
+        // $name: an intrinsic's callee or the head of a comptime read
+        // ($mach.build.sys, $project.version)
+        comptime_identifier: ($) => seq("$", field("name", $.identifier)),
 
         // a = b  (right-associative)
         assignment_expression: ($) =>
@@ -571,7 +538,7 @@ export default grammar({
                 ),
             ),
 
-        // sel place.case / sel place.[case] — case test; binds tighter than
+        // sel place.case / sel place.[case]: a case test, binding tighter than
         // every binary operator and looser than postfix
         sel_expression: ($) =>
             prec(PREC.UNARY, seq("sel", field("operand", $._expression))),
@@ -588,15 +555,37 @@ export default grammar({
             ),
 
         // expr(args) or expr[types](args); `x[a, b](args)` also reads as a
-        // range index called, and like the compiler the generic call wins
+        // range index called, and like the compiler the generic call wins. an
+        // intrinsic that takes a type reads its first argument as a type
         call_expression: ($) =>
-            prec.left(
-                PREC.POSTFIX,
-                seq(
-                    field("function", $._postfix_expression),
-                    optional(prec.dynamic(1, $.type_arguments)),
-                    $.argument_list,
+            choice(
+                prec.left(
+                    PREC.POSTFIX,
+                    seq(
+                        field("function", $._postfix_expression),
+                        optional(prec.dynamic(1, $.type_arguments)),
+                        field("arguments", $.argument_list),
+                    ),
                 ),
+                prec.left(
+                    PREC.POSTFIX,
+                    seq(
+                        field("function", alias($._type_operand_intrinsic, $.comptime_identifier)),
+                        field("arguments", alias($._type_operand_argument_list, $.argument_list)),
+                    ),
+                ),
+            ),
+
+        _type_operand_intrinsic: ($) =>
+            seq("$", field("name", alias(TYPE_OPERAND_INTRINSIC, $.identifier))),
+
+        _type_operand_argument_list: ($) =>
+            seq(
+                "(",
+                field("type", $._type),
+                repeat(seq(",", $._expression)),
+                optional(","),
+                ")",
             ),
 
         type_arguments: ($) =>
@@ -633,7 +622,7 @@ export default grammar({
                 ),
             ),
 
-        // v.[f] — comptime field projection; `.` then `[` disambiguates from member
+        // v.[f]: comptime field projection; `.` then `[` tells it from a member
         projection_expression: ($) =>
             prec.left(
                 PREC.POSTFIX,
@@ -646,7 +635,7 @@ export default grammar({
                 ),
             ),
 
-        // expr... — pack spread; used as the trailing argument in a pack-tailed call
+        // expr...: a pack spread, the trailing argument of a pack-tailed call
         pack_spread_expression: ($) =>
             prec.left(
                 PREC.POSTFIX,
@@ -655,7 +644,7 @@ export default grammar({
 
         parenthesized_expression: ($) => seq("(", $._expression, ")"),
 
-        // Name{...}, module.Name{...}, or Name[T]{...}
+        // Name{...}, module.Name{...}, Name[T]{...}, or a vector f32x4{...}
         typed_literal: ($) =>
             prec.dynamic(
                 1,
@@ -680,11 +669,11 @@ export default grammar({
                 ),
             ),
 
-        // [N]Type{ values }
+        // [N]Type{ values } or [_]Type{ values }
         array_literal: ($) =>
             prec.dynamic(2, seq($.array_type, $.initializer_list)),
 
-        // rec { field: value, ... } — anonymous record literal
+        // rec { field: value, ... }: an anonymous record literal
         record_literal: ($) =>
             prec.dynamic(
                 1,
@@ -697,7 +686,7 @@ export default grammar({
                 ),
             ),
 
-        // uni { field: value, ... } — anonymous union literal
+        // uni { field: value, ... }: an anonymous union literal
         union_literal: ($) =>
             prec.dynamic(
                 1,
@@ -740,9 +729,10 @@ export default grammar({
                 alias(choice("rec", "uni", "sel", "brk", "cnt"), $.identifier),
             ),
 
+        // primitive names (u8, f32x4, ptr) are not keywords: they are
+        // type_identifiers resolved by name, as the compiler reads them
         _type: ($) =>
             choice(
-                $.primitive_type,
                 $.secret_type,
                 $.pointer_type,
                 $.array_type,
@@ -754,28 +744,19 @@ export default grammar({
                 $.type_identifier,
             ),
 
-        // $pointee_of(T) / $discriminant_of(T) — comptime type constructors;
+        // $pointee_of(T) / $discriminant_of(T): the comptime type constructors;
         // dynamic precedence favours the type reading over an index expression
         // holding an intrinsic call when both are live after `identifier [`
         comptime_type: ($) =>
             prec.dynamic(
                 1,
-                seq("$", field("name", $.identifier), "(", field("type", $._type), ")"),
-            ),
-
-        primitive_type: ($) =>
-            choice(
-                "u8",
-                "u16",
-                "u32",
-                "u64",
-                "i8",
-                "i16",
-                "i32",
-                "i64",
-                "f32",
-                "f64",
-                "ptr",
+                seq(
+                    "$",
+                    field("name", alias(TYPE_CONSTRUCTOR, $.identifier)),
+                    "(",
+                    field("type", $._type),
+                    ")",
+                ),
             ),
 
         // ^type marks the value carried by a type as secret
@@ -790,7 +771,7 @@ export default grammar({
         // *type (nesting **type falls out of the recursion)
         pointer_type: ($) => prec.left(seq("*", $._type)),
 
-        // [N]type
+        // [N]type, or [_]type with the length inferred
         array_type: ($) =>
             prec.left(
                 seq(
@@ -802,7 +783,7 @@ export default grammar({
             ),
 
         // fun(types) [return_type]; parameters are bare types, a trailing
-        // `...` marks a C-variadic signature
+        // `...` marks a c-variadic signature
         function_type: ($) =>
             seq(
                 "fun",
@@ -818,7 +799,7 @@ export default grammar({
             ),
 
         // Name[T, U]; no prec.left so tree-sitter can GLR-fork between a generic
-        // type and an index expression after `identifier [`.
+        // type and an index expression after `identifier [`
         generic_type: ($) =>
             seq(
                 field("name", choice($.identifier, $.type_identifier)),
@@ -834,37 +815,38 @@ export default grammar({
         // anonymous uni { ... } used as a type
         union_type: ($) => seq("uni", $.field_declaration_list),
 
-        // a type name; supports simple (Point) and qualified (core.Thing) paths
+        // a type name: simple (Point), qualified (core.Thing) or a field
+        // descriptor's type (f.type)
         type_identifier: ($) => sep1($.identifier, "."),
 
-        // 42, 0xFF, 0b1010, 0o77, 1_000_000, 42i64, 0xFFu32
+        // 42, 0xFF, 0b1010, 0o77, 1_000_000, 0x_1F, 42i64, 0xFFu32
         integer_literal: ($) =>
             token(
                 choice(
                     seq(
                         "0",
                         choice("x", "X"),
-                        /[0-9a-fA-F][0-9a-fA-F_]*/,
+                        /_*[0-9a-fA-F][0-9a-fA-F_]*/,
                         optional(INT_SUFFIX),
                     ),
                     seq(
                         "0",
                         choice("b", "B"),
-                        /[01][01_]*/,
+                        /_*[01][01_]*/,
                         optional(INT_SUFFIX),
                     ),
                     seq(
                         "0",
                         choice("o", "O"),
-                        /[0-7][0-7_]*/,
+                        /_*[0-7][0-7_]*/,
                         optional(INT_SUFFIX),
                     ),
                     seq(/[0-9][0-9_]*/, optional(INT_SUFFIX)),
                 ),
             ),
 
-        // 3.14, 1.0, 0.5e10, 1.5E-3, 1e0f32, 3.14f64; a fraction or an
-        // exponent makes it a float
+        // 3.14, 0.5e10, 1.5E-3, 1e0f32, 0.25f16; a fraction or an exponent
+        // makes it a float
         float_literal: ($) =>
             token(
                 seq(
@@ -881,7 +863,7 @@ export default grammar({
                 ),
             ),
 
-        // 'c' with escapes \n \t \r \\ \' \0 \xNN
+        // 'c' with escapes \n \t \r \\ \' \" \0 \xNN
         char_literal: ($) =>
             token(
                 seq(
@@ -889,25 +871,33 @@ export default grammar({
                     choice(
                         /\\['"\\ntr0]/,
                         /\\x[0-9a-fA-F]{2}/,
-                        /[^'\\]/,
+                        /[^'\\\r\n]/,
                     ),
                     "'",
                 ),
             ),
 
-        // "..." with escapes \n \t \r \\ \' \" \0 \xNN; may span lines
+        // "..." on one line with escapes, or a multiline string: lines that
+        // each start with `\\`, read raw
         string_literal: ($) =>
             token(
-                seq(
-                    '"',
-                    repeat(
-                        choice(
-                            /\\['"\\ntr0]/,
-                            /\\x[0-9a-fA-F]{2}/,
-                            /[^"\\]/,
+                choice(
+                    seq(
+                        '"',
+                        repeat(
+                            choice(
+                                /\\['"\\ntr0]/,
+                                /\\x[0-9a-fA-F]{2}/,
+                                /[^"\\\r\n]/,
+                            ),
                         ),
+                        '"',
                     ),
-                    '"',
+                    seq(
+                        "\\\\",
+                        /[^\r\n]*/,
+                        repeat(seq(/\r?\n[ \t]*/, "\\\\", /[^\r\n]*/)),
+                    ),
                 ),
             ),
 
@@ -915,7 +905,7 @@ export default grammar({
     },
 });
 
-// Comma-separated list of one or more items.
+// comma-separated list of one or more items
 function sep1(rule, separator) {
     return seq(rule, repeat(seq(separator, rule)));
 }
