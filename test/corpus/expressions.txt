@@ -1232,3 +1232,170 @@ val hit: bool = sel v.[c];
       operand: (projection_expression
         object: (identifier)
         index: (identifier)))))
+
+================================================================================
+comptime: a call through a comptime read
+================================================================================
+
+val HARDWARE: u8 = $mach.build.ct_mul(low, 64);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (identifier)
+    type: (type_identifier
+      (identifier))
+    value: (call_expression
+      function: (field_expression
+        object: (field_expression
+          object: (comptime_identifier
+            name: (identifier))
+          field: (identifier))
+        field: (identifier))
+      arguments: (argument_list
+        (identifier)
+        (integer_literal)))))
+
+================================================================================
+comptime: $zeroize statement
+================================================================================
+
+fun wipe(p: *^u8, n: u64) {
+    $zeroize(p, n);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (pointer_type
+          (secret_type
+            type: (type_identifier
+              (identifier)))))
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    (block
+      (expression_statement
+        (call_expression
+          function: (comptime_identifier
+            name: (identifier))
+          arguments: (argument_list
+            (identifier)
+            (identifier)))))))
+
+================================================================================
+comptime: $holds_secret takes a type operand
+================================================================================
+
+fun f() {
+    $if ($holds_secret(Wide)) { counter = counter + 1; }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list)
+    (block
+      (comptime_if_statement
+        condition: (call_expression
+          function: (comptime_identifier
+            name: (identifier))
+          arguments: (argument_list
+            type: (type_identifier
+              (identifier))))
+        (block
+          (expression_statement
+            (assignment_expression
+              left: (identifier)
+              right: (binary_expression
+                left: (identifier)
+                right: (integer_literal)))))))))
+
+================================================================================
+typed literal: vector literal
+================================================================================
+
+fun scale(v: f32x4) f32x4 {
+    ret v * f32x4{2.0, 2.0, 2.0, 2.0};
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    return_type: (type_identifier
+      (identifier))
+    (block
+      (return_statement
+        (binary_expression
+          left: (identifier)
+          right: (typed_literal
+            type: (type_identifier
+              (identifier))
+            (initializer_list
+              (initializer_field
+                value: (float_literal))
+              (initializer_field
+                value: (float_literal))
+              (initializer_field
+                value: (float_literal))
+              (initializer_field
+                value: (float_literal)))))))))
+
+================================================================================
+tag literal: negative payload
+================================================================================
+
+val d: Shape = Shape.line{-1};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (identifier)
+    type: (type_identifier
+      (identifier))
+    value: (typed_literal
+      type: (type_identifier
+        (identifier)
+        (identifier))
+      (initializer_list
+        (initializer_field
+          value: (unary_expression
+            operand: (integer_literal)))))))
+
+================================================================================
+cast: bit reinterpret then convert
+================================================================================
+
+val bits: u64 = 1.5f16:~u16::u64;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (identifier)
+    type: (type_identifier
+      (identifier))
+    value: (cast_expression
+      value: (cast_expression
+        value: (float_literal)
+        type: (type_identifier
+          (identifier)))
+      type: (type_identifier
+        (identifier)))))

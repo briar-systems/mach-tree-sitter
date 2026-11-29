@@ -1114,3 +1114,158 @@ fun f(
     (block
       (return_statement
         (identifier)))))
+
+================================================================================
+asm: noreturn decorator on a block
+================================================================================
+
+fun leave(code: i64) {
+    #[noreturn]
+    asm x86-64 {
+        mov rdi, {code}  # exit status }
+        mov eax, 60
+        syscall
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    (block
+      (asm_statement
+        (decorator
+          name: (identifier))
+        head: (asm_head)
+        body: (asm_body)))))
+
+================================================================================
+asm: aarch64 dialect comments and char constants
+================================================================================
+
+fun f() {
+    asm armv8-a {
+        // a brace } in a comment
+        mov x0, #'{'
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list)
+    (block
+      (asm_statement
+        head: (asm_head)
+        body: (asm_body)))))
+
+================================================================================
+asm: risc-v head
+================================================================================
+
+fun f(code: i64) {
+    asm rv64i {
+        mv a0, {code}  # a brace { in a comment
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    (block
+      (asm_statement
+        head: (asm_head)
+        body: (asm_body)))))
+
+================================================================================
+asm: webassembly dialect comments
+================================================================================
+
+fun f(code: i64) {
+    asm mvp {
+        ;; a brace } in a line comment
+        (; a block (; nested } ;) comment ;)
+        local.get {code}
+        drop
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    (block
+      (asm_statement
+        head: (asm_head)
+        body: (asm_body)))))
+
+================================================================================
+asm: head with extensions
+================================================================================
+
+fun f() {
+    asm x86-64,avx2 {
+        vzeroupper
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list)
+    (block
+      (asm_statement
+        head: (asm_head)
+        body: (asm_body)))))
+
+================================================================================
+asm: identifier named asm outside statement start
+================================================================================
+
+fun f(xs: [2]i64) {
+    val asm: i64 = xs[0];
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameter_list
+      (parameter
+        name: (identifier)
+        type: (array_type
+          size: (integer_literal)
+          element: (type_identifier
+            (identifier)))))
+    (block
+      (value_declaration
+        name: (identifier)
+        type: (type_identifier
+          (identifier))
+        value: (index_expression
+          object: (identifier)
+          index: (integer_literal))))))

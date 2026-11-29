@@ -732,3 +732,65 @@ val same: bool = eq[$discriminant_of(T)](a, b);
       arguments: (argument_list
         (identifier)
         (identifier)))))
+
+================================================================================
+type: u1, half, wide integer, vector and secret fields
+================================================================================
+
+rec Wide {
+    flag: u1;
+    half: f16;
+    big:  u512;
+    sig:  i256;
+    lane: f32x4;
+    key:  ^u64;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (record_declaration
+    name: (identifier)
+    (field_declaration_list
+      (field_declaration
+        name: (identifier)
+        type: (type_identifier
+          (identifier)))
+      (field_declaration
+        name: (identifier)
+        type: (type_identifier
+          (identifier)))
+      (field_declaration
+        name: (identifier)
+        type: (type_identifier
+          (identifier)))
+      (field_declaration
+        name: (identifier)
+        type: (type_identifier
+          (identifier)))
+      (field_declaration
+        name: (identifier)
+        type: (type_identifier
+          (identifier)))
+      (field_declaration
+        name: (identifier)
+        type: (secret_type
+          type: (type_identifier
+            (identifier)))))))
+
+================================================================================
+type: inferred array length
+================================================================================
+
+val E: [_]u8 = "abc";
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (identifier)
+    type: (array_type
+      size: (identifier)
+      element: (type_identifier
+        (identifier)))
+    value: (string_literal)))

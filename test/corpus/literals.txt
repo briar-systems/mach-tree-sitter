@@ -964,3 +964,78 @@ val d: bool = $is_float(f32);
       arguments: (argument_list
         type: (type_identifier
           (identifier))))))
+
+================================================================================
+string: multiline
+================================================================================
+
+val BANNER: [_]u8 =
+    \\first line
+    \\second line
+;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (identifier)
+    type: (array_type
+      size: (identifier)
+      element: (type_identifier
+        (identifier)))
+    value: (string_literal)))
+
+================================================================================
+string: multiline ends at a line that does not start with backslashes
+================================================================================
+
+val A: [_]u8 =
+    \\one "quoted" line, read raw \n
+;
+val B: u8 = 1;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (identifier)
+    type: (array_type
+      size: (identifier)
+      element: (type_identifier
+        (identifier)))
+    value: (string_literal))
+  (value_declaration
+    name: (identifier)
+    type: (type_identifier
+      (identifier))
+    value: (integer_literal)))
+
+================================================================================
+integer: hex with leading underscore and suffix
+================================================================================
+
+val HEX: u32 = 0x_1F_u32;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (identifier)
+    type: (type_identifier
+      (identifier))
+    value: (integer_literal)))
+
+================================================================================
+float: f16 suffix
+================================================================================
+
+val H: f16 = 0.25f16;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (identifier)
+    type: (type_identifier
+      (identifier))
+    value: (float_literal)))

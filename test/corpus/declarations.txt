@@ -143,6 +143,7 @@ val n = 42;
 --------------------------------------------------------------------------------
 
 
+
 ================================================================================
 var: a binding without a type is refused
 :error
@@ -151,6 +152,7 @@ var: a binding without a type is refused
 var n = 42;
 
 --------------------------------------------------------------------------------
+
 
 
 ================================================================================
@@ -1207,3 +1209,127 @@ test later { }
       name: (identifier))
     name: (identifier)
     (block)))
+
+================================================================================
+decorator: dotted gpu decorators
+================================================================================
+
+rec Buf { v: [4]u32; }
+
+#[gpu.storage(0, 0)]
+var data: Buf;
+
+#[gpu.stage("compute")]
+#[gpu.workgroup(1, 1, 1)]
+fun main() {
+    data.v[0] = data.v[0] + 5;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (record_declaration
+    name: (identifier)
+    (field_declaration_list
+      (field_declaration
+        name: (identifier)
+        type: (array_type
+          size: (integer_literal)
+          element: (type_identifier
+            (identifier))))))
+  (variable_declaration
+    (decorator
+      name: (identifier)
+      (integer_literal)
+      (integer_literal))
+    name: (identifier)
+    type: (type_identifier
+      (identifier)))
+  (function_declaration
+    (decorator
+      name: (identifier)
+      (string_literal))
+    (decorator
+      name: (identifier)
+      (integer_literal)
+      (integer_literal)
+      (integer_literal))
+    name: (identifier)
+    (parameter_list)
+    (block
+      (expression_statement
+        (assignment_expression
+          left: (index_expression
+            object: (field_expression
+              object: (identifier)
+              field: (identifier))
+            index: (integer_literal))
+          right: (binary_expression
+            left: (index_expression
+              object: (field_expression
+                object: (identifier)
+                field: (identifier))
+              index: (integer_literal))
+            right: (integer_literal)))))))
+
+================================================================================
+ext var with a decorator
+================================================================================
+
+#[symbol("probe_counter")]
+pub ext var counter: i64;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (decorator
+      name: (identifier)
+      (string_literal))
+    (modifiers)
+    name: (identifier)
+    type: (type_identifier
+      (identifier))))
+
+================================================================================
+comptime: $error directive at declaration scope
+================================================================================
+
+$if ($mach.build.sys == $mach.sys.linux) {
+    val ON_LINUX: u1 = 1;
+}
+$or {
+    $error("unsupported system");
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comptime_if_declaration
+    condition: (binary_expression
+      left: (field_expression
+        object: (field_expression
+          object: (comptime_identifier
+            name: (identifier))
+          field: (identifier))
+        field: (identifier))
+      right: (field_expression
+        object: (field_expression
+          object: (comptime_identifier
+            name: (identifier))
+          field: (identifier))
+        field: (identifier)))
+    (declaration_block
+      (value_declaration
+        name: (identifier)
+        type: (type_identifier
+          (identifier))
+        value: (integer_literal)))
+    (comptime_or_declaration_clause
+      (declaration_block
+        (comptime_directive
+          (call_expression
+            function: (comptime_identifier
+              name: (identifier))
+            arguments: (argument_list
+              (string_literal))))))))
