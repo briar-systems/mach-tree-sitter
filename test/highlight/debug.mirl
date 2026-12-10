@@ -40,6 +40,7 @@ fun f(x: i32) i32 {
     val s: ptr = alloca[i32, pointer: ptr]() holds [v0][32, 32];
     #            ^ function.builtin
     #                        ^ property
+    #      ^ type.builtin
     #                                        ^ keyword.modifier
     #                                               ^ constant
     val d: i64 = asm["nop" {dst: out reg(0) i64, src: in mem i64} reads under "rv64i"](x);

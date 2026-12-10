@@ -158,8 +158,14 @@
 (keyed_immediate
   key: (identifier) @property)
 
-(keyed_immediate
+; a keyed value is a row's word, or a type: pointer: ptr
+((keyed_immediate
   value: (identifier) @constant)
+  (#not-match? @constant "^([if][0-9]+|bf16|ptr|vec|handle)$"))
+
+((keyed_immediate
+  value: (identifier) @type.builtin)
+  (#match? @type.builtin "^([if][0-9]+|bf16|ptr|vec|handle)$"))
 
 (asm_operand
   name: (identifier) @variable.parameter)
