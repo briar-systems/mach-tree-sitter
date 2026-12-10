@@ -291,3 +291,115 @@ fun f(vec: vec[4, i32], x: i64) {
           opcode: (path
             (identifier))
           arguments: (operands))))))
+
+================================================================================
+body: names the text form also spells as words
+================================================================================
+
+fun f(spec: i64, vec: vec[4, i32]) i64 {
+    val ptr: ptr = inttoptr[ptr](spec);
+    val op: i64 = call holds(ptr, 1::i64) at l0;
+    cbr(op) in, at;
+in:
+    ret(spec);
+at:
+    br zero(op);
+zero(holds: i64):
+    ret(holds);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (path
+      (identifier))
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier)))
+      (parameter
+        name: (identifier)
+        type: (generic_type
+          name: (type_identifier
+            (identifier))
+          (integer)
+          (type_identifier
+            (identifier)))))
+    results: (parameter_type
+      type: (type_identifier
+        (identifier)))
+    body: (body
+      (instruction
+        results: (result
+          name: (identifier)
+          type: (type_identifier
+            (identifier)))
+        operation: (operation
+          opcode: (path
+            (identifier))
+          (immediates
+            (type_identifier
+              (identifier)))
+          arguments: (operands
+            (identifier))))
+      (instruction
+        results: (result
+          name: (identifier)
+          type: (type_identifier
+            (identifier)))
+        operation: (call_operation
+          opcode: (path
+            (identifier))
+          callee: (path
+            (identifier))
+          arguments: (operands
+            (identifier)
+            (typed_literal
+              value: (integer)
+              type: (type_identifier
+                (identifier))))
+          (location
+            (identifier))))
+      (instruction
+        operation: (operation
+          opcode: (path
+            (identifier))
+          arguments: (operands
+            (identifier))
+          target: (target
+            block: (identifier))
+          target: (target
+            block: (identifier))))
+      (label
+        name: (identifier))
+      (instruction
+        operation: (operation
+          opcode: (path
+            (identifier))
+          arguments: (operands
+            (identifier))))
+      (label
+        name: (identifier))
+      (instruction
+        operation: (operation
+          opcode: (path
+            (identifier))
+          target: (target
+            block: (identifier)
+            arguments: (operands
+              (identifier)))))
+      (label
+        name: (identifier)
+        parameters: (label_parameters
+          (parameter
+            name: (identifier)
+            type: (type_identifier
+              (identifier)))))
+      (instruction
+        operation: (operation
+          opcode: (path
+            (identifier))
+          arguments: (operands
+            (identifier)))))))

@@ -54,12 +54,51 @@
       "type": "PATTERN",
       "value": "[A-Za-z_][A-Za-z0-9_]*"
     },
+    "_word": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "at"
+              },
+              {
+                "type": "STRING",
+                "value": "in"
+              },
+              {
+                "type": "STRING",
+                "value": "holds"
+              },
+              {
+                "type": "STRING",
+                "value": "spec"
+              },
+              {
+                "type": "STRING",
+                "value": "op"
+              }
+            ]
+          },
+          "named": true,
+          "value": "identifier"
+        }
+      ]
+    },
     "path": {
       "type": "SEQ",
       "members": [
         {
           "type": "SYMBOL",
-          "name": "identifier"
+          "name": "_word"
         },
         {
           "type": "REPEAT",
@@ -1058,7 +1097,7 @@
           "name": "name",
           "content": {
             "type": "SYMBOL",
-            "name": "identifier"
+            "name": "_word"
           }
         },
         {
@@ -1211,7 +1250,7 @@
     },
     "type_identifier": {
       "type": "SYMBOL",
-      "name": "identifier"
+      "name": "_word"
     },
     "generic_type": {
       "type": "SEQ",
@@ -2923,7 +2962,7 @@
           "name": "name",
           "content": {
             "type": "SYMBOL",
-            "name": "identifier"
+            "name": "_word"
           }
         },
         {
@@ -3293,7 +3332,7 @@
           "name": "name",
           "content": {
             "type": "SYMBOL",
-            "name": "identifier"
+            "name": "_word"
           }
         },
         {
@@ -3564,7 +3603,7 @@
           "name": "block",
           "content": {
             "type": "SYMBOL",
-            "name": "identifier"
+            "name": "_word"
           }
         },
         {
@@ -3787,7 +3826,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "identifier"
+          "name": "_word"
         },
         {
           "type": "SYMBOL",
@@ -4449,12 +4488,16 @@
   ],
   "conflicts": [
     [
+      "_decorator_value",
+      "array_type"
+    ],
+    [
       "label",
       "path"
     ],
     [
-      "_decorator_value",
-      "array_type"
+      "_word",
+      "spec_literal"
     ],
     [
       "path",

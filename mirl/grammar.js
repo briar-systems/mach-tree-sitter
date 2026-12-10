@@ -5,6 +5,9 @@
 // told apart by position, never by a list, since the rows change between
 // versions of mirl
 
+// the words that are keywords only where a name may also stand
+const CONTEXTUAL = ["at", "in", "holds", "spec", "op"];
+
 const commaSep = (rule) => optional(commaSep1(rule));
 const commaSep1 = (rule) => seq(rule, repeat(seq(",", rule)));
 
@@ -16,10 +19,12 @@ export default grammar({
     word: ($) => $.identifier,
 
     conflicts: ($) => [
-        // a block's label and an operation both open with a name and `(`
-        [$.label, $.path],
         // `[3]` is a list of one number or the count of an array type
         [$._decorator_value, $.array_type],
+        // a block's label and an operation both open with a name and `(`
+        [$.label, $.path],
+        // `spec` is a value's name or opens a specialization constant
+        [$._word, $.spec_literal],
         // a binding's step `trunc[i64](t)` and a vector literal `vec[2, i8]{1, 2}`
         [$.path, $.type_identifier],
     ],
@@ -45,8 +50,12 @@ export default grammar({
 
         identifier: ($) => /[A-Za-z_][A-Za-z0-9_]*/,
 
+        // a value, a block or a type may be named by a word the text form
+        // also spells, as front ends take names from their source
+        _word: ($) => choice($.identifier, alias(choice(...CONTEXTUAL), $.identifier)),
+
         // a `.` joins idents only with nothing around it
-        path: ($) => seq($.identifier, repeat(seq(token.immediate("."), $.identifier))),
+        path: ($) => seq($._word, repeat(seq(token.immediate("."), $.identifier))),
 
         integer: ($) => token(choice(/0x[0-9A-Fa-f][0-9A-Fa-f_]*/, /[0-9][0-9_]*/)),
 
@@ -168,7 +177,7 @@ export default grammar({
             seq("(", commaSep(choice($.parameter, $.parameter_type, $.variadic_parameter)), ")"),
 
         parameter: ($) =>
-            seq(field("name", $.identifier), ":", field("type", $._type), optional($.extension)),
+            seq(field("name", $._word), ":", field("type", $._type), optional($.extension)),
 
         parameter_type: ($) => prec.right(seq(field("type", $._type), optional($.extension))),
 
@@ -191,7 +200,7 @@ export default grammar({
 
         // the integer, float and pointer types, a vector's and a handle's
         // head and a named structure or union are all spelled as an ident
-        type_identifier: ($) => $.identifier,
+        type_identifier: ($) => $._word,
 
         // ptr[4], vec[4, f32], handle[spirv.image, f32, 1, 0]
         generic_type: ($) =>
@@ -440,7 +449,7 @@ export default grammar({
         body: ($) => seq("{", repeat(choice($.label, $.binding, $.instruction)), "}"),
 
         label: ($) =>
-            seq(field("name", $.identifier), optional(field("parameters", $.label_parameters)), ":"),
+            seq(field("name", $._word), optional(field("parameters", $.label_parameters)), ":"),
 
         label_parameters: ($) => seq("(", commaSep1($.parameter), ")"),
 
@@ -481,7 +490,7 @@ export default grammar({
 
         result_list: ($) => seq("(", commaSep1($.result), ")"),
 
-        result: ($) => seq(field("name", $.identifier), ":", field("type", $._type)),
+        result: ($) => seq(field("name", $._word), ":", field("type", $._type)),
 
         // the rows whose first operand is a callee, written before the
         // parentheses: bare when a function of the module, its value otherwise
@@ -512,7 +521,7 @@ export default grammar({
         target: ($) =>
             seq(
                 optional(seq(field("case", choice($.integer, $.negative_literal)), ":")),
-                field("block", $.identifier),
+                field("block", $._word),
                 optional(field("arguments", $.operands)),
             ),
 
@@ -531,7 +540,7 @@ export default grammar({
 
         operands: ($) => seq("(", commaSep($._operand), ")"),
 
-        _operand: ($) => choice($.identifier, $._typed_literal),
+        _operand: ($) => choice($._word, $._typed_literal),
 
         immediates: ($) => seq(token.immediate("["), commaSep($._immediate), "]"),
 
