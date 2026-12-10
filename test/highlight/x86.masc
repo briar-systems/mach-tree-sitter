@@ -1,0 +1,53 @@
+    .intel_syntax noprefix
+#   ^ keyword.directive
+#                 ^ variable
+    .type std.memory.raw_fill, @function
+#   ^ keyword.directive
+#         ^ variable
+#                              ^ attribute
+    .section .text, "ax", @progbits, unique, 1
+#                   ^ string
+#                         ^ attribute
+#                                            ^ number
+std.memory.raw_fill:
+# <- label
+.Ltmp1:
+# <- label
+    .loc 0 10 9 prologue_end
+#   ^ keyword.directive
+#          ^ number
+    mov qword ptr [rsp - 24], rdi
+#   ^ function.builtin
+#       ^ keyword.modifier
+#             ^ keyword.modifier
+#                 ^ punctuation.bracket
+#                  ^ variable.builtin
+#                      ^ operator
+#                        ^ number
+#                             ^ variable.builtin
+    call helper@PLT
+#   ^ function.builtin
+#        ^ variable
+#              ^ attribute
+1:  lock add dword ptr fs:[rax + 4*rcx - 8], 1
+# <- label
+#   ^ function.builtin
+#        ^ function.builtin
+#                      ^ variable.builtin
+#                                  ^ variable.builtin
+    {vex3} vaddps zmm0 {k1}{z}, zmm1, dword ptr [rax]{1to16}
+#    ^ attribute
+#          ^ function.builtin
+#                 ^ variable.builtin
+#                       ^ variable.builtin
+#                                                     ^ attribute
+    jne 1b
+#   ^ function.builtin
+#       ^ label
+    inc rdi; inc eax
+#            ^ function.builtin
+#                ^ variable.builtin
+    .byte 0xc1, 0xc1, 0x01  # rol ecx, 1
+#   ^ keyword.directive
+#         ^ number
+#                           ^ comment

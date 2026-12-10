@@ -43,6 +43,8 @@ jobs:
         run: npm run conformance
       - name: parse the pinned mirl release
         run: npm run conformance:mirl
+      - name: parse the masc listings
+        run: npm run conformance:masc
 
   binding:
     if: github.base_ref == 'main' || inputs.heavy == 'all' || inputs.heavy == 'binding'

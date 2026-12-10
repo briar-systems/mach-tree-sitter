@@ -1,0 +1,20 @@
+# risc-v
+    .option arch, rv64i2p1_m2p0_zbb1p0
+#   ^ keyword.directive
+.Ltmp12:
+# <- label
+    auipc a0, %pcrel_hi(table)
+#   ^ function.builtin
+#         ^ variable.builtin
+#             ^ attribute
+#                       ^ variable
+    addi a0, a0, %pcrel_lo(.Ltmp12)
+#                          ^ variable
+    lw a1, %lo(factor)(a1)
+#          ^ attribute
+#              ^ variable
+#                      ^ variable.builtin
+    c.addi16sp sp, -64
+#   ^ function.builtin
+#              ^ variable.builtin
+#                   ^ number

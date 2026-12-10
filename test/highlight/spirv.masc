@@ -1,0 +1,11 @@
+; constants, a float and a string
+; constants, a float and a string
+; <- comment
+	OpEntryPoint GLCompute %1 "main"
+;	^ function.builtin
+;	                       ^ variable
+;	                          ^ string
+	%5 = OpConstant %3 0.5
+;	^ variable
+;	     ^ function.builtin
+;	                   ^ number.float

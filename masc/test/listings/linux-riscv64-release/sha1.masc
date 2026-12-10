@@ -1,0 +1,817 @@
+	.globl std.compat.sha1.rotl
+	.hidden std.compat.sha1.rotl
+	.type std.compat.sha1.rotl, @function
+	.size std.compat.sha1.rotl, .Ltmp2 - std.compat.sha1.rotl
+	.globl std.compat.sha1.process_block
+	.hidden std.compat.sha1.process_block
+	.type std.compat.sha1.process_block, @function
+	.size std.compat.sha1.process_block, .Ltmp33 - std.compat.sha1.process_block
+	.globl std.compat.sha1.make
+	.hidden std.compat.sha1.make
+	.type std.compat.sha1.make, @function
+	.size std.compat.sha1.make, .Ltmp38 - std.compat.sha1.make
+	.globl std.compat.sha1.update
+	.hidden std.compat.sha1.update
+	.type std.compat.sha1.update, @function
+	.size std.compat.sha1.update, .Ltmp52 - std.compat.sha1.update
+	.globl std.memory.raw_copy
+	.type std.memory.raw_copy, @function
+	.globl std.compat.sha1.put_be
+	.hidden std.compat.sha1.put_be
+	.type std.compat.sha1.put_be, @function
+	.size std.compat.sha1.put_be, .Ltmp55 - std.compat.sha1.put_be
+	.globl std.compat.sha1.final
+	.hidden std.compat.sha1.final
+	.type std.compat.sha1.final, @function
+	.size std.compat.sha1.final, .Ltmp67 - std.compat.sha1.final
+	.globl std.compat.sha1.hash
+	.hidden std.compat.sha1.hash
+	.type std.compat.sha1.hash, @function
+	.size std.compat.sha1.hash, .Ltmp73 - std.compat.sha1.hash
+	.globl std.compat.sha1.DIGEST_SIZE
+	.hidden std.compat.sha1.DIGEST_SIZE
+	.type std.compat.sha1.DIGEST_SIZE, @object
+	.size std.compat.sha1.DIGEST_SIZE, 8
+	.globl std.compat.sha1.BLOCK_SIZE
+	.hidden std.compat.sha1.BLOCK_SIZE
+	.type std.compat.sha1.BLOCK_SIZE, @object
+	.size std.compat.sha1.BLOCK_SIZE, 8
+	.text
+	.balign 16
+	.balign 2, 0
+std.compat.sha1.rotl:
+.Ltmp1:
+.Ltmp0:
+	.cfi_startproc
+	sext.w t0, a0
+	sext.w t1, a1
+	sltiu t2, t1, 32
+	negw t2, t2
+	andi a0, t1, 31
+	sllw a0, t0, a0
+	and t2, a0, t2
+	li a0, 32
+	subw t1, a0, t1
+	sltiu a0, t1, 32
+	negw a0, a0
+	andi t1, t1, 31
+	srlw t0, t0, t1
+	and t0, t0, a0
+	or t0, t2, t0
+	c.mv a0, t0
+	c.jr ra
+	.cfi_endproc
+.Ltmp2:
+	.section .text, "ax", @progbits, unique, 1
+	.balign 16
+	.balign 2, 0
+std.compat.sha1.process_block:
+.Ltmp4:
+.Ltmp3:
+	.cfi_startproc
+	c.addi16sp sp, -320
+	.cfi_def_cfa sp, 320
+	c.li t0, 0
+.Ltmp5:
+	c.mv t1, sp
+	c.add t1, t0
+	c.li t2, 0
+	sd t2, 0(t1)
+	c.li t2, 0
+	sd t2, 8(t1)
+	c.li t2, 0
+	sd t2, 16(t1)
+	c.li t2, 0
+	sd t2, 24(t1)
+	addi t0, t0, 32
+	li t1, 320
+	bne t0, t1, .Ltmp5
+.Ltmp6:
+	c.li t0, 0
+.Ltmp7:
+	slli t1, t0, 2
+	add t2, a1, t1
+	lb t2, 0(t2)
+	zext.b t2, t2
+	slliw t2, t2, 24
+	addi a2, t1, 1
+	c.add a2, a1
+	lb a2, 0(a2)
+	zext.b a2, a2
+	slliw a2, a2, 16
+	or t2, t2, a2
+	addi a2, t1, 2
+	c.add a2, a1
+	lb a2, 0(a2)
+	zext.b a2, a2
+	slliw a2, a2, 8
+	or t2, t2, a2
+	c.addi t1, 3
+	c.add t1, a1
+	lb t1, 0(t1)
+	zext.b t1, t1
+	or t1, t2, t1
+	slli t2, t0, 2
+	c.mv a2, sp
+	c.add t2, a2
+	sw t1, 0(t2)
+	addi t1, t0, 1
+	slli t2, t1, 2
+	add a2, a1, t2
+	lb a2, 0(a2)
+	zext.b a2, a2
+	slliw a2, a2, 24
+	addi a3, t2, 1
+	c.add a3, a1
+	lb a3, 0(a3)
+	zext.b a3, a3
+	slliw a3, a3, 16
+	c.or a2, a3
+	addi a3, t2, 2
+	c.add a3, a1
+	lb a3, 0(a3)
+	zext.b a3, a3
+	slliw a3, a3, 8
+	c.or a2, a3
+	c.addi t2, 3
+	c.add t2, a1
+	lb t2, 0(t2)
+	zext.b t2, t2
+	or t2, a2, t2
+	c.slli t1, 2
+	c.mv a2, sp
+	c.add t1, a2
+	sw t2, 0(t1)
+	c.addi t0, 2
+	c.li t1, 16
+	bltu t0, t1, .Ltmp7
+.Ltmp8:
+	li t1, 80
+	sub t1, t1, t0
+	andi t1, t1, 1
+	c.li t2, 0
+	bne t1, t2, .Ltmp10
+.Ltmp9:
+	li t1, 80
+	bltu t0, t1, .Ltmp14
+	c.j .Ltmp17
+.Ltmp10:
+	li t1, 80
+	bgeu t0, t1, .Ltmp17
+.Ltmp11:
+	addi t1, t0, -3
+	c.slli t1, 2
+	c.mv t2, sp
+	c.add t1, t2
+	lw t1, 0(t1)
+	addi t2, t0, -8
+	c.slli t2, 2
+	c.mv a1, sp
+	c.add t2, a1
+	lw t2, 0(t2)
+	xor t1, t1, t2
+	addi t2, t0, -14
+	c.slli t2, 2
+	c.mv a1, sp
+	c.add t2, a1
+	lw t2, 0(t2)
+	xor t1, t1, t2
+	addi t2, t0, -16
+	c.slli t2, 2
+	c.mv a1, sp
+	c.add t2, a1
+	lw t2, 0(t2)
+	xor t1, t1, t2
+.Ltmp12:
+	slliw t2, t1, 1
+	srliw t1, t1, 31
+	or t1, t2, t1
+.Ltmp13:
+	slli t2, t0, 2
+	c.mv a1, sp
+	c.add t2, a1
+	sw t1, 0(t2)
+	c.addi t0, 1
+	li t1, 80
+	bgeu t0, t1, .Ltmp17
+.Ltmp14:
+	addi t1, t0, -3
+	c.slli t1, 2
+	c.mv t2, sp
+	c.add t1, t2
+	lw t1, 0(t1)
+	addi t2, t0, -8
+	c.slli t2, 2
+	c.mv a1, sp
+	c.add t2, a1
+	lw t2, 0(t2)
+	xor t1, t1, t2
+	addi t2, t0, -14
+	c.slli t2, 2
+	c.mv a1, sp
+	c.add t2, a1
+	lw t2, 0(t2)
+	xor t1, t1, t2
+	addi t2, t0, -16
+	c.slli t2, 2
+	c.mv a1, sp
+	c.add t2, a1
+	lw t2, 0(t2)
+	xor t1, t1, t2
+.Ltmp15:
+	slliw t2, t1, 1
+	srliw t1, t1, 31
+	or t1, t2, t1
+.Ltmp16:
+	slli t2, t0, 2
+	c.mv a1, sp
+	c.add t2, a1
+	sw t1, 0(t2)
+	addi t1, t0, 1
+	addi t2, t0, -2
+	c.slli t2, 2
+	c.mv a1, sp
+	c.add t2, a1
+	lw t2, 0(t2)
+	addi a1, t0, -7
+	c.slli a1, 2
+	c.mv a2, sp
+	c.add a1, a2
+	c.lw a1, 0(a1)
+	xor t2, t2, a1
+	addi a1, t0, -13
+	c.slli a1, 2
+	c.mv a2, sp
+	c.add a1, a2
+	c.lw a1, 0(a1)
+	xor t2, t2, a1
+	addi a1, t0, -15
+	c.slli a1, 2
+	c.mv a2, sp
+	c.add a1, a2
+	c.lw a1, 0(a1)
+	xor t2, t2, a1
+	slliw a1, t2, 1
+	srliw t2, t2, 31
+	or t2, a1, t2
+	c.slli t1, 2
+	c.mv a1, sp
+	c.add t1, a1
+	sw t2, 0(t1)
+	c.addi t0, 2
+	li t1, 80
+	bltu t0, t1, .Ltmp14
+.Ltmp17:
+	lw t0, 0(a0)
+	addi t1, a0, 4
+	lw t2, 4(a0)
+	addi a1, a0, 8
+	c.lw a2, 8(a0)
+	addi a3, a0, 12
+	c.lw a4, 12(a0)
+	addi a5, a0, 16
+	lw a6, 16(a0)
+.Ltmp18:
+	c.li a7, 0
+.Ltmp19:
+	c.li t3, 20
+	bltu a7, t3, .Ltmp21
+	c.j .Ltmp22
+.Ltmp20:
+	lw a6, 0(a0)
+	addw a6, a6, t3
+	sw a6, 0(a0)
+	lw a0, 0(t1)
+	addw t0, a0, t0
+	sw t0, 0(t1)
+	lw t0, 0(a1)
+	addw t0, t0, t2
+	sw t0, 0(a1)
+	lw t0, 0(a3)
+	addw t0, t0, a2
+	sw t0, 0(a3)
+	lw t0, 0(a5)
+	addw t0, t0, a4
+	sw t0, 0(a5)
+	c.j .Ltmp27
+.Ltmp21:
+	and t3, t2, a2
+	not t4, t2
+	and t4, t4, a4
+	or t3, t3, t4
+	lui t4, 370728
+	addiw t4, t4, -1639
+	c.j .Ltmp29
+.Ltmp22:
+	li t3, 40
+	bgeu a7, t3, .Ltmp24
+.Ltmp23:
+	xor t3, t2, a2
+	xor t3, t3, a4
+	lui t4, 454047
+	addiw t4, t4, -1119
+	c.j .Ltmp29
+.Ltmp24:
+	li t3, 60
+	bgeu a7, t3, .Ltmp26
+.Ltmp25:
+	and t3, t2, a2
+	and t4, t2, a4
+	or t3, t3, t4
+	and t4, a2, a4
+	or t3, t3, t4
+	lui t4, 586172
+	addiw t4, t4, -804
+	c.j .Ltmp29
+.Ltmp26:
+	xor t3, t2, a2
+	xor t3, t3, a4
+	lui t4, 828972
+	addiw t4, t4, 470
+	c.j .Ltmp29
+.Ltmp27:
+	.cfi_remember_state
+	c.addi16sp sp, 320
+	.cfi_def_cfa sp, 0
+	c.jr ra
+.Ltmp28:
+	.cfi_restore_state
+	addw t3, t5, t3
+	addw a6, t3, a6
+	addw a6, a6, t4
+	slli t3, a7, 2
+	c.mv t4, sp
+	c.add t3, t4
+	lw t3, 0(t3)
+	addw a6, a6, t3
+	c.j .Ltmp31
+.Ltmp29:
+	slliw t5, t0, 5
+	srliw t6, t0, 27
+	or t5, t5, t6
+	c.j .Ltmp28
+.Ltmp30:
+	c.addi a7, 1
+	c.mv t3, a6
+	li a6, 80
+	bltu a7, a6, .Ltmp32
+	c.j .Ltmp20
+.Ltmp31:
+	slliw t3, t2, 30
+	srliw t2, t2, 2
+	or t2, t3, t2
+	c.j .Ltmp30
+.Ltmp32:
+	c.mv a6, a4
+	c.mv a4, a2
+	c.mv a2, t2
+	c.mv t2, t0
+	c.mv t0, t3
+	c.li t3, 20
+	bltu a7, t3, .Ltmp21
+	c.j .Ltmp22
+	.cfi_endproc
+.Ltmp33:
+	.section .text, "ax", @progbits, unique, 2
+	.balign 16
+	.balign 2, 0
+std.compat.sha1.make:
+.Ltmp35:
+.Ltmp34:
+	.cfi_startproc
+	c.li t0, 0
+.Ltmp36:
+	add t1, a0, t0
+	c.li t2, 0
+	sd t2, 0(t1)
+	c.li t2, 0
+	sd t2, 8(t1)
+	c.li t2, 0
+	sd t2, 16(t1)
+	c.li t2, 0
+	sd t2, 24(t1)
+	addi t0, t0, 32
+	li t1, 96
+	bne t0, t1, .Ltmp36
+.Ltmp37:
+	c.li t0, 0
+	sd t0, 96(a0)
+	lui t0, 422994
+	addiw t0, t0, 769
+	sw t0, 0(a0)
+	lui t0, 982235
+	addiw t0, t0, -1143
+	sw t0, 4(a0)
+	lui t0, 625582
+	addiw t0, t0, -770
+	sw t0, 8(a0)
+	lui t0, 66341
+	addiw t0, t0, 1142
+	sw t0, 12(a0)
+	lui t0, 802094
+	addiw t0, t0, 496
+	sw t0, 16(a0)
+	c.li t0, 0
+	sd t0, 88(a0)
+	c.li t0, 0
+	sd t0, 96(a0)
+	c.jr ra
+	.cfi_endproc
+.Ltmp38:
+	.section .text, "ax", @progbits, unique, 3
+	.balign 16
+	.balign 2, 0
+std.compat.sha1.update:
+.Ltmp40:
+.Ltmp39:
+	.cfi_startproc
+	c.addi16sp sp, -64
+	.cfi_def_cfa sp, 64
+	c.sdsp ra, 56(sp)
+	.cfi_offset ra, -8
+	c.sdsp s0, 48(sp)
+	.cfi_offset s0, -16
+	c.sdsp s1, 40(sp)
+	.cfi_offset s1, -24
+	c.sdsp s2, 32(sp)
+	.cfi_offset s2, -32
+	c.sdsp s3, 24(sp)
+	.cfi_offset s3, -40
+	c.sdsp s4, 16(sp)
+	.cfi_offset s4, -48
+	c.sdsp s5, 8(sp)
+	.cfi_offset s5, -56
+	c.mv s0, a0
+	c.mv s1, a1
+	c.mv s2, a2
+	ld t0, 96(s0)
+	c.add t0, s2
+	sd t0, 96(s0)
+	addi s3, s0, 88
+	ld t0, 88(s0)
+	c.li t1, 0
+	bltu t1, t0, .Ltmp42
+.Ltmp41:
+	c.li t0, 0
+	addi s4, t0, 64
+	bgeu s2, s4, .Ltmp45
+	c.j .Ltmp48
+.Ltmp42:
+	li ra, 64
+	sub ra, ra, t0
+	sltu t1, s2, ra
+	c.addi t1, -1
+	xor ra, s2, ra
+	and ra, ra, t1
+	xor s4, ra, s2
+	addi s5, s0, 20
+	add a0, s5, t0
+	c.mv a1, s1
+	c.mv a2, s4
+	call std.memory.raw_copy
+	ld t0, 0(s3)
+	c.add t0, s4
+	sd t0, 0(s3)
+	li t1, 64
+	beq t0, t1, .Ltmp44
+.Ltmp43:
+	c.mv t0, s4
+	addi s4, t0, 64
+	bgeu s2, s4, .Ltmp45
+	c.j .Ltmp48
+.Ltmp44:
+	c.mv a0, s0
+	c.mv a1, s5
+	call std.compat.sha1.process_block
+	c.li t0, 0
+	sd t0, 0(s3)
+	c.mv t0, s4
+	addi s4, t0, 64
+	bltu s2, s4, .Ltmp48
+.Ltmp45:
+	add a1, s1, t0
+	c.mv a0, s0
+	call std.compat.sha1.process_block
+	addi s5, s4, 64
+	bltu s2, s5, .Ltmp49
+.Ltmp46:
+	add a1, s1, s4
+	c.mv a0, s0
+	call std.compat.sha1.process_block
+	c.mv t0, s5
+	addi s4, t0, 64
+	bgeu s2, s4, .Ltmp45
+.Ltmp47:
+	bltu t0, s2, .Ltmp50
+	c.j .Ltmp51
+.Ltmp48:
+	bltu t0, s2, .Ltmp50
+	c.j .Ltmp51
+.Ltmp49:
+	c.mv t0, s4
+	bgeu t0, s2, .Ltmp51
+.Ltmp50:
+	sub s2, s2, t0
+	addi a0, s0, 20
+	add a1, s1, t0
+	c.mv a2, s2
+	call std.memory.raw_copy
+	sd s2, 0(s3)
+.Ltmp51:
+	.cfi_remember_state
+	c.ldsp s5, 8(sp)
+	.cfi_restore s5
+	c.ldsp s4, 16(sp)
+	.cfi_restore s4
+	c.ldsp s3, 24(sp)
+	.cfi_restore s3
+	c.ldsp s2, 32(sp)
+	.cfi_restore s2
+	c.ldsp s1, 40(sp)
+	.cfi_restore s1
+	c.ldsp s0, 48(sp)
+	.cfi_restore s0
+	c.ldsp ra, 56(sp)
+	.cfi_restore ra
+	c.addi16sp sp, 64
+	.cfi_def_cfa sp, 0
+	c.jr ra
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp52:
+	.section .text, "ax", @progbits, unique, 4
+	.balign 16
+	.balign 2, 0
+std.compat.sha1.put_be:
+.Ltmp54:
+.Ltmp53:
+	.cfi_startproc
+	sext.w t0, a2
+	srliw t1, t0, 24
+	c.slli t1, 56
+	srai t1, t1, 56
+	add t2, a0, a1
+	sb t1, 0(t2)
+	srliw t1, t0, 16
+	c.slli t1, 56
+	srai t1, t1, 56
+	addi t2, a1, 1
+	c.add t2, a0
+	sb t1, 0(t2)
+	srliw t1, t0, 8
+	c.slli t1, 56
+	srai t1, t1, 56
+	addi t2, a1, 2
+	c.add t2, a0
+	sb t1, 0(t2)
+	c.slli t0, 56
+	srai t0, t0, 56
+	addi t1, a1, 3
+	c.add t1, a0
+	sb t0, 0(t1)
+	c.jr ra
+	.cfi_endproc
+.Ltmp55:
+	.section .text, "ax", @progbits, unique, 5
+	.balign 16
+	.balign 2, 0
+std.compat.sha1.final:
+.Ltmp57:
+.Ltmp56:
+	.cfi_startproc
+	c.addi16sp sp, -48
+	.cfi_def_cfa sp, 48
+	c.sdsp ra, 40(sp)
+	.cfi_offset ra, -8
+	c.sdsp s0, 32(sp)
+	.cfi_offset s0, -16
+	c.sdsp s1, 24(sp)
+	.cfi_offset s1, -24
+	c.sdsp s2, 16(sp)
+	.cfi_offset s2, -32
+	c.sdsp s3, 8(sp)
+	.cfi_offset s3, -40
+	c.sdsp s4, 0(sp)
+	.cfi_offset s4, -48
+	c.mv s0, a0
+	c.mv s1, a1
+	ld ra, 96(s0)
+	slli s2, ra, 3
+	addi s3, s0, 20
+	addi s4, s0, 88
+	ld ra, 88(s0)
+	c.add ra, s3
+	li t0, -128
+	sb t0, 0(ra)
+	ld ra, 88(s0)
+	c.addi ra, 1
+	sd ra, 88(s0)
+	li t0, 56
+	bgeu t0, ra, .Ltmp62
+.Ltmp58:
+	ld ra, 0(s4)
+	li t0, 64
+	bgeu ra, t0, .Ltmp61
+.Ltmp59:
+	c.add ra, s3
+	c.li t0, 0
+	sb t0, 0(ra)
+	ld ra, 0(s4)
+	c.addi ra, 1
+	sd ra, 0(s4)
+	ld ra, 0(s4)
+	li t0, 64
+	bgeu ra, t0, .Ltmp61
+.Ltmp60:
+	c.add ra, s3
+	c.li t0, 0
+	sb t0, 0(ra)
+	ld ra, 0(s4)
+	c.addi ra, 1
+	sd ra, 0(s4)
+	ld ra, 0(s4)
+	li t0, 64
+	bltu ra, t0, .Ltmp59
+.Ltmp61:
+	c.mv a0, s0
+	c.mv a1, s3
+	call std.compat.sha1.process_block
+	c.li ra, 0
+	sd ra, 0(s4)
+.Ltmp62:
+	ld ra, 0(s4)
+	li t0, 56
+	bgeu ra, t0, .Ltmp65
+.Ltmp63:
+	c.add ra, s3
+	c.li t0, 0
+	sb t0, 0(ra)
+	ld ra, 0(s4)
+	c.addi ra, 1
+	sd ra, 0(s4)
+	ld ra, 0(s4)
+	li t0, 56
+	bgeu ra, t0, .Ltmp65
+.Ltmp64:
+	c.add ra, s3
+	c.li t0, 0
+	sb t0, 0(ra)
+	ld ra, 0(s4)
+	c.addi ra, 1
+	sd ra, 0(s4)
+	ld ra, 0(s4)
+	li t0, 56
+	bltu ra, t0, .Ltmp63
+.Ltmp65:
+	srli ra, s2, 56
+	c.slli ra, 56
+	srai ra, ra, 56
+	sb ra, 76(s0)
+	srli ra, s2, 48
+	c.slli ra, 56
+	srai ra, ra, 56
+	sb ra, 77(s0)
+	srli ra, s2, 40
+	c.slli ra, 56
+	srai ra, ra, 56
+	sb ra, 78(s0)
+	srli ra, s2, 32
+	c.slli ra, 56
+	srai ra, ra, 56
+	sb ra, 79(s0)
+	srli ra, s2, 24
+	c.slli ra, 56
+	srai ra, ra, 56
+	sb ra, 80(s0)
+	srli ra, s2, 16
+	c.slli ra, 56
+	srai ra, ra, 56
+	sb ra, 81(s0)
+	srli ra, s2, 8
+	c.slli ra, 56
+	srai ra, ra, 56
+	sb ra, 82(s0)
+	slli ra, s2, 56
+	srai ra, ra, 56
+	sb ra, 83(s0)
+	c.mv a0, s0
+	c.mv a1, s3
+	call std.compat.sha1.process_block
+	lw ra, 0(s0)
+	c.li a1, 0
+	c.mv a0, s1
+	c.mv a2, ra
+	call std.compat.sha1.put_be
+	lw ra, 4(s0)
+	c.li a1, 4
+	c.mv a0, s1
+	c.mv a2, ra
+	call std.compat.sha1.put_be
+	lw ra, 8(s0)
+	c.li a1, 8
+	c.mv a0, s1
+	c.mv a2, ra
+	call std.compat.sha1.put_be
+	lw ra, 12(s0)
+	c.li a1, 12
+	c.mv a0, s1
+	c.mv a2, ra
+	call std.compat.sha1.put_be
+	lw ra, 16(s0)
+	c.li a1, 16
+	c.mv a0, s1
+	c.mv a2, ra
+	call std.compat.sha1.put_be
+.Ltmp66:
+	.cfi_remember_state
+	c.ldsp s4, 0(sp)
+	.cfi_restore s4
+	c.ldsp s3, 8(sp)
+	.cfi_restore s3
+	c.ldsp s2, 16(sp)
+	.cfi_restore s2
+	c.ldsp s1, 24(sp)
+	.cfi_restore s1
+	c.ldsp s0, 32(sp)
+	.cfi_restore s0
+	c.ldsp ra, 40(sp)
+	.cfi_restore ra
+	c.addi16sp sp, 48
+	.cfi_def_cfa sp, 0
+	c.jr ra
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp67:
+	.section .text, "ax", @progbits, unique, 6
+	.balign 16
+	.balign 2, 0
+std.compat.sha1.hash:
+.Ltmp69:
+.Ltmp68:
+	.cfi_startproc
+	c.addi16sp sp, -240
+	.cfi_def_cfa sp, 240
+	c.sdsp ra, 232(sp)
+	.cfi_offset ra, -8
+	c.sdsp s0, 224(sp)
+	.cfi_offset s0, -16
+	c.sdsp s1, 216(sp)
+	.cfi_offset s1, -24
+	c.sdsp s2, 208(sp)
+	.cfi_offset s2, -32
+	c.mv s0, a0
+	c.mv s1, a1
+	c.mv s2, a2
+	c.addi4spn a0, sp, 104
+	call std.compat.sha1.make
+	c.li ra, 0
+.Ltmp70:
+	addi t0, sp, 104
+	c.add t0, ra
+	c.mv t1, sp
+	c.add t1, ra
+	ld t2, 0(t0)
+	ld a0, 8(t0)
+	ld a1, 16(t0)
+	ld t0, 24(t0)
+	sd t2, 0(t1)
+	sd a0, 8(t1)
+	sd a1, 16(t1)
+	sd t0, 24(t1)
+	addi ra, ra, 32
+	li t0, 96
+	bne ra, t0, .Ltmp70
+.Ltmp71:
+	c.ldsp ra, 200(sp)
+	c.sdsp ra, 96(sp)
+	c.mv a0, sp
+	c.mv a1, s0
+	c.mv a2, s1
+	call std.compat.sha1.update
+	c.mv a0, sp
+	c.mv a1, s2
+	call std.compat.sha1.final
+.Ltmp72:
+	.cfi_remember_state
+	c.ldsp s2, 208(sp)
+	.cfi_restore s2
+	c.ldsp s1, 216(sp)
+	.cfi_restore s1
+	c.ldsp s0, 224(sp)
+	.cfi_restore s0
+	c.ldsp ra, 232(sp)
+	.cfi_restore ra
+	c.addi16sp sp, 240
+	.cfi_def_cfa sp, 0
+	c.jr ra
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp73:
+	.section .rodata, "a", @progbits
+	.balign 8
+std.compat.sha1.DIGEST_SIZE:
+	.byte 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.section .rodata, "a", @progbits, unique, 7
+	.balign 8
+std.compat.sha1.BLOCK_SIZE:
+	.byte 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

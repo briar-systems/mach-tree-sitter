@@ -1,0 +1,906 @@
+	.globl std.memory.range_valid
+	.hidden std.memory.range_valid
+	.globl std.memory.range_scaled
+	.hidden std.memory.range_scaled
+	.globl std.memory.ranges_overlap
+	.hidden std.memory.ranges_overlap
+	.globl std.memory.raw_fill
+	.hidden std.memory.raw_fill
+	.globl std.memory.copy_short
+	.hidden std.memory.copy_short
+	.globl std.memory.copy_forward
+	.hidden std.memory.copy_forward
+	.globl std.memory.copy_backward
+	.hidden std.memory.copy_backward
+	.globl std.memory.raw_copy
+	.hidden std.memory.raw_copy
+	.globl std.memory.raw_move
+	.hidden std.memory.raw_move
+	.globl std.memory.raw_zero
+	.hidden std.memory.raw_zero
+	.globl std.memory.raw_equal
+	.hidden std.memory.raw_equal
+	.globl std.memory.SWEEP_SPAN
+	.hidden std.memory.SWEEP_SPAN
+	.text
+	.balign 16
+	.balign 16, 0
+std.memory.range_valid:
+Ltmp1:
+Ltmp0:
+	.cfi_startproc
+	sub sp, sp, #16
+	.cfi_def_cfa sp, 16
+	stp x29, x30, [sp]
+	.cfi_offset x29, -16
+	.cfi_offset x30, -8
+	mov x29, sp
+	.cfi_def_cfa x29, 16
+	cbz x1, #Ltmp3
+Ltmp2:
+	sub x1, x1, #1
+	mov x2, #-1
+	sub x2, x2, x0
+	cmp x1, x2
+	cset w1, ls
+	cmp x0, #0
+	mov w0, #0
+	csel x0, x0, x1, eq
+	b #Ltmp4
+Ltmp3:
+	mov w0, #1
+Ltmp4:
+	and w0, w0, #255
+	.cfi_remember_state
+	mov sp, x29
+	.cfi_def_cfa sp, 16
+	ldp x29, x30, [sp]
+	.cfi_restore x30
+	.cfi_restore x29
+	add sp, sp, #16
+	.cfi_def_cfa sp, 0
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+Ltmp5:
+	.balign 16, 0
+std.memory.range_scaled:
+Ltmp7:
+Ltmp6:
+	.cfi_startproc
+	sub sp, sp, #48
+	.cfi_def_cfa sp, 48
+	stp x29, x30, [sp, #32]
+	.cfi_offset x29, -16
+	.cfi_offset x30, -8
+	stp x20, x19, [sp, #16]
+	.cfi_offset x19, -24
+	.cfi_offset x20, -32
+	str x21, [sp, #8]
+	.cfi_offset x21, -40
+	add x29, sp, #32
+	.cfi_def_cfa x29, 16
+	add x19, x0, #0
+	add x20, x1, #0
+	add x21, x2, #0
+	orr x1, xzr, #8
+	add x0, x21, #0
+	bl #std.memory.range_valid
+	and w0, w0, #255
+	cmp w0, #1
+	b.ne #Ltmp12
+Ltmp8:
+	cbz x19, #Ltmp11
+Ltmp9:
+	cbz x19, #Ltmp14
+Ltmp10:
+	mov x0, #-1
+	udiv x0, x0, x19
+	cmp x0, x20
+	cset w0, cc
+	cbnz w0, #Ltmp12
+Ltmp11:
+	mul x0, x19, x20
+	str x0, [x21]
+	mov w0, #1
+	b #Ltmp13
+Ltmp12:
+	mov w0, #0
+Ltmp13:
+	and w0, w0, #255
+	.cfi_remember_state
+	sub sp, x29, #32
+	.cfi_def_cfa sp, 48
+	ldp x21, x20, [sp, #8]
+	.cfi_restore x21
+	.cfi_restore x20
+	ldr x19, [sp, #24]
+	.cfi_restore x19
+	ldp x29, x30, [sp, #32]
+	.cfi_restore x30
+	.cfi_restore x29
+	add sp, sp, #48
+	.cfi_def_cfa sp, 0
+	ret
+Ltmp14:
+	.cfi_restore_state
+	udf #0
+	.cfi_endproc
+Ltmp15:
+	.balign 16, 0
+std.memory.ranges_overlap:
+Ltmp17:
+Ltmp16:
+	.cfi_startproc
+	sub sp, sp, #48
+	.cfi_def_cfa sp, 48
+	stp x29, x30, [sp, #32]
+	.cfi_offset x29, -16
+	.cfi_offset x30, -8
+	stp x20, x19, [sp, #16]
+	.cfi_offset x19, -24
+	.cfi_offset x20, -32
+	stp x22, x21, [sp]
+	.cfi_offset x21, -40
+	.cfi_offset x22, -48
+	add x29, sp, #32
+	.cfi_def_cfa x29, 16
+	add x19, x0, #0
+	add x20, x1, #0
+	add x21, x2, #0
+	add x22, x3, #0
+	cbz x20, #Ltmp23
+Ltmp18:
+	cbz x22, #Ltmp23
+Ltmp19:
+	add x0, x19, #0
+	add x1, x20, #0
+	bl #std.memory.range_valid
+	and w0, w0, #255
+	cmp w0, #1
+	b.ne #Ltmp21
+Ltmp20:
+	add x0, x21, #0
+	add x1, x22, #0
+	bl #std.memory.range_valid
+	and w0, w0, #255
+	cmp w0, #1
+	b.eq #Ltmp22
+Ltmp21:
+	mov w0, #1
+	b #Ltmp24
+Ltmp22:
+	sub x0, x22, #1
+	add x0, x0, x21
+	cmp x19, x0
+	cset w1, ls
+	sub x2, x20, #1
+	add x2, x19, x2
+	cmp x21, x2
+	cset w2, ls
+	cmp x19, x0
+	csel x0, x2, x1, ls
+	b #Ltmp24
+Ltmp23:
+	mov w0, #0
+Ltmp24:
+	and w0, w0, #255
+	.cfi_remember_state
+	sub sp, x29, #32
+	.cfi_def_cfa sp, 48
+	ldp x22, x21, [sp]
+	.cfi_restore x22
+	.cfi_restore x21
+	ldp x20, x19, [sp, #16]
+	.cfi_restore x20
+	.cfi_restore x19
+	ldp x29, x30, [sp, #32]
+	.cfi_restore x30
+	.cfi_restore x29
+	add sp, sp, #48
+	.cfi_def_cfa sp, 0
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+Ltmp25:
+	.balign 16, 0
+std.memory.raw_fill:
+Ltmp27:
+Ltmp26:
+	.cfi_startproc
+	sub sp, sp, #16
+	.cfi_def_cfa sp, 16
+	stp x29, x30, [sp]
+	.cfi_offset x29, -16
+	.cfi_offset x30, -8
+	mov x29, sp
+	.cfi_def_cfa x29, 16
+	add x3, x0, #0
+	cbz x3, #Ltmp56
+Ltmp28:
+	cbz x2, #Ltmp56
+Ltmp29:
+	cmp x2, #0
+	b.hi #Ltmp31
+Ltmp30:
+	mov x4, #0
+	b #Ltmp37
+Ltmp31:
+	mov x4, #0
+Ltmp32:
+	add x5, x3, x4
+	and x5, x5, #7
+	cbz x5, #Ltmp37
+Ltmp33:
+	add x5, x0, x4
+	strb w1, [x5]
+	add x4, x4, #1
+	cmp x4, x2
+	cset w5, cc
+	cbz w5, #Ltmp37
+Ltmp34:
+	add x5, x3, x4
+	and x5, x5, #7
+	cbz x5, #Ltmp37
+Ltmp35:
+	add x5, x0, x4
+	strb w1, [x5]
+	add x4, x4, #1
+	cmp x4, x2
+	cset w5, cc
+	cbz w5, #Ltmp37
+Ltmp36:
+	add x5, x3, x4
+	and x5, x5, #7
+	cbnz x5, #Ltmp33
+Ltmp37:
+	and w5, w1, #255
+	mov x6, #72340172838076673
+	mul x5, x6, x5
+	sub x6, x2, x4
+	cmp x6, #8
+	b.cc #Ltmp41
+Ltmp38:
+	add x6, x3, x4
+	str x5, [x6]
+	add x4, x4, #8
+	sub x6, x2, x4
+	cmp x6, #8
+	b.cc #Ltmp42
+Ltmp39:
+	add x6, x3, x4
+	str x5, [x6]
+	add x4, x4, #8
+	sub x6, x2, x4
+	cmp x6, #8
+	b.cs #Ltmp38
+Ltmp40:
+	cmp x4, x2
+	cset w3, cc
+	cbnz w3, #Ltmp47
+	b #Ltmp43
+Ltmp41:
+	cmp x4, x2
+	cset w3, cc
+	cbnz w3, #Ltmp47
+	b #Ltmp43
+Ltmp42:
+	cmp x4, x2
+	cset w3, cc
+	cbnz w3, #Ltmp47
+Ltmp43:
+	sub x3, x2, x4
+	tbnz x3, #0, #Ltmp45
+Ltmp44:
+	cmp x4, x2
+	cset w3, cc
+	cbnz w3, #Ltmp55
+	b #Ltmp56
+Ltmp45:
+	cmp x4, x2
+	cset w3, cc
+	cbz w3, #Ltmp56
+Ltmp46:
+	add x3, x0, x4
+	strb w1, [x3]
+	add x4, x4, #1
+	cmp x4, x2
+	cset w3, cc
+	cbnz w3, #Ltmp55
+	b #Ltmp56
+Ltmp47:
+	sub x3, x2, x4
+	add x4, x0, x4
+	dup v0.16b, w1
+	and x5, x3, #18446744073709551600
+	cmp x5, #0
+	cset w6, ne
+	cbz x5, #Ltmp50
+Ltmp48:
+	mov x7, #0
+Ltmp49:
+	add x8, x4, x7
+	str q0, [x8]
+	add x7, x7, #16
+	cmp x7, x5
+	cset w8, ne
+	cbnz w8, #Ltmp49
+Ltmp50:
+	cmp x5, x3
+	cset w7, ne
+	cbz w7, #Ltmp54
+Ltmp51:
+	cbnz w6, #Ltmp53
+Ltmp52:
+	add x6, x4, x5
+	strb w1, [x6]
+	add x5, x5, #1
+	cmp x5, x3
+	cset w6, ne
+	cbnz w6, #Ltmp52
+	b #Ltmp54
+Ltmp53:
+	sub x3, x3, #16
+	add x3, x4, x3
+	str q0, [x3]
+Ltmp54:
+	add x4, x2, #0
+	cmp x4, x2
+	cset w3, cc
+	cbz w3, #Ltmp56
+Ltmp55:
+	add x3, x0, x4
+	strb w1, [x3]
+	add x3, x4, #1
+	add x3, x0, x3
+	strb w1, [x3]
+	add x4, x4, #2
+	cmp x4, x2
+	cset w3, cc
+	cbnz w3, #Ltmp55
+Ltmp56:
+	.cfi_remember_state
+	mov sp, x29
+	.cfi_def_cfa sp, 16
+	ldp x29, x30, [sp]
+	.cfi_restore x30
+	.cfi_restore x29
+	add sp, sp, #16
+	.cfi_def_cfa sp, 0
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+Ltmp57:
+	.balign 16, 0
+std.memory.copy_short:
+Ltmp59:
+Ltmp58:
+	.cfi_startproc
+	sub sp, sp, #16
+	.cfi_def_cfa sp, 16
+	stp x29, x30, [sp]
+	.cfi_offset x29, -16
+	.cfi_offset x30, -8
+	mov x29, sp
+	.cfi_def_cfa x29, 16
+	cmp x2, #16
+	b.cs #Ltmp68
+Ltmp60:
+	cmp x2, #8
+	b.cs #Ltmp67
+Ltmp61:
+	cmp x2, #4
+	b.cs #Ltmp66
+Ltmp62:
+	cmp x2, #2
+	b.cs #Ltmp65
+Ltmp63:
+	cmp x2, #1
+	b.ne #Ltmp69
+Ltmp64:
+	ldrb w1, [x1]
+	strb w1, [x0]
+	b #Ltmp69
+Ltmp65:
+	add x3, x1, #0
+	ldrh w3, [x3]
+	add x1, x1, x2
+	sub x1, x1, #2
+	ldrh w1, [x1]
+	add x4, x0, #0
+	strh w3, [x4]
+	add x0, x0, x2
+	sub x0, x0, #2
+	strh w1, [x0]
+	b #Ltmp69
+Ltmp66:
+	add x3, x1, #0
+	ldr w3, [x3]
+	add x1, x1, x2
+	sub x1, x1, #4
+	ldr w1, [x1]
+	add x4, x0, #0
+	str w3, [x4]
+	add x0, x0, x2
+	sub x0, x0, #4
+	str w1, [x0]
+	b #Ltmp69
+Ltmp67:
+	add x3, x1, #0
+	ldr x3, [x3]
+	add x1, x1, x2
+	sub x1, x1, #8
+	ldr x1, [x1]
+	add x4, x0, #0
+	str x3, [x4]
+	add x0, x0, x2
+	sub x0, x0, #8
+	str x1, [x0]
+	b #Ltmp69
+Ltmp68:
+	add x3, x1, #0
+	ldr q0, [x3]
+	add x1, x1, x2
+	sub x1, x1, #16
+	ldr q1, [x1]
+	add x4, x0, #0
+	str q0, [x4]
+	add x0, x0, x2
+	sub x0, x0, #16
+	str q1, [x0]
+Ltmp69:
+	.cfi_remember_state
+	mov sp, x29
+	.cfi_def_cfa sp, 16
+	ldp x29, x30, [sp]
+	.cfi_restore x30
+	.cfi_restore x29
+	add sp, sp, #16
+	.cfi_def_cfa sp, 0
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+Ltmp70:
+	.balign 16, 0
+std.memory.copy_forward:
+Ltmp72:
+Ltmp71:
+	.cfi_startproc
+	sub sp, sp, #16
+	.cfi_def_cfa sp, 16
+	stp x29, x30, [sp]
+	.cfi_offset x29, -16
+	.cfi_offset x30, -8
+	mov x29, sp
+	.cfi_def_cfa x29, 16
+	cmp x2, #32
+	b.ls #Ltmp82
+Ltmp73:
+	add x3, x1, #0
+	ldr q0, [x3]
+	add x3, x1, x2
+	sub x3, x3, #16
+	ldr q1, [x3]
+	and x3, x0, #15
+	orr x4, xzr, #16
+	sub x3, x4, x3
+	sub x4, x2, #16
+Ltmp74:
+	add x5, x3, #64
+	cmp x5, x4
+	cset w6, ls
+	cbz w6, #Ltmp78
+Ltmp75:
+	add x6, x1, x3
+	add x7, x6, #0
+	ldr q2, [x7]
+	add x7, x6, #16
+	ldr q3, [x7]
+	add x7, x6, #32
+	ldr q4, [x7]
+	add x6, x6, #48
+	ldr q5, [x6]
+	add x3, x0, x3
+	add x6, x3, #0
+	str q2, [x6]
+	add x6, x3, #16
+	str q3, [x6]
+	add x6, x3, #32
+	str q4, [x6]
+	add x3, x3, #48
+	str q5, [x3]
+	add x3, x5, #0
+Ltmp76:
+	add x5, x3, #64
+	cmp x5, x4
+	cset w6, ls
+	cbnz w6, #Ltmp75
+Ltmp77:
+	cmp x3, x4
+	cset w5, cc
+	cbnz w5, #Ltmp79
+	b #Ltmp81
+Ltmp78:
+	cmp x3, x4
+	cset w5, cc
+	cbz w5, #Ltmp81
+Ltmp79:
+	add x5, x1, x3
+	ldr q2, [x5]
+	add x5, x0, x3
+	str q2, [x5]
+	add x3, x3, #16
+	cmp x3, x4
+	cset w5, cc
+	cbz w5, #Ltmp81
+Ltmp80:
+	add x5, x1, x3
+	ldr q2, [x5]
+	add x5, x0, x3
+	str q2, [x5]
+	add x3, x3, #16
+	cmp x3, x4
+	cset w5, cc
+	cbnz w5, #Ltmp79
+Ltmp81:
+	add x1, x0, x2
+	sub x1, x1, #16
+	str q1, [x1]
+	str q0, [x0]
+	b #Ltmp83
+Ltmp82:
+	bl #std.memory.copy_short
+Ltmp83:
+	.cfi_remember_state
+	mov sp, x29
+	.cfi_def_cfa sp, 16
+	ldp x29, x30, [sp]
+	.cfi_restore x30
+	.cfi_restore x29
+	add sp, sp, #16
+	.cfi_def_cfa sp, 0
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+Ltmp84:
+	.balign 16, 0
+std.memory.copy_backward:
+Ltmp86:
+Ltmp85:
+	.cfi_startproc
+	sub sp, sp, #16
+	.cfi_def_cfa sp, 16
+	stp x29, x30, [sp]
+	.cfi_offset x29, -16
+	.cfi_offset x30, -8
+	mov x29, sp
+	.cfi_def_cfa x29, 16
+	cmp x2, #32
+	b.ls #Ltmp94
+Ltmp87:
+	add x3, x1, #0
+	ldr q0, [x3]
+	add x3, x1, x2
+	sub x3, x3, #16
+	ldr q1, [x3]
+	add x3, x0, x2
+	and x4, x3, #15
+	sub x2, x2, x4
+	cmp x2, #80
+	b.cc #Ltmp90
+Ltmp88:
+	sub x2, x2, #64
+	add x4, x1, x2
+	add x5, x4, #48
+	ldr q2, [x5]
+	add x5, x4, #32
+	ldr q3, [x5]
+	add x5, x4, #16
+	ldr q4, [x5]
+	ldr q5, [x4]
+	add x4, x0, x2
+	add x5, x4, #48
+	str q2, [x5]
+	add x5, x4, #32
+	str q3, [x5]
+	add x5, x4, #16
+	str q4, [x5]
+	str q5, [x4]
+	cmp x2, #80
+	b.cs #Ltmp88
+Ltmp89:
+	cmp x2, #16
+	b.hi #Ltmp91
+	b #Ltmp93
+Ltmp90:
+	cmp x2, #16
+	b.ls #Ltmp93
+Ltmp91:
+	sub x2, x2, #16
+	add x4, x1, x2
+	ldr q2, [x4]
+	add x4, x0, x2
+	str q2, [x4]
+	cmp x2, #16
+	b.ls #Ltmp93
+Ltmp92:
+	sub x2, x2, #16
+	add x4, x1, x2
+	ldr q2, [x4]
+	add x4, x0, x2
+	str q2, [x4]
+	cmp x2, #16
+	b.hi #Ltmp91
+Ltmp93:
+	str q0, [x0]
+	sub x0, x3, #16
+	str q1, [x0]
+	b #Ltmp95
+Ltmp94:
+	bl #std.memory.copy_short
+Ltmp95:
+	.cfi_remember_state
+	mov sp, x29
+	.cfi_def_cfa sp, 16
+	ldp x29, x30, [sp]
+	.cfi_restore x30
+	.cfi_restore x29
+	add sp, sp, #16
+	.cfi_def_cfa sp, 0
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+Ltmp96:
+	.balign 16, 0
+std.memory.raw_copy:
+Ltmp98:
+Ltmp97:
+	.cfi_startproc
+	sub sp, sp, #16
+	.cfi_def_cfa sp, 16
+	stp x29, x30, [sp]
+	.cfi_offset x29, -16
+	.cfi_offset x30, -8
+	mov x29, sp
+	.cfi_def_cfa x29, 16
+	cbz x0, #Ltmp102
+Ltmp99:
+	cbz x1, #Ltmp102
+Ltmp100:
+	cbz x2, #Ltmp102
+Ltmp101:
+	bl #std.memory.copy_forward
+Ltmp102:
+	.cfi_remember_state
+	mov sp, x29
+	.cfi_def_cfa sp, 16
+	ldp x29, x30, [sp]
+	.cfi_restore x30
+	.cfi_restore x29
+	add sp, sp, #16
+	.cfi_def_cfa sp, 0
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+Ltmp103:
+	.balign 16, 0
+std.memory.raw_move:
+Ltmp105:
+Ltmp104:
+	.cfi_startproc
+	sub sp, sp, #16
+	.cfi_def_cfa sp, 16
+	stp x29, x30, [sp]
+	.cfi_offset x29, -16
+	.cfi_offset x30, -8
+	mov x29, sp
+	.cfi_def_cfa x29, 16
+	cbz x0, #Ltmp112
+Ltmp106:
+	cbz x1, #Ltmp112
+Ltmp107:
+	cbz x2, #Ltmp112
+Ltmp108:
+	cmp x0, x1
+	cset w3, eq
+	cbnz w3, #Ltmp112
+Ltmp109:
+	sub x3, x0, x1
+	cmp x3, x2
+	cset w3, cc
+	cbnz w3, #Ltmp111
+Ltmp110:
+	bl #std.memory.copy_forward
+	b #Ltmp112
+Ltmp111:
+	bl #std.memory.copy_backward
+Ltmp112:
+	.cfi_remember_state
+	mov sp, x29
+	.cfi_def_cfa sp, 16
+	ldp x29, x30, [sp]
+	.cfi_restore x30
+	.cfi_restore x29
+	add sp, sp, #16
+	.cfi_def_cfa sp, 0
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+Ltmp113:
+	.balign 16, 0
+std.memory.raw_zero:
+Ltmp115:
+Ltmp114:
+	.cfi_startproc
+	sub sp, sp, #16
+	.cfi_def_cfa sp, 16
+	stp x29, x30, [sp]
+	.cfi_offset x29, -16
+	.cfi_offset x30, -8
+	mov x29, sp
+	.cfi_def_cfa x29, 16
+	add x2, x1, #0
+	mov x1, #0
+	bl #std.memory.raw_fill
+Ltmp116:
+	.cfi_remember_state
+	mov sp, x29
+	.cfi_def_cfa sp, 16
+	ldp x29, x30, [sp]
+	.cfi_restore x30
+	.cfi_restore x29
+	add sp, sp, #16
+	.cfi_def_cfa sp, 0
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+Ltmp117:
+	.balign 16, 0
+std.memory.raw_equal:
+Ltmp119:
+Ltmp118:
+	.cfi_startproc
+	sub sp, sp, #16
+	.cfi_def_cfa sp, 16
+	stp x29, x30, [sp]
+	.cfi_offset x29, -16
+	.cfi_offset x30, -8
+	mov x29, sp
+	.cfi_def_cfa x29, 16
+	cbz x2, #Ltmp146
+Ltmp120:
+	add x3, x0, #0
+	add x4, x1, #0
+	cmp x3, x4
+	cset w5, eq
+	cbnz w5, #Ltmp145
+Ltmp121:
+	cbz x3, #Ltmp144
+Ltmp122:
+	cbz x4, #Ltmp144
+Ltmp123:
+	and x5, x3, #7
+	and x6, x4, #7
+	cmp x5, x6
+	cset w5, eq
+	cbnz w5, #Ltmp125
+Ltmp124:
+	mov x3, #0
+	cmp x3, x2
+	cset w4, cc
+	cbnz w4, #Ltmp137
+	b #Ltmp140
+Ltmp125:
+	cmp x2, #0
+	b.hi #Ltmp127
+Ltmp126:
+	mov x5, #0
+	sub x6, x2, x5
+	cmp x6, #8
+	b.cs #Ltmp134
+	b #Ltmp136
+Ltmp127:
+	mov x5, #0
+Ltmp128:
+	add x6, x3, x5
+	and x6, x6, #7
+	cbz x6, #Ltmp132
+Ltmp129:
+	add x6, x0, x5
+	add x7, x1, x5
+	ldrb w6, [x6]
+	ldrb w7, [x7]
+	cmp w6, w7
+	cset w6, ne
+	cbnz w6, #Ltmp143
+Ltmp130:
+	add x5, x5, #1
+	cmp x5, x2
+	cset w6, cc
+	cbz w6, #Ltmp133
+Ltmp131:
+	add x6, x3, x5
+	and x6, x6, #7
+	cbnz x6, #Ltmp129
+Ltmp132:
+	sub x6, x2, x5
+	cmp x6, #8
+	b.cs #Ltmp134
+	b #Ltmp136
+Ltmp133:
+	sub x6, x2, x5
+	cmp x6, #8
+	b.cc #Ltmp136
+Ltmp134:
+	add x6, x3, x5
+	ldr x6, [x6]
+	add x7, x4, x5
+	ldr x7, [x7]
+	cmp x6, x7
+	cset w6, ne
+	cbnz w6, #Ltmp142
+Ltmp135:
+	add x5, x5, #8
+	sub x6, x2, x5
+	cmp x6, #8
+	b.cs #Ltmp134
+Ltmp136:
+	add x3, x5, #0
+	cmp x3, x2
+	cset w4, cc
+	cbz w4, #Ltmp140
+Ltmp137:
+	add x4, x0, x3
+	add x5, x1, x3
+	ldrb w4, [x4]
+	ldrb w5, [x5]
+	cmp w4, w5
+	cset w4, ne
+	cbnz w4, #Ltmp141
+Ltmp138:
+	add x5, x3, #1
+	cmp x5, x2
+	cset w3, cc
+	cbz w3, #Ltmp140
+Ltmp139:
+	add x3, x5, #0
+	b #Ltmp137
+Ltmp140:
+	mov w0, #1
+	b #Ltmp147
+Ltmp141:
+	mov w0, #0
+	b #Ltmp147
+Ltmp142:
+	mov w0, #0
+	b #Ltmp147
+Ltmp143:
+	mov w0, #0
+	b #Ltmp147
+Ltmp144:
+	mov w0, #0
+	b #Ltmp147
+Ltmp145:
+	mov w0, #1
+	b #Ltmp147
+Ltmp146:
+	mov w0, #1
+Ltmp147:
+	and w0, w0, #255
+	.cfi_remember_state
+	mov sp, x29
+	.cfi_def_cfa sp, 16
+	ldp x29, x30, [sp]
+	.cfi_restore x30
+	.cfi_restore x29
+	add sp, sp, #16
+	.cfi_def_cfa sp, 0
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+Ltmp148:
+	.const
+	.balign 8
+std.memory.SWEEP_SPAN:
+	.byte 0x00, 0x31, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.subsections_via_symbols
