@@ -41,6 +41,7 @@ fun f(x: i32) i32 {
     #            ^ function.builtin
     #                        ^ property
     #      ^ type.builtin
+    #                                 ^ type.builtin
     #                                        ^ keyword.modifier
     #                                               ^ constant
     val d: i64 = asm["nop" {dst: out reg(0) i64, src: in mem i64} reads under "rv64i"](x);
