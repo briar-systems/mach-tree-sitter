@@ -119,7 +119,7 @@ In Helix, the grammar is the same repository with `subpath = "mirl"`, and its qu
 npm run conformance:masc
 ```
 
-This parses the real listings under `masc/test/listings/`, which mach's `--emit asm` and `masc disassemble` wrote, and fails on any ERROR or MISSING node and on finding no files. Set `MASC_SRC` to a directory of listings, such as a build's `out/`, to check those instead. CI runs this on every pull request.
+This parses the listings under `masc/test/listings/` and fails on any ERROR or MISSING node and on finding no files. Set `MASC_SRC` to a directory of listings, such as a build's `out/`, to check those instead. CI runs this on every pull request. The machine sets' listings are mach's `--emit asm` output. mach writes no listing for wasm32 or SPIR-V, so the SPIR-V files are `masc disassemble` of modules mach built, and the wasm32 files are a module written by hand in masc's text (`source.masc`) and `masc disassemble` of it.
 
 In Helix, the grammar is the same repository with `subpath = "masc"`, and its queries are `masc/queries/`.
 
