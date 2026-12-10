@@ -1,0 +1,24 @@
+;; a wasm module in the text format
+(module
+  (type (func (param i32 i32) (result i32)))
+;; ^ keyword
+;;             ^ keyword
+;;                   ^ type.builtin
+  (func $add (param $a i32) (result i32)
+;; ^ keyword
+;;      ^ variable
+;;      ^ variable
+    local.get $a
+;;  ^ function.builtin
+;;            ^ variable
+    i32.const 1
+;;  ^ function.builtin
+;;            ^ number
+    i64.load offset=8 align=4
+;;           ^ function.builtin
+;;                  ^ number
+    i32.add)
+;;  ^ function.builtin
+  (data (i32.const 0) "hi"))
+;;       ^ function.builtin
+;;                    ^ string

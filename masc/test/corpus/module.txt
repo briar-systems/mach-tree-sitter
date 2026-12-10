@@ -1,0 +1,189 @@
+================================================================================
+webassembly: a module, as masc disassembles one
+================================================================================
+
+;; a wasm module in the text format
+(module
+  (type (func (param i32 i32) (result i32)))
+  (import "env" "log" (func (type 0)))
+  (func (type 0)
+    local.get 0
+    local.get 1
+    i32.add)
+  (memory 1)
+  (global (mut i32)
+    i32.const 0)
+  (data (memory 0) (offset
+    i32.const 0) "hi"))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (module
+    (list
+      (identifier)
+      (list
+        (identifier)
+        (list
+          (identifier)
+          (list
+            (identifier)
+            (identifier)
+            (identifier))
+          (list
+            (identifier)
+            (identifier))))
+      (list
+        (identifier)
+        (string)
+        (string)
+        (list
+          (identifier)
+          (list
+            (identifier)
+            (integer))))
+      (list
+        (identifier)
+        (list
+          (identifier)
+          (integer))
+        (identifier)
+        (integer)
+        (identifier)
+        (integer)
+        (identifier))
+      (list
+        (identifier)
+        (integer))
+      (list
+        (identifier)
+        (list
+          (identifier)
+          (identifier))
+        (identifier)
+        (integer))
+      (list
+        (identifier)
+        (list
+          (identifier)
+          (integer))
+        (list
+          (identifier)
+          (identifier)
+          (integer))
+        (string)))))
+
+================================================================================
+webassembly: fields alone, names, folded instructions and comments
+================================================================================
+
+(func $log (import "env" "log") (param i32))
+(func $tick (; a block (; nested ;) comment ;)
+  global.get $count
+  i64.load offset=8 align=4
+  (call $log (global.get $count)))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (module
+    (list
+      (identifier)
+      (identifier)
+      (list
+        (identifier)
+        (string)
+        (string))
+      (list
+        (identifier)
+        (identifier))))
+  (module
+    (list
+      (identifier)
+      (identifier)
+      (comment)
+      (identifier)
+      (identifier)
+      (identifier)
+      (identifier)
+      (integer)
+      (identifier)
+      (integer)
+      (list
+        (identifier)
+        (identifier)
+        (list
+          (identifier)
+          (identifier))))))
+
+================================================================================
+spir-v: results, ids, operands and comments
+================================================================================
+
+; constants, a float and a string
+	OpCapability Shader
+	OpMemoryModel Logical GLSL450
+	OpEntryPoint GLCompute %1 "main"
+	OpExecutionMode %1 LocalSize 8 1 1
+	%2 = OpTypeVoid
+	%5 = OpConstant %3 0.5
+	%big = OpConstant %4 0x1p+10
+	OpLoopMerge %9 %10 Unroll|DontInline
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier)
+        (identifier))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier)
+        (id)
+        (string))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (id)
+        (identifier)
+        (integer)
+        (integer)
+        (integer))))
+  (instruction
+    (id)
+    (identifier))
+  (instruction
+    (id)
+    (identifier)
+    (operands
+      (operand
+        (id)
+        (float))))
+  (instruction
+    (id)
+    (identifier)
+    (operands
+      (operand
+        (id)
+        (float))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (id)
+        (id)
+        (identifier)
+        (identifier)))))

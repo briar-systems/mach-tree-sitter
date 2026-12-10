@@ -1,0 +1,818 @@
+	.intel_syntax noprefix
+	.globl std.memory.range_valid
+	.hidden std.memory.range_valid
+	.type std.memory.range_valid, @function
+	.size std.memory.range_valid, .Ltmp4 - std.memory.range_valid
+	.globl std.memory.range_scaled
+	.hidden std.memory.range_scaled
+	.type std.memory.range_scaled, @function
+	.size std.memory.range_scaled, .Ltmp12 - std.memory.range_scaled
+	.globl std.memory.ranges_overlap
+	.hidden std.memory.ranges_overlap
+	.type std.memory.ranges_overlap, @function
+	.size std.memory.ranges_overlap, .Ltmp22 - std.memory.ranges_overlap
+	.globl std.memory.raw_fill
+	.hidden std.memory.raw_fill
+	.type std.memory.raw_fill, @function
+	.size std.memory.raw_fill, .Ltmp60 - std.memory.raw_fill
+	.globl std.memory.copy_short
+	.hidden std.memory.copy_short
+	.type std.memory.copy_short, @function
+	.size std.memory.copy_short, .Ltmp73 - std.memory.copy_short
+	.globl std.memory.copy_forward
+	.hidden std.memory.copy_forward
+	.type std.memory.copy_forward, @function
+	.size std.memory.copy_forward, .Ltmp85 - std.memory.copy_forward
+	.globl std.memory.copy_backward
+	.hidden std.memory.copy_backward
+	.type std.memory.copy_backward, @function
+	.size std.memory.copy_backward, .Ltmp97 - std.memory.copy_backward
+	.globl std.memory.raw_copy
+	.hidden std.memory.raw_copy
+	.type std.memory.raw_copy, @function
+	.size std.memory.raw_copy, .Ltmp104 - std.memory.raw_copy
+	.globl std.memory.raw_move
+	.hidden std.memory.raw_move
+	.type std.memory.raw_move, @function
+	.size std.memory.raw_move, .Ltmp114 - std.memory.raw_move
+	.globl std.memory.raw_zero
+	.hidden std.memory.raw_zero
+	.type std.memory.raw_zero, @function
+	.size std.memory.raw_zero, .Ltmp118 - std.memory.raw_zero
+	.globl std.memory.raw_equal
+	.hidden std.memory.raw_equal
+	.type std.memory.raw_equal, @function
+	.size std.memory.raw_equal, .Ltmp148 - std.memory.raw_equal
+	.globl std.memory.SWEEP_SPAN
+	.hidden std.memory.SWEEP_SPAN
+	.type std.memory.SWEEP_SPAN, @object
+	.size std.memory.SWEEP_SPAN, 8
+	.text
+	.balign 16
+	.balign 16, 204
+std.memory.range_valid:
+.Ltmp1:
+.Ltmp0:
+	.cfi_startproc
+	test rsi, rsi
+	je .Ltmp3
+.Ltmp2:
+	add rsi, -1
+	mov rax, -1
+	sub rax, rdi
+	xor ecx, ecx
+	cmp rsi, rax
+	setbe cl
+	test rdi, rdi
+	mov eax, 0
+	cmove rcx, rax
+	mov rax, rcx
+	ret
+.Ltmp3:
+	mov ecx, 1
+	mov rax, rcx
+	ret
+	.cfi_endproc
+.Ltmp4:
+	.section .text, "ax", @progbits, unique, 1
+	.balign 16
+	.balign 16, 204
+std.memory.range_scaled:
+.Ltmp6:
+.Ltmp5:
+	.cfi_startproc
+	lea rsp, [rsp - 24]
+	.cfi_def_cfa rsp, 32
+	mov qword ptr [rsp + 16], rbx
+	.cfi_offset rbx, -16
+	mov qword ptr [rsp + 8], rbp
+	.cfi_offset rbp, -24
+	mov qword ptr [rsp], r12
+	.cfi_offset r12, -32
+	mov rbx, rdi
+	mov rbp, rsi
+	mov r12, rdx
+	mov esi, 8
+	mov rdi, r12
+	call std.memory.range_valid
+	mov rcx, rax
+	cmp cl, 1
+	jne .Ltmp10
+.Ltmp7:
+	test rbx, rbx
+	je .Ltmp9
+.Ltmp8:
+	mov rcx, -1
+	mov rax, rcx
+	xor edx, edx
+	div rbx
+	cmp rax, rbp
+	jb .Ltmp10
+.Ltmp9:
+	imul rbx, rbp
+	mov qword ptr [r12], rbx
+	mov eax, 1
+	jmp .Ltmp11
+.Ltmp10:
+	xor eax, eax
+.Ltmp11:
+	.cfi_remember_state
+	mov r12, qword ptr [rsp]
+	.cfi_restore r12
+	mov rbp, qword ptr [rsp + 8]
+	.cfi_restore rbp
+	mov rbx, qword ptr [rsp + 16]
+	.cfi_restore rbx
+	lea rsp, [rsp + 24]
+	.cfi_def_cfa rsp, 8
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp12:
+	.section .text, "ax", @progbits, unique, 2
+	.balign 16
+	.balign 16, 204
+std.memory.ranges_overlap:
+.Ltmp14:
+.Ltmp13:
+	.cfi_startproc
+	lea rsp, [rsp - 40]
+	.cfi_def_cfa rsp, 48
+	mov qword ptr [rsp + 32], rbx
+	.cfi_offset rbx, -16
+	mov qword ptr [rsp + 24], rbp
+	.cfi_offset rbp, -24
+	mov qword ptr [rsp + 16], r12
+	.cfi_offset r12, -32
+	mov qword ptr [rsp + 8], r13
+	.cfi_offset r13, -40
+	mov rbx, rdi
+	mov rbp, rsi
+	mov r12, rdx
+	mov r13, rcx
+	test rbp, rbp
+	je .Ltmp20
+.Ltmp15:
+	test r13, r13
+	je .Ltmp20
+.Ltmp16:
+	mov rdi, rbx
+	mov rsi, rbp
+	call std.memory.range_valid
+	cmp al, 1
+	jne .Ltmp18
+.Ltmp17:
+	mov rdi, r12
+	mov rsi, r13
+	call std.memory.range_valid
+	cmp al, 1
+	je .Ltmp19
+.Ltmp18:
+	mov eax, 1
+	jmp .Ltmp21
+.Ltmp19:
+	add r13, -1
+	add r13, r12
+	xor eax, eax
+	cmp rbx, r13
+	setbe al
+	add rbp, -1
+	lea rcx, [rbx + rbp]
+	xor edx, edx
+	cmp r12, rcx
+	setbe dl
+	cmp rbx, r13
+	cmovbe rax, rdx
+	jmp .Ltmp21
+.Ltmp20:
+	xor eax, eax
+.Ltmp21:
+	.cfi_remember_state
+	mov r13, qword ptr [rsp + 8]
+	.cfi_restore r13
+	mov r12, qword ptr [rsp + 16]
+	.cfi_restore r12
+	mov rbp, qword ptr [rsp + 24]
+	.cfi_restore rbp
+	mov rbx, qword ptr [rsp + 32]
+	.cfi_restore rbx
+	lea rsp, [rsp + 40]
+	.cfi_def_cfa rsp, 8
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp22:
+	.section .text, "ax", @progbits, unique, 3
+	.balign 16
+	.balign 16, 204
+std.memory.raw_fill:
+.Ltmp24:
+.Ltmp23:
+	.cfi_startproc
+	mov rax, rdi
+	test rax, rax
+	je .Ltmp59
+.Ltmp25:
+	test rdx, rdx
+	je .Ltmp59
+.Ltmp26:
+	test rdx, rdx
+	ja .Ltmp28
+.Ltmp27:
+	xor ecx, ecx
+	jmp .Ltmp34
+.Ltmp28:
+	xor ecx, ecx
+.Ltmp29:
+	lea r8, [rax + rcx]
+	and r8, 7
+	je .Ltmp34
+.Ltmp30:
+	mov byte ptr [rdi + rcx], sil
+	add rcx, 1
+	cmp rcx, rdx
+	jae .Ltmp34
+.Ltmp31:
+	lea r8, [rax + rcx]
+	and r8, 7
+	je .Ltmp34
+.Ltmp32:
+	mov byte ptr [rdi + rcx], sil
+	add rcx, 1
+	cmp rcx, rdx
+	jae .Ltmp34
+.Ltmp33:
+	lea r8, [rax + rcx]
+	and r8, 7
+	jne .Ltmp30
+.Ltmp34:
+	movzx r8d, sil
+	movabs r9, 72340172838076673
+	imul r9, r8
+.Ltmp35:
+	mov r8, rdx
+	sub r8, rcx
+	cmp r8, 8
+	jb .Ltmp41
+.Ltmp36:
+	lea r8, [rax + rcx]
+	mov qword ptr [r8], r9
+	add rcx, 8
+.Ltmp37:
+	mov r8, rdx
+	sub r8, rcx
+	cmp r8, 8
+	jb .Ltmp42
+.Ltmp38:
+	lea r8, [rax + rcx]
+	mov qword ptr [r8], r9
+	add rcx, 8
+.Ltmp39:
+	mov r8, rdx
+	sub r8, rcx
+	cmp r8, 8
+	jae .Ltmp36
+.Ltmp40:
+	cmp rcx, rdx
+	jb .Ltmp47
+	jmp .Ltmp43
+.Ltmp41:
+	cmp rcx, rdx
+	jb .Ltmp47
+	jmp .Ltmp43
+.Ltmp42:
+	cmp rcx, rdx
+	jb .Ltmp47
+.Ltmp43:
+	mov r8, rdx
+	sub r8, rcx
+	and r8, 1
+	jne .Ltmp45
+.Ltmp44:
+	cmp rcx, rdx
+	jb .Ltmp57
+	jmp .Ltmp58
+.Ltmp45:
+	cmp rcx, rdx
+	jae .Ltmp58
+.Ltmp46:
+	mov byte ptr [rdi + rcx], sil
+	add rcx, 1
+	cmp rcx, rdx
+	jb .Ltmp57
+	jmp .Ltmp58
+.Ltmp47:
+	mov r8, rdx
+	sub r8, rcx
+	lea rax, [rdi + rcx]
+	vmovd xmm0, esi
+	vpbroadcastb ymm0, xmm0
+	mov rcx, r8
+	and rcx, -32
+	vmovd xmm1, esi
+	vpbroadcastb xmm1, xmm1
+	mov r9, r8
+	and r9, -16
+	test rcx, rcx
+	je .Ltmp50
+.Ltmp48:
+	xor r10d, r10d
+.Ltmp49:
+	vmovdqu ymmword ptr [rax + r10], ymm0
+	add r10, 32
+	cmp r10, rcx
+	jne .Ltmp49
+.Ltmp50:
+	cmp r9, rcx
+	jne .Ltmp52
+.Ltmp51:
+	cmp r9, r8
+	jne .Ltmp53
+	jmp .Ltmp55
+.Ltmp52:
+	vmovdqu xmmword ptr [rax + rcx], xmm1
+	cmp r9, r8
+	je .Ltmp55
+.Ltmp53:
+	test r9, r9
+	jne .Ltmp56
+.Ltmp54:
+	mov byte ptr [rax + r9], sil
+	add r9, 1
+	cmp r9, r8
+	jne .Ltmp54
+.Ltmp55:
+	mov rcx, rdx
+	cmp rcx, rdx
+	jb .Ltmp57
+	jmp .Ltmp58
+.Ltmp56:
+	vmovdqu xmmword ptr [rax + r8 - 16], xmm1
+	mov rcx, rdx
+	cmp rcx, rdx
+	jae .Ltmp58
+.Ltmp57:
+	mov byte ptr [rdi + rcx], sil
+	mov byte ptr [rdi + rcx + 1], sil
+	add rcx, 2
+	cmp rcx, rdx
+	jb .Ltmp57
+.Ltmp58:
+	vzeroupper
+	ret
+.Ltmp59:
+	vzeroupper
+	ret
+	.cfi_endproc
+.Ltmp60:
+	.section .text, "ax", @progbits, unique, 4
+	.balign 16
+	.balign 16, 204
+std.memory.copy_short:
+.Ltmp62:
+.Ltmp61:
+	.cfi_startproc
+	cmp rdx, 16
+	jae .Ltmp72
+.Ltmp63:
+	cmp rdx, 8
+	jae .Ltmp71
+.Ltmp64:
+	cmp rdx, 4
+	jae .Ltmp70
+.Ltmp65:
+	cmp rdx, 2
+	jae .Ltmp69
+.Ltmp66:
+	cmp rdx, 1
+	je .Ltmp68
+.Ltmp67:
+	ret
+.Ltmp68:
+	movzx eax, byte ptr [rsi]
+	mov byte ptr [rdi], al
+	ret
+.Ltmp69:
+	mov rax, rsi
+	movzx eax, word ptr [rax]
+	add rsi, rdx
+	add rsi, -2
+	movzx ecx, word ptr [rsi]
+	mov rsi, rdi
+	mov word ptr [rsi], ax
+	add rdi, rdx
+	add rdi, -2
+	mov word ptr [rdi], cx
+	ret
+.Ltmp70:
+	mov rax, rsi
+	mov eax, dword ptr [rax]
+	add rsi, rdx
+	add rsi, -4
+	mov ecx, dword ptr [rsi]
+	mov rsi, rdi
+	mov dword ptr [rsi], eax
+	add rdi, rdx
+	add rdi, -4
+	mov dword ptr [rdi], ecx
+	ret
+.Ltmp71:
+	mov rax, rsi
+	mov rax, qword ptr [rax]
+	add rsi, rdx
+	add rsi, -8
+	mov rcx, qword ptr [rsi]
+	mov rsi, rdi
+	mov qword ptr [rsi], rax
+	add rdi, rdx
+	add rdi, -8
+	mov qword ptr [rdi], rcx
+	ret
+.Ltmp72:
+	mov rax, rsi
+	vmovdqu xmm0, xmmword ptr [rax]
+	add rsi, rdx
+	add rsi, -16
+	vmovdqu xmm1, xmmword ptr [rsi]
+	mov rsi, rdi
+	vmovdqu xmmword ptr [rsi], xmm0
+	add rdi, rdx
+	add rdi, -16
+	vmovdqu xmmword ptr [rdi], xmm1
+	ret
+	.cfi_endproc
+.Ltmp73:
+	.section .text, "ax", @progbits, unique, 5
+	.balign 16
+	.balign 16, 204
+std.memory.copy_forward:
+.Ltmp75:
+.Ltmp74:
+	.cfi_startproc
+	lea rsp, [rsp - 8]
+	.cfi_def_cfa rsp, 16
+	cmp rdx, 32
+	jbe .Ltmp83
+.Ltmp76:
+	mov rax, rsi
+	vmovdqu xmm0, xmmword ptr [rax]
+	add rax, rdx
+	add rax, -16
+	vmovdqu xmm1, xmmword ptr [rax]
+	mov rax, rdi
+	and rax, 15
+	mov ecx, 16
+	sub rcx, rax
+	lea rax, [rdx - 16]
+	lea r8, [rcx + 64]
+	cmp r8, rax
+	ja .Ltmp79
+.Ltmp77:
+	lea r9, [rsi + rcx]
+	mov r10, r9
+	vmovdqu xmm2, xmmword ptr [r10]
+	add r10, 16
+	vmovdqu xmm3, xmmword ptr [r10]
+	lea r10, [r9 + 32]
+	vmovdqu xmm4, xmmword ptr [r10]
+	add r9, 48
+	vmovdqu xmm5, xmmword ptr [r9]
+	lea r9, [rdi + rcx]
+	mov rcx, r9
+	vmovdqu xmmword ptr [rcx], xmm2
+	add rcx, 16
+	vmovdqu xmmword ptr [rcx], xmm3
+	lea rcx, [r9 + 32]
+	vmovdqu xmmword ptr [rcx], xmm4
+	add r9, 48
+	vmovdqu xmmword ptr [r9], xmm5
+	mov rcx, r8
+	add r8, 64
+	cmp r8, rax
+	jbe .Ltmp77
+.Ltmp78:
+	cmp rcx, rax
+	jb .Ltmp80
+	jmp .Ltmp82
+.Ltmp79:
+	cmp rcx, rax
+	jae .Ltmp82
+.Ltmp80:
+	lea r9, [rsi + rcx]
+	vmovdqu xmm2, xmmword ptr [r9]
+	lea r9, [rdi + rcx]
+	vmovdqu xmmword ptr [r9], xmm2
+	add rcx, 16
+	cmp rcx, rax
+	jae .Ltmp82
+.Ltmp81:
+	lea r9, [rsi + rcx]
+	vmovdqu xmm2, xmmword ptr [r9]
+	lea r9, [rdi + rcx]
+	vmovdqu xmmword ptr [r9], xmm2
+	add rcx, 16
+	cmp rcx, rax
+	jb .Ltmp80
+.Ltmp82:
+	lea r9, [rdi + rdx]
+	add r9, -16
+	vmovdqu xmmword ptr [r9], xmm1
+	vmovdqu xmmword ptr [rdi], xmm0
+	jmp .Ltmp84
+.Ltmp83:
+	call std.memory.copy_short
+.Ltmp84:
+	.cfi_remember_state
+	lea rsp, [rsp + 8]
+	.cfi_def_cfa rsp, 8
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp85:
+	.section .text, "ax", @progbits, unique, 6
+	.balign 16
+	.balign 16, 204
+std.memory.copy_backward:
+.Ltmp87:
+.Ltmp86:
+	.cfi_startproc
+	lea rsp, [rsp - 8]
+	.cfi_def_cfa rsp, 16
+	cmp rdx, 32
+	jbe .Ltmp95
+.Ltmp88:
+	mov rax, rsi
+	vmovdqu xmm0, xmmword ptr [rax]
+	add rax, rdx
+	add rax, -16
+	vmovdqu xmm1, xmmword ptr [rax]
+	lea rax, [rdi + rdx]
+	mov rcx, rax
+	and rcx, 15
+	sub rdx, rcx
+	cmp rdx, 80
+	jb .Ltmp91
+.Ltmp89:
+	add rdx, -64
+	lea rcx, [rsi + rdx]
+	lea r8, [rcx + 48]
+	vmovdqu xmm2, xmmword ptr [r8]
+	lea r8, [rcx + 32]
+	vmovdqu xmm3, xmmword ptr [r8]
+	lea r8, [rcx + 16]
+	vmovdqu xmm4, xmmword ptr [r8]
+	vmovdqu xmm5, xmmword ptr [rcx]
+	lea rcx, [rdi + rdx]
+	lea r8, [rcx + 48]
+	vmovdqu xmmword ptr [r8], xmm2
+	lea r8, [rcx + 32]
+	vmovdqu xmmword ptr [r8], xmm3
+	lea r8, [rcx + 16]
+	vmovdqu xmmword ptr [r8], xmm4
+	vmovdqu xmmword ptr [rcx], xmm5
+	cmp rdx, 80
+	jae .Ltmp89
+.Ltmp90:
+	cmp rdx, 16
+	ja .Ltmp92
+	jmp .Ltmp94
+.Ltmp91:
+	cmp rdx, 16
+	jbe .Ltmp94
+.Ltmp92:
+	add rdx, -16
+	lea rcx, [rsi + rdx]
+	vmovdqu xmm2, xmmword ptr [rcx]
+	lea rcx, [rdi + rdx]
+	vmovdqu xmmword ptr [rcx], xmm2
+	cmp rdx, 16
+	jbe .Ltmp94
+.Ltmp93:
+	add rdx, -16
+	lea rcx, [rsi + rdx]
+	vmovdqu xmm2, xmmword ptr [rcx]
+	lea rcx, [rdi + rdx]
+	vmovdqu xmmword ptr [rcx], xmm2
+	cmp rdx, 16
+	ja .Ltmp92
+.Ltmp94:
+	vmovdqu xmmword ptr [rdi], xmm0
+	add rax, -16
+	vmovdqu xmmword ptr [rax], xmm1
+	jmp .Ltmp96
+.Ltmp95:
+	call std.memory.copy_short
+.Ltmp96:
+	.cfi_remember_state
+	lea rsp, [rsp + 8]
+	.cfi_def_cfa rsp, 8
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp97:
+	.section .text, "ax", @progbits, unique, 7
+	.balign 16
+	.balign 16, 204
+std.memory.raw_copy:
+.Ltmp99:
+.Ltmp98:
+	.cfi_startproc
+	lea rsp, [rsp - 8]
+	.cfi_def_cfa rsp, 16
+	test rdi, rdi
+	je .Ltmp103
+.Ltmp100:
+	test rsi, rsi
+	je .Ltmp103
+.Ltmp101:
+	test rdx, rdx
+	je .Ltmp103
+.Ltmp102:
+	call std.memory.copy_forward
+.Ltmp103:
+	.cfi_remember_state
+	lea rsp, [rsp + 8]
+	.cfi_def_cfa rsp, 8
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp104:
+	.section .text, "ax", @progbits, unique, 8
+	.balign 16
+	.balign 16, 204
+std.memory.raw_move:
+.Ltmp106:
+.Ltmp105:
+	.cfi_startproc
+	lea rsp, [rsp - 8]
+	.cfi_def_cfa rsp, 16
+	test rdi, rdi
+	je .Ltmp113
+.Ltmp107:
+	test rsi, rsi
+	je .Ltmp113
+.Ltmp108:
+	test rdx, rdx
+	je .Ltmp113
+.Ltmp109:
+	cmp rdi, rsi
+	je .Ltmp113
+.Ltmp110:
+	mov rax, rdi
+	sub rax, rsi
+	cmp rax, rdx
+	jb .Ltmp112
+.Ltmp111:
+	call std.memory.copy_forward
+	jmp .Ltmp113
+.Ltmp112:
+	call std.memory.copy_backward
+.Ltmp113:
+	.cfi_remember_state
+	lea rsp, [rsp + 8]
+	.cfi_def_cfa rsp, 8
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp114:
+	.section .text, "ax", @progbits, unique, 9
+	.balign 16
+	.balign 16, 204
+std.memory.raw_zero:
+.Ltmp116:
+.Ltmp115:
+	.cfi_startproc
+	lea rsp, [rsp - 8]
+	.cfi_def_cfa rsp, 16
+	mov rdx, rsi
+	xor esi, esi
+	call std.memory.raw_fill
+.Ltmp117:
+	.cfi_remember_state
+	lea rsp, [rsp + 8]
+	.cfi_def_cfa rsp, 8
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp118:
+	.section .text, "ax", @progbits, unique, 10
+	.balign 16
+	.balign 16, 204
+std.memory.raw_equal:
+.Ltmp120:
+.Ltmp119:
+	.cfi_startproc
+	test rdx, rdx
+	je .Ltmp147
+.Ltmp121:
+	mov rax, rdi
+	mov rcx, rsi
+	cmp rax, rcx
+	je .Ltmp146
+.Ltmp122:
+	test rax, rax
+	je .Ltmp145
+.Ltmp123:
+	test rcx, rcx
+	je .Ltmp145
+.Ltmp124:
+	mov r8, rax
+	and r8, 7
+	mov r9, rcx
+	and r9, 7
+	cmp r8, r9
+	je .Ltmp126
+.Ltmp125:
+	xor eax, eax
+	cmp rax, rdx
+	jb .Ltmp139
+	jmp .Ltmp141
+.Ltmp126:
+	test rdx, rdx
+	ja .Ltmp128
+.Ltmp127:
+	xor r8d, r8d
+	jmp .Ltmp133
+.Ltmp128:
+	xor r8d, r8d
+.Ltmp129:
+	lea r9, [rax + r8]
+	and r9, 7
+	je .Ltmp133
+.Ltmp130:
+	movzx r9d, byte ptr [rdi + r8]
+	movzx r10d, byte ptr [rsi + r8]
+	cmp r9b, r10b
+	jne .Ltmp144
+.Ltmp131:
+	add r8, 1
+	cmp r8, rdx
+	jae .Ltmp133
+.Ltmp132:
+	lea r9, [rax + r8]
+	and r9, 7
+	jne .Ltmp130
+.Ltmp133:
+	mov r9, rdx
+	sub r9, r8
+	cmp r9, 8
+	jb .Ltmp138
+.Ltmp134:
+	lea r9, [rax + r8]
+	mov r9, qword ptr [r9]
+	lea r10, [rcx + r8]
+	mov r10, qword ptr [r10]
+	cmp r9, r10
+	jne .Ltmp143
+.Ltmp135:
+	add r8, 8
+.Ltmp136:
+	mov r9, rdx
+	sub r9, r8
+	cmp r9, 8
+	jae .Ltmp134
+.Ltmp137:
+	mov rax, r8
+	cmp rax, rdx
+	jb .Ltmp139
+	jmp .Ltmp141
+.Ltmp138:
+	mov rax, r8
+	cmp rax, rdx
+	jae .Ltmp141
+.Ltmp139:
+	movzx ecx, byte ptr [rdi + rax]
+	movzx r8d, byte ptr [rsi + rax]
+	cmp cl, r8b
+	jne .Ltmp142
+.Ltmp140:
+	add rax, 1
+	cmp rax, rdx
+	jb .Ltmp139
+.Ltmp141:
+	mov eax, 1
+	ret
+.Ltmp142:
+	xor eax, eax
+	ret
+.Ltmp143:
+	xor eax, eax
+	ret
+.Ltmp144:
+	xor eax, eax
+	ret
+.Ltmp145:
+	xor eax, eax
+	ret
+.Ltmp146:
+	mov eax, 1
+	ret
+.Ltmp147:
+	mov eax, 1
+	ret
+	.cfi_endproc
+.Ltmp148:
+	.section .rodata, "a", @progbits
+	.balign 8
+std.memory.SWEEP_SPAN:
+	.byte 0x00, 0x31, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

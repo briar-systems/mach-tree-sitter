@@ -1,0 +1,29 @@
+// aarch64: comments run from //
+sum:
+// <- label
+    add sp, sp, #1, lsl #12
+//  ^ function.builtin
+//      ^ variable.builtin
+//              ^ punctuation.special
+//               ^ number
+//                  ^ keyword.modifier
+//                       ^ number
+    stp x29, x30, [sp, #-16]!
+//      ^ variable.builtin
+//                     ^ punctuation.special
+//                       ^ number
+    add x9, x9, :lo12:table
+//              ^ attribute
+//                    ^ variable
+    ld1 { v0.16b, v1.16b }, [x0]
+//        ^ variable.builtin
+//                           ^ variable.builtin
+    fmov d0, #-1.25000000
+//       ^ variable.builtin
+//             ^ number.float
+    b.eq 2f
+//  ^ function.builtin
+//       ^ label
+2:  ret
+// <- label
+//  ^ function.builtin

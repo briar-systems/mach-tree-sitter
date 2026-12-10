@@ -1,0 +1,58 @@
+	OpCapability Shader
+	OpCapability VulkanMemoryModel
+	%2 = OpExtInstImport "NonSemantic.Shader.DebugInfo.100"
+	OpMemoryModel Logical Vulkan
+	OpEntryPoint GLCompute %10 "main" %14
+	OpExecutionMode %10 LocalSize 1 1 1
+	%1 = OpString "test/gpu/compute.mach"
+	OpSource Unknown 0 %1
+	OpName %14 "compute.compute.data"
+	OpName %13 "Buf"
+	OpMemberName %13 0 "v"
+	OpName %10 "compute.compute.main"
+	OpDecorate %11 ArrayStride 4
+	OpMemberDecorate %13 0 Offset 0
+	OpDecorate %13 Block
+	OpDecorate %14 DescriptorSet 0
+	OpDecorate %14 Binding 0
+	%3 = OpTypeVoid
+	%4 = OpExtInst %3 %2 DebugSource %1
+	%6 = OpTypeInt 32 0
+	%7 = OpConstant %6 100
+	%8 = OpConstant %6 5
+	%9 = OpConstant %6 0
+	%5 = OpExtInst %3 %2 DebugCompilationUnit %7 %8 %4 %9
+	%12 = OpConstant %6 4
+	%11 = OpTypeArray %6 %12
+	%13 = OpTypeStruct %11
+	%15 = OpTypePointer StorageBuffer %13
+	%14 = OpVariable %15 StorageBuffer
+	%16 = OpTypeFunction %3
+	%26 = OpConstant %6 9
+	%27 = OpConstant %6 17
+	%29 = OpTypePointer StorageBuffer %11
+	%31 = OpTypePointer StorageBuffer %6
+	%36 = OpConstant %6 8
+	%10 = OpFunction %3 None %16
+	%23 = OpLabel
+	%25 = OpExtInst %3 %2 DebugScope %5
+	%28 = OpExtInst %3 %2 DebugLine %4 %26 %26 %27 %27
+	%17 = OpAccessChain %29 %14 %9
+	%30 = OpExtInst %3 %2 DebugLine %4 %26 %26 %27 %27
+	%18 = OpAccessChain %31 %17 %9
+	%19 = OpLoad %6 %18
+	%32 = OpExtInst %3 %2 DebugLine %4 %26 %26 %27 %27
+	%20 = OpIAdd %6 %19 %8
+	%33 = OpExtInst %3 %2 DebugLine %4 %26 %26 %8 %8
+	%21 = OpAccessChain %29 %14 %9
+	%34 = OpExtInst %3 %2 DebugLine %4 %26 %26 %8 %8
+	%22 = OpAccessChain %31 %21 %9
+	%35 = OpExtInst %3 %2 DebugLine %4 %26 %26 %8 %8
+	OpStore %22 %20
+	%37 = OpExtInst %3 %2 DebugLine %4 %36 %36 %8 %8
+	OpBranch %24
+	%24 = OpLabel
+	%38 = OpExtInst %3 %2 DebugScope %5
+	%39 = OpExtInst %3 %2 DebugLine %4 %36 %36 %8 %8
+	OpReturn
+	OpFunctionEnd

@@ -1,0 +1,837 @@
+	.globl std.memory.range_valid
+	.hidden std.memory.range_valid
+	.type std.memory.range_valid, @function
+	.size std.memory.range_valid, .Ltmp4 - std.memory.range_valid
+	.globl std.memory.range_scaled
+	.hidden std.memory.range_scaled
+	.type std.memory.range_scaled, @function
+	.size std.memory.range_scaled, .Ltmp14 - std.memory.range_scaled
+	.globl std.memory.ranges_overlap
+	.hidden std.memory.ranges_overlap
+	.type std.memory.ranges_overlap, @function
+	.size std.memory.ranges_overlap, .Ltmp24 - std.memory.ranges_overlap
+	.globl std.memory.raw_fill
+	.hidden std.memory.raw_fill
+	.type std.memory.raw_fill, @function
+	.size std.memory.raw_fill, .Ltmp48 - std.memory.raw_fill
+	.globl __mirl_fill64
+	.hidden __mirl_fill64
+	.type __mirl_fill64, @function
+	.size __mirl_fill64, .Ltmp149 - __mirl_fill64
+	.globl std.memory.copy_forward
+	.hidden std.memory.copy_forward
+	.type std.memory.copy_forward, @function
+	.size std.memory.copy_forward, .Ltmp71 - std.memory.copy_forward
+	.globl std.memory.copy_backward
+	.hidden std.memory.copy_backward
+	.type std.memory.copy_backward, @function
+	.size std.memory.copy_backward, .Ltmp92 - std.memory.copy_backward
+	.globl std.memory.raw_copy
+	.hidden std.memory.raw_copy
+	.type std.memory.raw_copy, @function
+	.size std.memory.raw_copy, .Ltmp99 - std.memory.raw_copy
+	.globl std.memory.raw_move
+	.hidden std.memory.raw_move
+	.type std.memory.raw_move, @function
+	.size std.memory.raw_move, .Ltmp109 - std.memory.raw_move
+	.globl std.memory.raw_zero
+	.hidden std.memory.raw_zero
+	.type std.memory.raw_zero, @function
+	.size std.memory.raw_zero, .Ltmp113 - std.memory.raw_zero
+	.globl std.memory.raw_equal
+	.hidden std.memory.raw_equal
+	.type std.memory.raw_equal, @function
+	.size std.memory.raw_equal, .Ltmp143 - std.memory.raw_equal
+	.globl std.memory.SWEEP_SPAN
+	.hidden std.memory.SWEEP_SPAN
+	.type std.memory.SWEEP_SPAN, @object
+	.size std.memory.SWEEP_SPAN, 8
+	.text
+	.balign 16
+	.balign 2, 0
+std.memory.range_valid:
+.Ltmp1:
+.Ltmp0:
+	.cfi_startproc
+	c.li t0, 0
+	beq a1, t0, .Ltmp3
+.Ltmp2:
+	c.li t0, 0
+	xor t0, a0, t0
+	seqz t0, t0
+	addi t1, a1, -1
+	c.li t2, -1
+	sub t2, t2, a0
+	sltu t1, t2, t1
+	xori t1, t1, 1
+	c.addi t0, -1
+	c.li t2, 0
+	xor t1, t2, t1
+	and t1, t1, t0
+	c.li t0, 0
+	xor t0, t1, t0
+	zext.b a0, t0
+	c.jr ra
+.Ltmp3:
+	c.li t0, 1
+	zext.b a0, t0
+	c.jr ra
+	.cfi_endproc
+.Ltmp4:
+	.section .text, "ax", @progbits, unique, 1
+	.balign 16
+	.balign 2, 0
+std.memory.range_scaled:
+.Ltmp6:
+.Ltmp5:
+	.cfi_startproc
+	c.addi sp, -32
+	.cfi_def_cfa sp, 32
+	c.sdsp ra, 24(sp)
+	.cfi_offset ra, -8
+	c.sdsp s0, 16(sp)
+	.cfi_offset s0, -16
+	c.sdsp s1, 8(sp)
+	.cfi_offset s1, -24
+	c.sdsp s2, 0(sp)
+	.cfi_offset s2, -32
+	c.mv s0, a0
+	c.mv s1, a1
+	c.mv s2, a2
+	c.li a1, 8
+	c.mv a0, s2
+	call std.memory.range_valid
+	slli t0, a0, 56
+	srai t0, t0, 56
+	zext.b t0, t0
+	c.li t1, 1
+	bne t0, t1, .Ltmp11
+.Ltmp7:
+	c.li t0, 0
+	beq s0, t0, .Ltmp10
+.Ltmp8:
+	c.li t0, 0
+	beq s0, t0, .Ltmp13
+.Ltmp9:
+	c.li t0, -1
+	divu t0, t0, s0
+	bltu t0, s1, .Ltmp11
+.Ltmp10:
+	mul t0, s0, s1
+	sd t0, 0(s2)
+	c.li t0, 1
+	c.j .Ltmp12
+.Ltmp11:
+	c.li t0, 0
+.Ltmp12:
+	zext.b a0, t0
+	.cfi_remember_state
+	c.ldsp s2, 0(sp)
+	.cfi_restore s2
+	c.ldsp s1, 8(sp)
+	.cfi_restore s1
+	c.ldsp s0, 16(sp)
+	.cfi_restore s0
+	c.ldsp ra, 24(sp)
+	.cfi_restore ra
+	c.addi16sp sp, 32
+	.cfi_def_cfa sp, 0
+	c.jr ra
+.Ltmp13:
+	.cfi_restore_state
+	c.unimp
+	.cfi_endproc
+.Ltmp14:
+	.section .text, "ax", @progbits, unique, 2
+	.balign 16
+	.balign 2, 0
+std.memory.ranges_overlap:
+.Ltmp16:
+.Ltmp15:
+	.cfi_startproc
+	c.addi16sp sp, -48
+	.cfi_def_cfa sp, 48
+	c.sdsp ra, 40(sp)
+	.cfi_offset ra, -8
+	c.sdsp s0, 32(sp)
+	.cfi_offset s0, -16
+	c.sdsp s1, 24(sp)
+	.cfi_offset s1, -24
+	c.sdsp s2, 16(sp)
+	.cfi_offset s2, -32
+	c.sdsp s3, 8(sp)
+	.cfi_offset s3, -40
+	c.mv s0, a0
+	c.mv s1, a1
+	c.mv s2, a2
+	c.mv s3, a3
+	c.li t0, 0
+	beq s1, t0, .Ltmp22
+.Ltmp17:
+	c.li t0, 0
+	beq s3, t0, .Ltmp22
+.Ltmp18:
+	c.mv a0, s0
+	c.mv a1, s1
+	call std.memory.range_valid
+	slli t0, a0, 56
+	srai t0, t0, 56
+	zext.b t0, t0
+	c.li t1, 1
+	bne t0, t1, .Ltmp20
+.Ltmp19:
+	c.mv a0, s2
+	c.mv a1, s3
+	call std.memory.range_valid
+	slli t0, a0, 56
+	srai t0, t0, 56
+	zext.b t0, t0
+	c.li t1, 1
+	beq t0, t1, .Ltmp21
+.Ltmp20:
+	c.li t0, 1
+	c.j .Ltmp23
+.Ltmp21:
+	addi t0, s3, -1
+	c.add t0, s2
+	sltu t0, t0, s0
+	xori t0, t0, 1
+	c.mv t1, t0
+	addi t2, s1, -1
+	c.add t2, s0
+	sltu t2, t2, s2
+	xori t2, t2, 1
+	c.addi t0, -1
+	xor t1, t2, t1
+	and t1, t1, t0
+	xor t0, t1, t2
+	c.j .Ltmp23
+.Ltmp22:
+	c.li t0, 0
+.Ltmp23:
+	zext.b a0, t0
+	.cfi_remember_state
+	c.ldsp s3, 8(sp)
+	.cfi_restore s3
+	c.ldsp s2, 16(sp)
+	.cfi_restore s2
+	c.ldsp s1, 24(sp)
+	.cfi_restore s1
+	c.ldsp s0, 32(sp)
+	.cfi_restore s0
+	c.ldsp ra, 40(sp)
+	.cfi_restore ra
+	c.addi16sp sp, 48
+	.cfi_def_cfa sp, 0
+	c.jr ra
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp24:
+	.section .text, "ax", @progbits, unique, 3
+	.balign 16
+	.balign 2, 0
+std.memory.raw_fill:
+.Ltmp26:
+.Ltmp25:
+	.cfi_startproc
+	c.addi sp, -32
+	.cfi_def_cfa sp, 32
+	c.sdsp ra, 24(sp)
+	.cfi_offset ra, -8
+	c.sdsp s0, 16(sp)
+	.cfi_offset s0, -16
+	c.sdsp s1, 8(sp)
+	.cfi_offset s1, -24
+	c.sdsp s2, 0(sp)
+	.cfi_offset s2, -32
+	c.mv s0, a0
+	c.mv s1, a2
+	slli t0, a1, 56
+	srai s2, t0, 56
+	c.mv t0, s0
+	c.li t1, 0
+	beq t0, t1, .Ltmp47
+.Ltmp27:
+	c.li t1, 0
+	beq s1, t1, .Ltmp47
+.Ltmp28:
+	c.li t1, 0
+	bltu t1, s1, .Ltmp30
+.Ltmp29:
+	c.li t1, 0
+	c.j .Ltmp35
+.Ltmp30:
+	c.li t1, 0
+.Ltmp31:
+	add t2, t0, t1
+	andi t2, t2, 7
+	c.li a0, 0
+	beq t2, a0, .Ltmp35
+.Ltmp32:
+	add t2, s0, t1
+	sb s2, 0(t2)
+	c.addi t1, 1
+	bgeu t1, s1, .Ltmp35
+.Ltmp33:
+	add t2, t0, t1
+	andi t2, t2, 7
+	c.li a0, 0
+	beq t2, a0, .Ltmp35
+.Ltmp34:
+	add t2, s0, t1
+	sb s2, 0(t2)
+	c.addi t1, 1
+	bltu t1, s1, .Ltmp31
+.Ltmp35:
+	zext.b a1, s2
+	lui t2, 4112
+	addiw t2, t2, 257
+	c.slli t2, 32
+	lui a0, 4112
+	addiw a0, a0, 257
+	c.add t2, a0
+	mul t2, t2, a1
+	sub a0, s1, t1
+	c.li a2, 8
+	bltu a0, a2, .Ltmp39
+.Ltmp36:
+	add a0, t0, t1
+	sd t2, 0(a0)
+	c.addi t1, 8
+	sub a0, s1, t1
+	c.li a2, 8
+	bltu a0, a2, .Ltmp40
+.Ltmp37:
+	add a0, t0, t1
+	sd t2, 0(a0)
+	c.addi t1, 8
+	sub a0, s1, t1
+	c.li a2, 8
+	bgeu a0, a2, .Ltmp36
+.Ltmp38:
+	bltu t1, s1, .Ltmp45
+	c.j .Ltmp41
+.Ltmp39:
+	bltu t1, s1, .Ltmp45
+	c.j .Ltmp41
+.Ltmp40:
+	bltu t1, s1, .Ltmp45
+.Ltmp41:
+	sub t0, s1, t1
+	andi t0, t0, 1
+	c.li t2, 0
+	bne t0, t2, .Ltmp43
+.Ltmp42:
+	bltu t1, s1, .Ltmp46
+	c.j .Ltmp47
+.Ltmp43:
+	bgeu t1, s1, .Ltmp47
+.Ltmp44:
+	add t0, s0, t1
+	sb s2, 0(t0)
+	c.addi t1, 1
+	bltu t1, s1, .Ltmp46
+	c.j .Ltmp47
+.Ltmp45:
+	sub a2, s1, t1
+	add a0, s0, t1
+	call __mirl_fill64
+	c.mv t1, s1
+	bgeu t1, s1, .Ltmp47
+.Ltmp46:
+	add t0, s0, t1
+	sb s2, 0(t0)
+	addi t0, t1, 1
+	c.add t0, s0
+	sb s2, 0(t0)
+	c.addi t1, 2
+	bltu t1, s1, .Ltmp46
+.Ltmp47:
+	.cfi_remember_state
+	c.ldsp s2, 0(sp)
+	.cfi_restore s2
+	c.ldsp s1, 8(sp)
+	.cfi_restore s1
+	c.ldsp s0, 16(sp)
+	.cfi_restore s0
+	c.ldsp ra, 24(sp)
+	.cfi_restore ra
+	c.addi16sp sp, 32
+	.cfi_def_cfa sp, 0
+	c.jr ra
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp48:
+	.section .text, "ax", @progbits, unique, 4
+	.balign 16
+	.balign 2, 0
+std.memory.copy_forward:
+.Ltmp50:
+.Ltmp49:
+	.cfi_startproc
+	xor t0, a0, a1
+	andi t0, t0, 7
+	c.li t1, 0
+	beq t0, t1, .Ltmp52
+.Ltmp51:
+	c.li t0, 0
+	c.j .Ltmp65
+.Ltmp52:
+	c.li t0, 0
+	bltu t0, a2, .Ltmp54
+.Ltmp53:
+	c.li t0, 0
+	sub t1, a2, t0
+	c.li t2, 8
+	bgeu t1, t2, .Ltmp63
+	c.j .Ltmp65
+.Ltmp54:
+	c.li t0, 0
+.Ltmp55:
+	add t1, a0, t0
+	andi t2, t1, 7
+	c.li a3, 0
+	beq t2, a3, .Ltmp60
+.Ltmp56:
+	add t2, a1, t0
+	lb t2, 0(t2)
+	sb t2, 0(t1)
+	c.addi t0, 1
+	bgeu t0, a2, .Ltmp61
+.Ltmp57:
+	add t1, a0, t0
+	andi t2, t1, 7
+	c.li a3, 0
+	beq t2, a3, .Ltmp62
+.Ltmp58:
+	add t2, a1, t0
+	lb t2, 0(t2)
+	sb t2, 0(t1)
+	c.addi t0, 1
+	bltu t0, a2, .Ltmp55
+.Ltmp59:
+	sub t1, a2, t0
+	c.li t2, 8
+	bgeu t1, t2, .Ltmp63
+	c.j .Ltmp65
+.Ltmp60:
+	sub t1, a2, t0
+	c.li t2, 8
+	bgeu t1, t2, .Ltmp63
+	c.j .Ltmp65
+.Ltmp61:
+	sub t1, a2, t0
+	c.li t2, 8
+	bgeu t1, t2, .Ltmp63
+	c.j .Ltmp65
+.Ltmp62:
+	sub t1, a2, t0
+	c.li t2, 8
+	bltu t1, t2, .Ltmp65
+.Ltmp63:
+	add t1, a1, t0
+	ld t1, 0(t1)
+	add t2, a0, t0
+	sd t1, 0(t2)
+	c.addi t0, 8
+	sub t1, a2, t0
+	c.li t2, 8
+	bltu t1, t2, .Ltmp65
+.Ltmp64:
+	add t1, a1, t0
+	ld t1, 0(t1)
+	add t2, a0, t0
+	sd t1, 0(t2)
+	c.addi t0, 8
+	sub t1, a2, t0
+	c.li t2, 8
+	bgeu t1, t2, .Ltmp63
+.Ltmp65:
+	sub t1, a2, t0
+	andi t1, t1, 1
+	c.li t2, 0
+	bne t1, t2, .Ltmp67
+.Ltmp66:
+	bltu t0, a2, .Ltmp69
+	c.j .Ltmp70
+.Ltmp67:
+	bgeu t0, a2, .Ltmp70
+.Ltmp68:
+	add t1, a1, t0
+	lb t1, 0(t1)
+	add t2, a0, t0
+	sb t1, 0(t2)
+	c.addi t0, 1
+	bgeu t0, a2, .Ltmp70
+.Ltmp69:
+	add t1, a1, t0
+	lb t1, 0(t1)
+	add t2, a0, t0
+	sb t1, 0(t2)
+	addi t1, t0, 1
+	add t2, a1, t1
+	lb t2, 0(t2)
+	c.add t1, a0
+	sb t2, 0(t1)
+	c.addi t0, 2
+	bltu t0, a2, .Ltmp69
+.Ltmp70:
+	c.jr ra
+	.cfi_endproc
+.Ltmp71:
+	.section .text, "ax", @progbits, unique, 5
+	.balign 16
+	.balign 2, 0
+std.memory.copy_backward:
+.Ltmp73:
+.Ltmp72:
+	.cfi_startproc
+	xor t0, a0, a1
+	andi t0, t0, 7
+	c.li t1, 0
+	bne t0, t1, .Ltmp86
+.Ltmp74:
+	c.li t0, 0
+	bgeu t0, a2, .Ltmp80
+.Ltmp75:
+	add t0, a0, a2
+	andi t0, t0, 7
+	c.li t1, 0
+	beq t0, t1, .Ltmp81
+.Ltmp76:
+	c.addi a2, -1
+	add t0, a1, a2
+	lb t0, 0(t0)
+	add t1, a0, a2
+	sb t0, 0(t1)
+	c.li t0, 0
+	bgeu t0, a2, .Ltmp82
+.Ltmp77:
+	add t0, a0, a2
+	andi t0, t0, 7
+	c.li t1, 0
+	beq t0, t1, .Ltmp83
+.Ltmp78:
+	c.addi a2, -1
+	add t0, a1, a2
+	lb t0, 0(t0)
+	add t1, a0, a2
+	sb t0, 0(t1)
+	c.li t0, 0
+	bltu t0, a2, .Ltmp75
+.Ltmp79:
+	c.li t0, 8
+	bgeu a2, t0, .Ltmp84
+	c.j .Ltmp86
+.Ltmp80:
+	c.li t0, 8
+	bgeu a2, t0, .Ltmp84
+	c.j .Ltmp86
+.Ltmp81:
+	c.li t0, 8
+	bgeu a2, t0, .Ltmp84
+	c.j .Ltmp86
+.Ltmp82:
+	c.li t0, 8
+	bgeu a2, t0, .Ltmp84
+	c.j .Ltmp86
+.Ltmp83:
+	c.li t0, 8
+	bltu a2, t0, .Ltmp86
+.Ltmp84:
+	c.addi a2, -8
+	add t0, a1, a2
+	ld t0, 0(t0)
+	add t1, a0, a2
+	sd t0, 0(t1)
+	c.li t0, 8
+	bltu a2, t0, .Ltmp86
+.Ltmp85:
+	c.addi a2, -8
+	add t0, a1, a2
+	ld t0, 0(t0)
+	add t1, a0, a2
+	sd t0, 0(t1)
+	c.li t0, 8
+	bgeu a2, t0, .Ltmp84
+.Ltmp86:
+	c.li t0, 0
+	sub t0, t0, a2
+	andi t0, t0, 1
+	c.li t1, 0
+	bne t0, t1, .Ltmp88
+.Ltmp87:
+	c.li t0, 0
+	bltu t0, a2, .Ltmp90
+	c.j .Ltmp91
+.Ltmp88:
+	c.li t0, 0
+	bgeu t0, a2, .Ltmp91
+.Ltmp89:
+	c.addi a2, -1
+	add t0, a1, a2
+	lb t0, 0(t0)
+	add t1, a0, a2
+	sb t0, 0(t1)
+	c.li t0, 0
+	bgeu t0, a2, .Ltmp91
+.Ltmp90:
+	addi t0, a2, -1
+	add t1, a1, t0
+	lb t1, 0(t1)
+	c.add t0, a0
+	sb t1, 0(t0)
+	c.addi a2, -2
+	add t0, a1, a2
+	lb t0, 0(t0)
+	add t1, a0, a2
+	sb t0, 0(t1)
+	c.li t0, 0
+	bltu t0, a2, .Ltmp90
+.Ltmp91:
+	c.jr ra
+	.cfi_endproc
+.Ltmp92:
+	.section .text, "ax", @progbits, unique, 6
+	.balign 16
+	.balign 2, 0
+std.memory.raw_copy:
+.Ltmp94:
+.Ltmp93:
+	.cfi_startproc
+	c.addi sp, -16
+	.cfi_def_cfa sp, 16
+	c.sdsp ra, 8(sp)
+	.cfi_offset ra, -8
+	c.li t0, 0
+	beq a0, t0, .Ltmp98
+.Ltmp95:
+	c.li t0, 0
+	beq a1, t0, .Ltmp98
+.Ltmp96:
+	c.li t0, 0
+	beq a2, t0, .Ltmp98
+.Ltmp97:
+	call std.memory.copy_forward
+.Ltmp98:
+	.cfi_remember_state
+	c.ldsp ra, 8(sp)
+	.cfi_restore ra
+	c.addi sp, 16
+	.cfi_def_cfa sp, 0
+	c.jr ra
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp99:
+	.section .text, "ax", @progbits, unique, 7
+	.balign 16
+	.balign 2, 0
+std.memory.raw_move:
+.Ltmp101:
+.Ltmp100:
+	.cfi_startproc
+	c.addi sp, -16
+	.cfi_def_cfa sp, 16
+	c.sdsp ra, 8(sp)
+	.cfi_offset ra, -8
+	c.li t0, 0
+	beq a0, t0, .Ltmp108
+.Ltmp102:
+	c.li t0, 0
+	beq a1, t0, .Ltmp108
+.Ltmp103:
+	c.li t0, 0
+	beq a2, t0, .Ltmp108
+.Ltmp104:
+	beq a0, a1, .Ltmp108
+.Ltmp105:
+	sub ra, a0, a1
+	bltu ra, a2, .Ltmp107
+.Ltmp106:
+	call std.memory.copy_forward
+	c.j .Ltmp108
+.Ltmp107:
+	call std.memory.copy_backward
+.Ltmp108:
+	.cfi_remember_state
+	c.ldsp ra, 8(sp)
+	.cfi_restore ra
+	c.addi sp, 16
+	.cfi_def_cfa sp, 0
+	c.jr ra
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp109:
+	.section .text, "ax", @progbits, unique, 8
+	.balign 16
+	.balign 2, 0
+std.memory.raw_zero:
+.Ltmp111:
+.Ltmp110:
+	.cfi_startproc
+	c.addi sp, -16
+	.cfi_def_cfa sp, 16
+	c.sdsp ra, 8(sp)
+	.cfi_offset ra, -8
+	c.mv a2, a1
+	c.li a1, 0
+	call std.memory.raw_fill
+.Ltmp112:
+	.cfi_remember_state
+	c.ldsp ra, 8(sp)
+	.cfi_restore ra
+	c.addi sp, 16
+	.cfi_def_cfa sp, 0
+	c.jr ra
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp113:
+	.section .text, "ax", @progbits, unique, 9
+	.balign 16
+	.balign 2, 0
+std.memory.raw_equal:
+.Ltmp115:
+.Ltmp114:
+	.cfi_startproc
+	c.li t0, 0
+	beq a2, t0, .Ltmp142
+.Ltmp116:
+	c.mv t0, a0
+	c.mv t1, a1
+	beq t0, t1, .Ltmp141
+.Ltmp117:
+	c.li t2, 0
+	beq t0, t2, .Ltmp140
+.Ltmp118:
+	c.li t2, 0
+	beq t1, t2, .Ltmp140
+.Ltmp119:
+	andi t2, t0, 7
+	andi a3, t1, 7
+	beq t2, a3, .Ltmp121
+.Ltmp120:
+	c.li t0, 0
+	bltu t0, a2, .Ltmp133
+	c.j .Ltmp136
+.Ltmp121:
+	c.li t2, 0
+	bltu t2, a2, .Ltmp123
+.Ltmp122:
+	c.li t2, 0
+	sub a3, a2, t2
+	c.li a4, 8
+	bgeu a3, a4, .Ltmp129
+	c.j .Ltmp132
+.Ltmp123:
+	c.li t2, 0
+.Ltmp124:
+	add a3, t0, t2
+	c.andi a3, 7
+	c.li a4, 0
+	beq a3, a4, .Ltmp128
+.Ltmp125:
+	add a3, a0, t2
+	lb a3, 0(a3)
+	add a4, a1, t2
+	lb a4, 0(a4)
+	zext.b a3, a3
+	zext.b a4, a4
+	bne a3, a4, .Ltmp139
+.Ltmp126:
+	c.addi t2, 1
+	bltu t2, a2, .Ltmp124
+.Ltmp127:
+	sub a3, a2, t2
+	c.li a4, 8
+	bgeu a3, a4, .Ltmp129
+	c.j .Ltmp132
+.Ltmp128:
+	sub a3, a2, t2
+	c.li a4, 8
+	bltu a3, a4, .Ltmp132
+.Ltmp129:
+	add a3, t0, t2
+	c.ld a3, 0(a3)
+	add a4, t1, t2
+	c.ld a4, 0(a4)
+	bne a3, a4, .Ltmp138
+.Ltmp130:
+	c.addi t2, 8
+	sub a3, a2, t2
+	c.li a4, 8
+	bgeu a3, a4, .Ltmp129
+.Ltmp131:
+	c.mv t0, t2
+	bltu t0, a2, .Ltmp133
+	c.j .Ltmp136
+.Ltmp132:
+	c.mv t0, t2
+	bgeu t0, a2, .Ltmp136
+.Ltmp133:
+	add t1, a0, t0
+	lb t1, 0(t1)
+	add t2, a1, t0
+	lb t2, 0(t2)
+	zext.b t1, t1
+	zext.b t2, t2
+	bne t1, t2, .Ltmp137
+.Ltmp134:
+	addi t2, t0, 1
+	bgeu t2, a2, .Ltmp136
+.Ltmp135:
+	c.mv t0, t2
+	c.j .Ltmp133
+.Ltmp136:
+	c.li t0, 1
+	zext.b a0, t0
+	c.jr ra
+.Ltmp137:
+	c.li t0, 0
+	zext.b a0, t0
+	c.jr ra
+.Ltmp138:
+	c.li t0, 0
+	zext.b a0, t0
+	c.jr ra
+.Ltmp139:
+	c.li t0, 0
+	zext.b a0, t0
+	c.jr ra
+.Ltmp140:
+	c.li t0, 0
+	zext.b a0, t0
+	c.jr ra
+.Ltmp141:
+	c.li t0, 1
+	zext.b a0, t0
+	c.jr ra
+.Ltmp142:
+	c.li t0, 1
+	zext.b a0, t0
+	c.jr ra
+	.cfi_endproc
+.Ltmp143:
+	.section .text, "axG", @progbits, "__mirl_fill64%000000020000fe29", comdat
+	.balign 2, 0
+__mirl_fill64:
+.Ltmp145:
+.Ltmp144:
+	.cfi_startproc
+	slli t0, a1, 56
+	srai t0, t0, 56
+	c.li t1, 0
+.Ltmp146:
+	bgeu t1, a2, .Ltmp148
+.Ltmp147:
+	add t2, a0, t1
+	sb t0, 0(t2)
+	c.addi t1, 1
+	bltu t1, a2, .Ltmp147
+.Ltmp148:
+	c.jr ra
+	.cfi_endproc
+.Ltmp149:
+	.section .rodata, "a", @progbits
+	.balign 8
+std.memory.SWEEP_SPAN:
+	.byte 0x00, 0x31, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

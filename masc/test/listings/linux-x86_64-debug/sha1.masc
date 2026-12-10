@@ -1,0 +1,656 @@
+	.intel_syntax noprefix
+	.globl std.compat.sha1.rotl
+	.hidden std.compat.sha1.rotl
+	.type std.compat.sha1.rotl, @function
+	.size std.compat.sha1.rotl, .Ltmp3 - std.compat.sha1.rotl
+	.globl std.compat.sha1.process_block
+	.hidden std.compat.sha1.process_block
+	.type std.compat.sha1.process_block, @function
+	.size std.compat.sha1.process_block, .Ltmp36 - std.compat.sha1.process_block
+	.globl std.compat.sha1.make
+	.hidden std.compat.sha1.make
+	.type std.compat.sha1.make, @function
+	.size std.compat.sha1.make, .Ltmp40 - std.compat.sha1.make
+	.globl std.compat.sha1.update
+	.hidden std.compat.sha1.update
+	.type std.compat.sha1.update, @function
+	.size std.compat.sha1.update, .Ltmp54 - std.compat.sha1.update
+	.globl std.memory.raw_copy
+	.type std.memory.raw_copy, @function
+	.globl std.compat.sha1.put_be
+	.hidden std.compat.sha1.put_be
+	.type std.compat.sha1.put_be, @function
+	.size std.compat.sha1.put_be, .Ltmp58 - std.compat.sha1.put_be
+	.globl std.compat.sha1.final
+	.hidden std.compat.sha1.final
+	.type std.compat.sha1.final, @function
+	.size std.compat.sha1.final, .Ltmp74 - std.compat.sha1.final
+	.globl std.compat.sha1.hash
+	.hidden std.compat.sha1.hash
+	.type std.compat.sha1.hash, @function
+	.size std.compat.sha1.hash, .Ltmp78 - std.compat.sha1.hash
+	.globl std.compat.sha1.DIGEST_SIZE
+	.hidden std.compat.sha1.DIGEST_SIZE
+	.type std.compat.sha1.DIGEST_SIZE, @object
+	.size std.compat.sha1.DIGEST_SIZE, 8
+	.globl std.compat.sha1.BLOCK_SIZE
+	.hidden std.compat.sha1.BLOCK_SIZE
+	.type std.compat.sha1.BLOCK_SIZE, @object
+	.size std.compat.sha1.BLOCK_SIZE, 8
+	.text
+	.balign 16
+	.balign 16, 204
+std.compat.sha1.rotl:
+.Ltmp1:
+.Ltmp0:
+	.cfi_startproc
+	xor eax, eax
+	cmp esi, 32
+	setb al
+	neg eax
+	mov rdx, rsi
+	and edx, 31
+	mov rcx, rdx
+	mov rdx, rdi
+	shl edx, cl
+	and edx, eax
+	mov eax, 32
+	sub eax, esi
+	xor esi, esi
+	cmp eax, 32
+	setb sil
+	neg esi
+	and eax, 31
+	mov rcx, rax
+	shr edi, cl
+	and edi, esi
+	or edx, edi
+.Ltmp2:
+	mov rax, rdx
+	ret
+	.cfi_endproc
+.Ltmp3:
+	.section .text, "ax", @progbits, unique, 1
+	.balign 16
+	.balign 16, 204
+std.compat.sha1.process_block:
+.Ltmp5:
+.Ltmp4:
+	.cfi_startproc
+	lea rsp, [rsp - 392]
+	.cfi_def_cfa rsp, 400
+	mov qword ptr [rsp + 384], rbx
+	.cfi_offset rbx, -16
+	mov qword ptr [rsp + 376], rbp
+	.cfi_offset rbp, -24
+	mov rbx, rdi
+	lea rdi, [rsp + 8]
+	xor ecx, ecx
+	mov rax, rcx
+	mov ecx, 320
+	rep stosb byte ptr es:[rdi], al
+	xor eax, eax
+	mov qword ptr [rsp], rax
+.Ltmp6:
+	mov rax, qword ptr [rsp]
+	cmp rax, 16
+	jb .Ltmp27
+.Ltmp7:
+	mov rax, qword ptr [rsp]
+	cmp rax, 80
+	jae .Ltmp14
+.Ltmp8:
+	mov rax, qword ptr [rsp]
+	sub rax, 3
+	cmp rax, 80
+	jae .Ltmp30
+.Ltmp9:
+	mov edi, dword ptr [rsp + 4*rax + 8]
+	mov rax, qword ptr [rsp]
+	sub rax, 8
+	cmp rax, 80
+	jae .Ltmp31
+.Ltmp10:
+	xor edi, dword ptr [rsp + 4*rax + 8]
+	mov rax, qword ptr [rsp]
+	sub rax, 14
+	cmp rax, 80
+	jae .Ltmp32
+.Ltmp11:
+	xor edi, dword ptr [rsp + 4*rax + 8]
+	mov rax, qword ptr [rsp]
+	sub rax, 16
+	cmp rax, 80
+	jae .Ltmp33
+.Ltmp12:
+	xor edi, dword ptr [rsp + 4*rax + 8]
+	mov esi, 1
+	call std.compat.sha1.rotl
+	mov rcx, qword ptr [rsp]
+	cmp rcx, 80
+	jae .Ltmp34
+.Ltmp13:
+	mov dword ptr [rsp + 4*rcx + 8], eax
+	mov rax, qword ptr [rsp]
+	add rax, 1
+	mov qword ptr [rsp], rax
+	jmp .Ltmp7
+.Ltmp14:
+	mov eax, dword ptr [rbx]
+	mov dword ptr [rsp + 328], eax
+	mov eax, dword ptr [rbx + 4]
+	mov dword ptr [rsp + 332], eax
+	mov eax, dword ptr [rbx + 8]
+	mov dword ptr [rsp + 336], eax
+	mov eax, dword ptr [rbx + 12]
+	mov dword ptr [rsp + 340], eax
+	mov eax, dword ptr [rbx + 16]
+	mov dword ptr [rsp + 344], eax
+	xor eax, eax
+	mov qword ptr [rsp], rax
+.Ltmp15:
+	mov rax, qword ptr [rsp]
+	cmp rax, 80
+	jae .Ltmp20
+.Ltmp16:
+	xor eax, eax
+	mov dword ptr [rsp + 348], eax
+	xor eax, eax
+	mov dword ptr [rsp + 352], eax
+	mov rax, qword ptr [rsp]
+	cmp rax, 20
+	jb .Ltmp24
+.Ltmp17:
+	mov rax, qword ptr [rsp]
+	cmp rax, 40
+	jb .Ltmp23
+.Ltmp18:
+	mov rax, qword ptr [rsp]
+	cmp rax, 60
+	jb .Ltmp22
+.Ltmp19:
+	mov eax, dword ptr [rsp + 332]
+	mov ecx, dword ptr [rsp + 336]
+	xor eax, ecx
+	mov ecx, dword ptr [rsp + 340]
+	xor eax, ecx
+	mov dword ptr [rsp + 348], eax
+	mov eax, -899497514
+	mov dword ptr [rsp + 352], eax
+	jmp .Ltmp25
+.Ltmp20:
+	mov eax, dword ptr [rsp + 328]
+	add eax, dword ptr [rbx]
+	mov dword ptr [rbx], eax
+	mov eax, dword ptr [rsp + 332]
+	add eax, dword ptr [rbx + 4]
+	mov dword ptr [rbx + 4], eax
+	mov eax, dword ptr [rsp + 336]
+	add eax, dword ptr [rbx + 8]
+	mov dword ptr [rbx + 8], eax
+	mov eax, dword ptr [rsp + 340]
+	add eax, dword ptr [rbx + 12]
+	mov dword ptr [rbx + 12], eax
+	mov eax, dword ptr [rsp + 344]
+	add eax, dword ptr [rbx + 16]
+	mov dword ptr [rbx + 16], eax
+.Ltmp21:
+	.cfi_remember_state
+	mov rbp, qword ptr [rsp + 376]
+	.cfi_restore rbp
+	mov rbx, qword ptr [rsp + 384]
+	.cfi_restore rbx
+	lea rsp, [rsp + 392]
+	.cfi_def_cfa rsp, 8
+	ret
+.Ltmp22:
+	.cfi_restore_state
+	mov eax, dword ptr [rsp + 332]
+	mov ecx, dword ptr [rsp + 336]
+	and eax, ecx
+	mov ecx, dword ptr [rsp + 332]
+	mov edx, dword ptr [rsp + 340]
+	and ecx, edx
+	or eax, ecx
+	mov ecx, dword ptr [rsp + 336]
+	mov edx, dword ptr [rsp + 340]
+	and ecx, edx
+	or eax, ecx
+	mov dword ptr [rsp + 348], eax
+	mov eax, -1894007588
+	mov dword ptr [rsp + 352], eax
+	jmp .Ltmp25
+.Ltmp23:
+	mov eax, dword ptr [rsp + 332]
+	mov ecx, dword ptr [rsp + 336]
+	xor eax, ecx
+	mov ecx, dword ptr [rsp + 340]
+	xor eax, ecx
+	mov dword ptr [rsp + 348], eax
+	mov eax, 1859775393
+	mov dword ptr [rsp + 352], eax
+	jmp .Ltmp25
+.Ltmp24:
+	mov eax, dword ptr [rsp + 332]
+	mov ecx, dword ptr [rsp + 336]
+	and eax, ecx
+	mov ecx, dword ptr [rsp + 332]
+	not ecx
+	mov edx, dword ptr [rsp + 340]
+	and ecx, edx
+	or eax, ecx
+	mov dword ptr [rsp + 348], eax
+	mov eax, 1518500249
+	mov dword ptr [rsp + 352], eax
+.Ltmp25:
+	mov edi, dword ptr [rsp + 328]
+	mov esi, 5
+	call std.compat.sha1.rotl
+	mov rbp, rax
+	mov eax, dword ptr [rsp + 348]
+	add ebp, eax
+	mov eax, dword ptr [rsp + 344]
+	add ebp, eax
+	mov eax, dword ptr [rsp + 352]
+	add ebp, eax
+	mov rax, qword ptr [rsp]
+	cmp rax, 80
+	jae .Ltmp29
+.Ltmp26:
+	add ebp, dword ptr [rsp + 4*rax + 8]
+	mov eax, dword ptr [rsp + 340]
+	mov dword ptr [rsp + 344], eax
+	mov eax, dword ptr [rsp + 336]
+	mov dword ptr [rsp + 340], eax
+	mov edi, dword ptr [rsp + 332]
+	mov esi, 30
+	call std.compat.sha1.rotl
+	mov dword ptr [rsp + 336], eax
+	mov eax, dword ptr [rsp + 328]
+	mov dword ptr [rsp + 332], eax
+	mov dword ptr [rsp + 328], ebp
+	mov rax, qword ptr [rsp]
+	add rax, 1
+	mov qword ptr [rsp], rax
+	jmp .Ltmp15
+.Ltmp27:
+	mov rax, qword ptr [rsp]
+	imul rax, rax, 4
+	movzx eax, byte ptr [rsi + rax]
+	shl eax, 24
+	mov rcx, qword ptr [rsp]
+	imul rcx, rcx, 4
+	movzx ecx, byte ptr [rsi + rcx + 1]
+	shl ecx, 16
+	or eax, ecx
+	mov rcx, qword ptr [rsp]
+	imul rcx, rcx, 4
+	movzx ecx, byte ptr [rsi + rcx + 2]
+	shl ecx, 8
+	or eax, ecx
+	mov rcx, qword ptr [rsp]
+	imul rcx, rcx, 4
+	movzx ecx, byte ptr [rsi + rcx + 3]
+	or eax, ecx
+	mov rcx, qword ptr [rsp]
+	cmp rcx, 80
+	jae .Ltmp35
+.Ltmp28:
+	mov dword ptr [rsp + 4*rcx + 8], eax
+	mov rax, qword ptr [rsp]
+	add rax, 1
+	mov qword ptr [rsp], rax
+	jmp .Ltmp6
+.Ltmp29:
+	ud2
+.Ltmp30:
+	ud2
+.Ltmp31:
+	ud2
+.Ltmp32:
+	ud2
+.Ltmp33:
+	ud2
+.Ltmp34:
+	ud2
+.Ltmp35:
+	ud2
+	.cfi_endproc
+.Ltmp36:
+	.section .text, "ax", @progbits, unique, 2
+	.balign 16
+	.balign 16, 204
+std.compat.sha1.make:
+.Ltmp38:
+.Ltmp37:
+	.cfi_startproc
+	mov rdx, rdi
+	mov rdi, rdx
+	xor ecx, ecx
+	mov rax, rcx
+	mov ecx, 104
+	rep stosb byte ptr es:[rdi], al
+	mov dword ptr [rdx], 1732584193
+	mov dword ptr [rdx + 4], -271733879
+	mov dword ptr [rdx + 8], -1732584194
+	mov dword ptr [rdx + 12], 271733878
+	mov dword ptr [rdx + 16], -1009589776
+	mov qword ptr [rdx + 88], 0
+	mov qword ptr [rdx + 96], 0
+.Ltmp39:
+	mov rax, rdx
+	ret
+	.cfi_endproc
+.Ltmp40:
+	.section .text, "ax", @progbits, unique, 3
+	.balign 16
+	.balign 16, 204
+std.compat.sha1.update:
+.Ltmp42:
+.Ltmp41:
+	.cfi_startproc
+	lea rsp, [rsp - 40]
+	.cfi_def_cfa rsp, 48
+	mov qword ptr [rsp + 32], rbx
+	.cfi_offset rbx, -16
+	mov qword ptr [rsp + 24], rbp
+	.cfi_offset rbp, -24
+	mov qword ptr [rsp + 16], r12
+	.cfi_offset r12, -32
+	mov rbx, rdi
+	mov rbp, rsi
+	mov r12, rdx
+	xor eax, eax
+	mov qword ptr [rsp], rax
+	mov rax, r12
+	add rax, qword ptr [rbx + 96]
+	mov qword ptr [rbx + 96], rax
+	mov rax, qword ptr [rbx + 88]
+	xor ecx, ecx
+	cmp rcx, rax
+	jae .Ltmp48
+.Ltmp43:
+	mov eax, 64
+	sub rax, qword ptr [rbx + 88]
+	mov qword ptr [rsp + 8], rax
+	mov rax, qword ptr [rsp + 8]
+	cmp r12, rax
+	jae .Ltmp45
+.Ltmp44:
+	mov qword ptr [rsp + 8], r12
+.Ltmp45:
+	lea rax, [rbx + 20]
+	mov rcx, qword ptr [rbx + 88]
+	cmp rcx, 64
+	jae .Ltmp53
+.Ltmp46:
+	lea rdi, [rax + rcx]
+	mov rax, qword ptr [rsp]
+	lea rsi, [rbp + rax]
+	mov rdx, qword ptr [rsp + 8]
+	call std.memory.raw_copy
+	mov rax, qword ptr [rsp + 8]
+	add rax, qword ptr [rbx + 88]
+	mov qword ptr [rbx + 88], rax
+	mov rax, qword ptr [rsp]
+	mov rcx, qword ptr [rsp + 8]
+	add rax, rcx
+	mov qword ptr [rsp], rax
+	mov rax, qword ptr [rbx + 88]
+	cmp rax, 64
+	jne .Ltmp48
+.Ltmp47:
+	lea rsi, [rbx + 20]
+	mov rdi, rbx
+	call std.compat.sha1.process_block
+	mov qword ptr [rbx + 88], 0
+.Ltmp48:
+	mov rax, qword ptr [rsp]
+	add rax, 64
+	cmp rax, r12
+	ja .Ltmp50
+.Ltmp49:
+	mov rax, qword ptr [rsp]
+	lea rsi, [rbp + rax]
+	mov rdi, rbx
+	call std.compat.sha1.process_block
+	mov rax, qword ptr [rsp]
+	add rax, 64
+	mov qword ptr [rsp], rax
+	jmp .Ltmp48
+.Ltmp50:
+	mov rax, qword ptr [rsp]
+	cmp rax, r12
+	jae .Ltmp52
+.Ltmp51:
+	mov rax, qword ptr [rsp]
+	sub r12, rax
+	lea rdi, [rbx + 20]
+	mov rax, qword ptr [rsp]
+	lea rsi, [rbp + rax]
+	mov rdx, r12
+	call std.memory.raw_copy
+	mov qword ptr [rbx + 88], r12
+.Ltmp52:
+	.cfi_remember_state
+	mov r12, qword ptr [rsp + 16]
+	.cfi_restore r12
+	mov rbp, qword ptr [rsp + 24]
+	.cfi_restore rbp
+	mov rbx, qword ptr [rsp + 32]
+	.cfi_restore rbx
+	lea rsp, [rsp + 40]
+	.cfi_def_cfa rsp, 8
+	ret
+.Ltmp53:
+	.cfi_restore_state
+	ud2
+	.cfi_endproc
+.Ltmp54:
+	.section .text, "ax", @progbits, unique, 4
+	.balign 16
+	.balign 16, 204
+std.compat.sha1.put_be:
+.Ltmp56:
+.Ltmp55:
+	.cfi_startproc
+	mov rax, rdx
+	shr eax, 24
+	mov byte ptr [rdi + rsi], al
+	mov rax, rdx
+	shr eax, 16
+	mov byte ptr [rdi + rsi + 1], al
+	mov rax, rdx
+	shr eax, 8
+	mov byte ptr [rdi + rsi + 2], al
+	mov byte ptr [rdi + rsi + 3], dl
+.Ltmp57:
+	ret
+	.cfi_endproc
+.Ltmp58:
+	.section .text, "ax", @progbits, unique, 5
+	.balign 16
+	.balign 16, 204
+std.compat.sha1.final:
+.Ltmp60:
+.Ltmp59:
+	.cfi_startproc
+	lea rsp, [rsp - 24]
+	.cfi_def_cfa rsp, 32
+	mov qword ptr [rsp + 16], rbx
+	.cfi_offset rbx, -16
+	mov qword ptr [rsp + 8], rbp
+	.cfi_offset rbp, -24
+	mov qword ptr [rsp], r12
+	.cfi_offset r12, -32
+	mov rbx, rdi
+	mov rbp, rsi
+	mov r12d, 8
+	imul r12, qword ptr [rbx + 96]
+	lea rax, [rbx + 20]
+	mov rcx, qword ptr [rbx + 88]
+	cmp rcx, 64
+	jae .Ltmp71
+.Ltmp61:
+	mov byte ptr [rax + rcx], -128
+	mov eax, 1
+	add rax, qword ptr [rbx + 88]
+	mov qword ptr [rbx + 88], rax
+	mov rax, qword ptr [rbx + 88]
+	mov ecx, 56
+	cmp rcx, rax
+	jae .Ltmp66
+.Ltmp62:
+	mov rax, qword ptr [rbx + 88]
+	cmp rax, 64
+	jae .Ltmp65
+.Ltmp63:
+	lea rax, [rbx + 20]
+	mov rcx, qword ptr [rbx + 88]
+	cmp rcx, 64
+	jae .Ltmp73
+.Ltmp64:
+	mov byte ptr [rax + rcx], 0
+	mov eax, 1
+	add rax, qword ptr [rbx + 88]
+	mov qword ptr [rbx + 88], rax
+	jmp .Ltmp62
+.Ltmp65:
+	lea rsi, [rbx + 20]
+	mov rdi, rbx
+	call std.compat.sha1.process_block
+	mov qword ptr [rbx + 88], 0
+.Ltmp66:
+	mov rax, qword ptr [rbx + 88]
+	cmp rax, 56
+	jae .Ltmp69
+.Ltmp67:
+	lea rax, [rbx + 20]
+	mov rcx, qword ptr [rbx + 88]
+	cmp rcx, 64
+	jae .Ltmp72
+.Ltmp68:
+	mov byte ptr [rax + rcx], 0
+	mov eax, 1
+	add rax, qword ptr [rbx + 88]
+	mov qword ptr [rbx + 88], rax
+	jmp .Ltmp66
+.Ltmp69:
+	mov rax, r12
+	shr rax, 56
+	mov byte ptr [rbx + 76], al
+	mov rax, r12
+	shr rax, 48
+	mov byte ptr [rbx + 77], al
+	mov rax, r12
+	shr rax, 40
+	mov byte ptr [rbx + 78], al
+	mov rax, r12
+	shr rax, 32
+	mov byte ptr [rbx + 79], al
+	mov rax, r12
+	shr rax, 24
+	mov byte ptr [rbx + 80], al
+	mov rax, r12
+	shr rax, 16
+	mov byte ptr [rbx + 81], al
+	mov rax, r12
+	shr rax, 8
+	mov byte ptr [rbx + 82], al
+	mov byte ptr [rbx + 83], r12b
+	lea rsi, [rbx + 20]
+	mov rdi, rbx
+	call std.compat.sha1.process_block
+	mov edx, dword ptr [rbx]
+	xor esi, esi
+	mov rdi, rbp
+	call std.compat.sha1.put_be
+	mov edx, dword ptr [rbx + 4]
+	mov esi, 4
+	mov rdi, rbp
+	call std.compat.sha1.put_be
+	mov edx, dword ptr [rbx + 8]
+	mov esi, 8
+	mov rdi, rbp
+	call std.compat.sha1.put_be
+	mov edx, dword ptr [rbx + 12]
+	mov esi, 12
+	mov rdi, rbp
+	call std.compat.sha1.put_be
+	mov edx, dword ptr [rbx + 16]
+	mov esi, 16
+	mov rdi, rbp
+	call std.compat.sha1.put_be
+.Ltmp70:
+	.cfi_remember_state
+	mov r12, qword ptr [rsp]
+	.cfi_restore r12
+	mov rbp, qword ptr [rsp + 8]
+	.cfi_restore rbp
+	mov rbx, qword ptr [rsp + 16]
+	.cfi_restore rbx
+	lea rsp, [rsp + 24]
+	.cfi_def_cfa rsp, 8
+	ret
+.Ltmp71:
+	.cfi_restore_state
+	ud2
+.Ltmp72:
+	ud2
+.Ltmp73:
+	ud2
+	.cfi_endproc
+.Ltmp74:
+	.section .text, "ax", @progbits, unique, 6
+	.balign 16
+	.balign 16, 204
+std.compat.sha1.hash:
+.Ltmp76:
+.Ltmp75:
+	.cfi_startproc
+	lea rsp, [rsp - 232]
+	.cfi_def_cfa rsp, 240
+	mov qword ptr [rsp + 224], rbx
+	.cfi_offset rbx, -16
+	mov qword ptr [rsp + 216], rbp
+	.cfi_offset rbp, -24
+	mov qword ptr [rsp + 208], r12
+	.cfi_offset r12, -32
+	mov rbx, rdi
+	mov rbp, rsi
+	mov r12, rdx
+	lea rdi, [rsp + 104]
+	call std.compat.sha1.make
+	lea rdi, [rsp]
+	lea rsi, [rsp + 104]
+	mov ecx, 104
+	rep movsb byte ptr es:[rdi], byte ptr [rsi]
+	lea rdi, [rsp]
+	mov rsi, rbx
+	mov rdx, rbp
+	call std.compat.sha1.update
+	lea rdi, [rsp]
+	mov rsi, r12
+	call std.compat.sha1.final
+.Ltmp77:
+	.cfi_remember_state
+	mov r12, qword ptr [rsp + 208]
+	.cfi_restore r12
+	mov rbp, qword ptr [rsp + 216]
+	.cfi_restore rbp
+	mov rbx, qword ptr [rsp + 224]
+	.cfi_restore rbx
+	lea rsp, [rsp + 232]
+	.cfi_def_cfa rsp, 8
+	ret
+	.cfi_restore_state
+	.cfi_endproc
+.Ltmp78:
+	.section .rodata, "a", @progbits
+	.balign 8
+std.compat.sha1.DIGEST_SIZE:
+	.byte 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.section .rodata, "a", @progbits, unique, 7
+	.balign 8
+std.compat.sha1.BLOCK_SIZE:
+	.byte 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

@@ -101,7 +101,7 @@ npx tree-sitter highlight path/to/file.mach
 
 ### The mirl grammar
 
-`mirl/` holds a second grammar, for the text form of [mirl](https://github.com/briar-systems/mirl)'s IR (`.mirl`), as mirl's `doc/ir/text.md` states it. `npm run generate` generates both parsers and `npm test` runs both corpora. The mirl corpus is `mirl/test/corpus/`, and its highlight assertions sit beside Mach's in `test/highlight/`, where the CLI picks each file's grammar by its extension. Opcodes are told apart by where they stand, never by a list of rows.
+`mirl/` holds a second grammar, for the text form of [mirl](https://github.com/briar-systems/mirl)'s IR (`.mirl`), as mirl's `doc/ir/text.md` states it. `npm run generate` generates every parser and `npm test` runs every corpus. The mirl corpus is `mirl/test/corpus/`, and its highlight assertions sit beside Mach's in `test/highlight/`, where the CLI picks each file's grammar by its extension. Opcodes are told apart by where they stand, never by a list of rows.
 
 ```bash
 npm run conformance:mirl
@@ -110,6 +110,18 @@ npm run conformance:mirl
 This fetches the mirl release pinned in `.mirl-version` and parses every `.mirl` file under its `test/` but `test/ct/driver.mirl`, a template whose `$NAME` holes the harness fills before mirl reads it. Set `MIRL_SRC` to a local mirl checkout to check that tree instead. Bump `.mirl-version` with each mirl release. CI runs this on every pull request.
 
 In Helix, the grammar is the same repository with `subpath = "mirl"`, and its queries are `mirl/queries/`.
+
+### The masc grammar
+
+`masc/` holds a third grammar, for [masc](https://github.com/briar-systems/masc)'s assembly source (`.masc`), as masc's `doc/source.md` and each instruction set's page state it. mach's `--emit asm` writes its listings in it. One grammar reads every set masc reads: the statements of x86, AArch64 and RISC-V, the SPIR-V text and the WebAssembly text. The masc corpus is `masc/test/corpus/`, and its highlight assertions sit in `test/highlight/`. Mnemonics and directives are told apart by where they stand, and registers and operand words such as `qword ptr` and `lsl` by their spelling, never by a list of rows. The scanner reads a `#` as AArch64's immediate where an operand may stand and the value follows it directly, and as a comment anywhere else. It reads a lone `;` as the separator after a statement and as SPIR-V's comment anywhere else.
+
+```bash
+npm run conformance:masc
+```
+
+This parses the real listings under `masc/test/listings/`, which mach's `--emit asm` and `masc disassemble` wrote, and fails on any ERROR or MISSING node and on finding no files. Set `MASC_SRC` to a directory of listings, such as a build's `out/`, to check those instead. CI runs this on every pull request.
+
+In Helix, the grammar is the same repository with `subpath = "masc"`, and its queries are `masc/queries/`.
 
 ## Language Coverage
 

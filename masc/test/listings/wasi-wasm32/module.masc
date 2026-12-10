@@ -1,0 +1,35 @@
+(module
+  (type (func (param i32)))
+  (type (func (param i32 i32) (result i32)))
+  (import "env" "log" (func (type 0)))
+  (func (type 1) (local i32)
+    block
+    loop
+    local.get 1
+    i32.eqz
+    br_if 1
+    local.get 2
+    local.get 0
+    i32.load offset=4
+    i32.add
+    local.set 2
+    local.get 0
+    i32.const 4
+    i32.add
+    local.set 0
+    local.get 1
+    i32.const -1
+    i32.add
+    local.set 1
+    br 0
+    end
+    end
+    global.get 0
+    call 0
+    local.get 2)
+  (memory 1)
+  (global (mut i32)
+    i32.const 0)
+  (export "sum" (func 1))
+  (data (memory 0) (offset
+    i32.const 16) "hi\0a\00"))

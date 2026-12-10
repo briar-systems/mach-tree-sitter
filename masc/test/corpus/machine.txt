@@ -1,0 +1,444 @@
+================================================================================
+x86: directives, labels and instructions as masc lists them
+================================================================================
+
+	.intel_syntax noprefix
+	.file 0 "dep/std/src/memory.mach"
+	.globl std.memory.range_valid
+	.type std.memory.range_valid, @function
+	.size std.memory.range_valid, .Ltmp20 - std.memory.range_valid
+	.section .text, "ax", @progbits, unique, 1
+	.balign 16, 204
+std.memory.range_valid:
+.Ltmp1:
+	.loc 0 10 9 prologue_end
+	.cfi_startproc
+	mov qword ptr [rsp - 24], rdi
+	call helper@PLT
+	.cfi_endproc
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (identifier))))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (integer)
+        (string))))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (identifier))))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (type_tag))))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (identifier)
+        (identifier))))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (string))
+      (operand
+        (type_tag))
+      (operand
+        (identifier))
+      (operand
+        (integer))))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (integer))
+      (operand
+        (integer))))
+  (label
+    (identifier))
+  (label
+    (identifier))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (integer)
+        (integer)
+        (integer)
+        (identifier))))
+  (directive
+    (identifier))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier)
+        (identifier)
+        (memory
+          (identifier)
+          (integer)))
+      (operand
+        (identifier))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier)
+        (type_tag))))
+  (directive
+    (identifier)))
+
+================================================================================
+x86: forms, prefixes, masks, segments and the bytes of an unspelled instruction
+================================================================================
+
+1:  mov al, byte ptr fs:[rax + 4*rcx - 8]
+    lock add dword ptr [rax], 1
+    {vex3} vaddps xmm0, xmm1, xmm2
+    vaddps zmm0 {k1}{z}, zmm1, dword ptr [rax]{1to16}
+    fld st(1)
+    inc rdi; inc eax
+    jmp 1b
+	.byte 0xc1, 0xc1, 0x01	# rol ecx, 1
+"odd name": ret /* block comment */
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (label
+    (integer))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (identifier)
+        (identifier)
+        (identifier)
+        (memory
+          (identifier)
+          (integer)
+          (identifier)
+          (integer)))))
+  (instruction
+    (prefix)
+    (identifier)
+    (operands
+      (operand
+        (identifier)
+        (identifier)
+        (memory
+          (identifier)))
+      (operand
+        (integer))))
+  (instruction
+    (form
+      (identifier))
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (identifier))
+      (operand
+        (identifier))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier)
+        (braces
+          (identifier))
+        (braces
+          (identifier)))
+      (operand
+        (identifier))
+      (operand
+        (identifier)
+        (identifier)
+        (memory
+          (identifier))
+        (braces
+          (broadcast)))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier)
+        (group
+          (integer)))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (numbered_label))))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (integer))
+      (operand
+        (integer))
+      (operand
+        (integer))))
+  (comment)
+  (label
+    (string))
+  (instruction
+    (identifier))
+  (comment))
+
+================================================================================
+aarch64: immediates, shifts, lists, write-back and specifiers
+================================================================================
+
+// aarch64: comments run from //
+sum:
+	add sp, sp, #1, lsl #12
+	ldr x3, [x0], #8
+	stp x29, x30, [sp, #-16]!
+	adrp x9, table
+	add x9, x9, :lo12:table
+	ld1 { v0.16b, v1.16b }, [x0]
+	fmov d0, #-1.25000000
+	b.eq 2f
+2:	ret
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (label
+    (identifier))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (identifier))
+      (operand
+        (immediate
+          (integer)))
+      (operand
+        (identifier)
+        (immediate
+          (integer)))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (memory
+          (identifier)))
+      (operand
+        (immediate
+          (integer)))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (identifier))
+      (operand
+        (memory
+          (identifier)
+          (immediate
+            (integer))))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (identifier))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (identifier))
+      (operand
+        (relocation)
+        (identifier))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (braces
+          (identifier)
+          (identifier)))
+      (operand
+        (memory
+          (identifier)))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (immediate
+          (float)))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (numbered_label))))
+  (label
+    (integer))
+  (instruction
+    (identifier)))
+
+================================================================================
+risc-v: specifiers, offsets and options
+================================================================================
+
+# risc-v
+	.option arch, rv64i2p1_m2p0_zbb1p0
+.Ltmp12:
+	auipc a0, %pcrel_hi(table)
+	addi a0, a0, %pcrel_lo(.Ltmp12)
+	lw a1, %lo(factor)(a1)
+	c.addi16sp sp, -64
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (identifier))))
+  (label
+    (identifier))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (id)
+        (group
+          (identifier)))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (identifier))
+      (operand
+        (id)
+        (group
+          (identifier)))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (id)
+        (group
+          (identifier))
+        (group
+          (identifier)))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (integer)))))
+
+================================================================================
+expressions, characters and strings
+================================================================================
+
+    .byte 3 > 2, 6 ! 1, ~0, -(4), 0b1010, 0o17, 'a', '\n', '\101'
+    .quad b - a + 1
+    .asciz "hi\n\x41"
+    .equ LIMIT, 64 - 8
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (integer)
+        (integer))
+      (operand
+        (integer)
+        (integer))
+      (operand
+        (integer))
+      (operand
+        (group
+          (integer)))
+      (operand
+        (integer))
+      (operand
+        (integer))
+      (operand
+        (character))
+      (operand
+        (character))
+      (operand
+        (character))))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (identifier)
+        (identifier)
+        (integer))))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (string
+          (escape_sequence)
+          (escape_sequence)))))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (identifier))
+      (operand
+        (integer)
+        (integer)))))

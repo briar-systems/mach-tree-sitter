@@ -21,6 +21,17 @@
       ],
       "highlights": "mirl/queries/highlights.scm",
       "injection-regex": "^mirl$"
+    },
+    {
+      "name": "masc",
+      "camelcase": "Masc",
+      "scope": "source.masc",
+      "path": "masc",
+      "file-types": [
+        "masc"
+      ],
+      "highlights": "masc/queries/highlights.scm",
+      "injection-regex": "^masc$"
     }
   ],
   "metadata": {
