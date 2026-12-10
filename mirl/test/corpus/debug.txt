@@ -1,0 +1,98 @@
+================================================================================
+debug: a table of every entry
+================================================================================
+
+debug {
+    directory = "/work";
+    file f0 = "a.mach";
+    loc l0 = f0:3:1;
+    site s1 = "outer" at l0 in s0;
+    type t0 = "i32" "i32" base(signed, 32);
+    type t8 = "Tag" "Tag" tagged(T2) discriminant "tag": t1 field 0 {"none": 0, "some": 1 payload 1 "i": t0 field 0};
+    type t12 = "sig" "sig" function(t0, t13) (t0);
+    type t14 = "Open" "" outside structure(T0);
+    var v0 = "x": t0 at l0 parameter 0;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (debug_table
+    (debug_directory
+      path: (string
+        (string_content)))
+    (debug_file
+      name: (identifier)
+      path: (string
+        (string_content)))
+    (debug_location
+      name: (identifier)
+      file: (identifier)
+      line: (integer)
+      column: (integer))
+    (debug_site
+      name: (identifier)
+      function: (string
+        (string_content))
+      location: (identifier)
+      site: (identifier))
+    (debug_type
+      name: (identifier)
+      key: (string
+        (string_content))
+      source_name: (string
+        (string_content))
+      shape: (debug_base
+        bits: (integer)))
+    (debug_type
+      name: (identifier)
+      key: (string
+        (string_content))
+      source_name: (string
+        (string_content))
+      shape: (debug_tagged
+        layout: (type_identifier
+          (identifier))
+        discriminant: (debug_member
+          name: (string
+            (string_content))
+          type: (identifier)
+          field: (integer))
+        (debug_case
+          name: (string
+            (string_content))
+          value: (integer))
+        (debug_case
+          name: (string
+            (string_content))
+          value: (integer)
+          field: (integer)
+          member: (debug_member
+            name: (string
+              (string_content))
+            type: (identifier)
+            field: (integer)))))
+    (debug_type
+      name: (identifier)
+      key: (string
+        (string_content))
+      source_name: (string
+        (string_content))
+      shape: (debug_function
+        parameter: (identifier)
+        parameter: (identifier)
+        result: (identifier)))
+    (debug_type
+      name: (identifier)
+      key: (string
+        (string_content))
+      source_name: (string)
+      layout: (type_identifier
+        (identifier)))
+    (debug_variable
+      name: (identifier)
+      source_name: (string
+        (string_content))
+      type: (identifier)
+      location: (identifier)
+      parameter: (integer))))

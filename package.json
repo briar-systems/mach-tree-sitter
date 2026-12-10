@@ -13,6 +13,7 @@
     "tree-sitter",
     "parser",
     "mach",
+    "mirl",
     "language"
   ],
   "main": "bindings/node/index.js",
@@ -24,14 +25,16 @@
     }
   },
   "scripts": {
-    "build": "tree-sitter generate && node-gyp rebuild",
-    "generate": "tree-sitter generate",
+    "build": "npm run generate && node-gyp rebuild",
+    "generate": "tree-sitter generate && cd mirl && tree-sitter generate",
     "install": "node-gyp-build",
-    "test": "tree-sitter test && npm run test:binding",
+    "test": "tree-sitter test && npm run test:mirl && npm run test:binding",
+    "test:mirl": "cd mirl && tree-sitter test",
     "test:binding": "npm run build && node --test bindings/node/*_test.js",
     "parse": "tree-sitter parse",
     "highlight": "tree-sitter highlight",
-    "conformance": "node script/mach-conformance.js"
+    "conformance": "node script/mach-conformance.js",
+    "conformance:mirl": "node script/mirl-conformance.js"
   },
   "dependencies": {
     "node-addon-api": "^8.0.0",
@@ -59,6 +62,9 @@
     "prebuilds/**",
     "bindings/node/*",
     "queries/*",
+    "mirl/grammar.js",
+    "mirl/queries/*",
+    "mirl/src/**",
     "src/**",
     "*.wasm"
   ],

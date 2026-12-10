@@ -26,7 +26,7 @@ jobs:
       - run: npm test
       - name: generated sources are current
         run: |
-          npx tree-sitter generate
+          npm run generate
           git add --intent-to-add --all
           git diff --exit-code
 
@@ -41,6 +41,8 @@ jobs:
       - run: npm ci
       - name: parse the pinned mach release
         run: npm run conformance
+      - name: parse the pinned mirl release
+        run: npm run conformance:mirl
 
   binding:
     if: github.base_ref == 'main' || inputs.heavy == 'all' || inputs.heavy == 'binding'

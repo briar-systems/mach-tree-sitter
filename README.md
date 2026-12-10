@@ -99,6 +99,18 @@ npx tree-sitter parse path/to/file.mach
 npx tree-sitter highlight path/to/file.mach
 ```
 
+### The mirl grammar
+
+`mirl/` holds a second grammar, for the text form of [mirl](https://github.com/briar-systems/mirl)'s IR (`.mirl`), as mirl's `doc/ir/text.md` states it. `npm run generate` generates both parsers and `npm test` runs both corpora. The mirl corpus is `mirl/test/corpus/`, and its highlight assertions sit beside Mach's in `test/highlight/`, where the CLI picks each file's grammar by its extension. Opcodes are told apart by where they stand, never by a list of rows.
+
+```bash
+npm run conformance:mirl
+```
+
+This fetches the mirl release pinned in `.mirl-version` and parses every `.mirl` file under its `test/` but `test/ct/driver.mirl`, a template whose `$NAME` holes the harness fills before mirl reads it. Set `MIRL_SRC` to a local mirl checkout to check that tree instead. Bump `.mirl-version` with each mirl release. CI runs this on every pull request.
+
+In Helix, the grammar is the same repository with `subpath = "mirl"`, and its queries are `mirl/queries/`.
+
 ## Language Coverage
 
 The grammar covers the full Mach language surface:

@@ -10,6 +10,17 @@
       ],
       "highlights": "queries/highlights.scm",
       "injection-regex": "^mach$"
+    },
+    {
+      "name": "mirl",
+      "camelcase": "Mirl",
+      "scope": "source.mirl",
+      "path": "mirl",
+      "file-types": [
+        "mirl"
+      ],
+      "highlights": "mirl/queries/highlights.scm",
+      "injection-regex": "^mirl$"
     }
   ],
   "metadata": {

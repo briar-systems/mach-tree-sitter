@@ -1,0 +1,170 @@
+================================================================================
+attributes: on the line of what they mark
+================================================================================
+
+#[align(4)] #[spirv.storage(12)] ext var data: T0;
+#[constant_time(soft)] #[secret_parameters(0 [8, 8])] pub fun probe(p: ^T0) i64 {
+    #[kept] store(p, 1::i64);
+    ret(0);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (global_declaration
+    (decorator
+      name: (path
+        (identifier))
+      arguments: (decorator_arguments
+        (integer)))
+    (decorator
+      name: (path
+        (identifier)
+        (identifier))
+      arguments: (decorator_arguments
+        (integer)))
+    name: (path
+      (identifier))
+    type: (type_identifier
+      (identifier)))
+  (function_declaration
+    (decorator
+      name: (path
+        (identifier))
+      arguments: (decorator_arguments
+        (path
+          (identifier))))
+    (decorator
+      name: (path
+        (identifier))
+      arguments: (decorator_arguments
+        (ranged_argument
+          (integer)
+          (list
+            (integer)
+            (integer)))))
+    name: (path
+      (identifier))
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (secret_type
+          (type_identifier
+            (identifier)))))
+    results: (parameter_type
+      type: (type_identifier
+        (identifier)))
+    body: (body
+      (instruction
+        (decorator
+          name: (path
+            (identifier)))
+        operation: (operation
+          opcode: (path
+            (identifier))
+          arguments: (operands
+            (identifier)
+            (typed_literal
+              value: (integer)
+              type: (type_identifier
+                (identifier))))))
+      (instruction
+        operation: (operation
+          opcode: (path
+            (identifier))
+          arguments: (operands
+            (integer)))))))
+
+================================================================================
+attributes: on lines of their own
+================================================================================
+
+#[align(4)]
+#[spirv.storage(12)]
+ext var data: T0;
+
+# a comment between an attribute and its function
+#[constant_time(soft)]
+pub fun probe(p: ptr) i64 {
+    #[kept]
+    store(p, 1::i64);
+    #[public]
+    # and one between an attribute and its instruction
+    val w: i64 = load[i64](p);
+    ret(w);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (global_declaration
+    (decorator
+      name: (path
+        (identifier))
+      arguments: (decorator_arguments
+        (integer)))
+    (decorator
+      name: (path
+        (identifier)
+        (identifier))
+      arguments: (decorator_arguments
+        (integer)))
+    name: (path
+      (identifier))
+    type: (type_identifier
+      (identifier)))
+  (comment)
+  (function_declaration
+    (decorator
+      name: (path
+        (identifier))
+      arguments: (decorator_arguments
+        (path
+          (identifier))))
+    name: (path
+      (identifier))
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    results: (parameter_type
+      type: (type_identifier
+        (identifier)))
+    body: (body
+      (instruction
+        (decorator
+          name: (path
+            (identifier)))
+        operation: (operation
+          opcode: (path
+            (identifier))
+          arguments: (operands
+            (identifier)
+            (typed_literal
+              value: (integer)
+              type: (type_identifier
+                (identifier))))))
+      (instruction
+        (decorator
+          name: (path
+            (identifier)))
+        (comment)
+        results: (result
+          name: (identifier)
+          type: (type_identifier
+            (identifier)))
+        operation: (operation
+          opcode: (path
+            (identifier))
+          (immediates
+            (type_identifier
+              (identifier)))
+          arguments: (operands
+            (identifier))))
+      (instruction
+        operation: (operation
+          opcode: (path
+            (identifier))
+          arguments: (operands
+            (identifier)))))))
