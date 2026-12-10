@@ -1,0 +1,50 @@
+target { arch: "x86_64", sys: "linux", env: "gnu", abi: "sysv", isa: "x86-64" };
+# <- keyword.directive
+#        ^ property
+#              ^ string
+
+# attributes on lines of their own, as mirl writes them, and on the line of what they mark
+#[align(4)]
+# <- punctuation.special
+# ^ attribute
+#       ^ number
+#         ^ punctuation.special
+#[spirv.storage(12)]
+# ^ attribute
+#       ^ attribute
+ext var data: T0;
+# <- keyword.modifier
+#   ^ keyword.storage
+#       ^ variable
+#             ^ type
+
+# a comment between the attributes and the function they mark
+#[constant_time(soft)]
+#               ^ constant
+#[secret_parameters(0 [8, 8])]
+#                   ^ number
+#                      ^ number
+pub fun probe(p: ptr, n: ^i64) i64 {
+# <- keyword.modifier
+#   ^ keyword.function
+#       ^ function.definition
+#             ^ variable.parameter
+#                ^ type.builtin
+#                        ^ type.qualifier
+#                         ^ type.builtin
+    #[kept]
+#   ^ punctuation.special
+    # ^ attribute
+    store(p, n);
+#   ^ function.builtin
+    #     ^ variable
+    #[public] val w: i64 = load[i64](p);
+    # ^ attribute
+    #         ^ keyword.storage
+    #             ^ variable
+    #                      ^ function.builtin
+    #                ^ type.builtin
+    ret(w);
+#   ^ function.builtin
+    #   ^ variable
+}

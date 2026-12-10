@@ -1,0 +1,81 @@
+mirl "0.14.0";
+# <- keyword.directive
+#    ^ string
+language { name: "mach", code: 0x804d };
+# <- keyword.directive
+#                        ^ property
+#                              ^ number
+
+rec Weight { id: i32; w: i64 at 8; }
+# <- keyword.type
+#   ^ type.definition
+#            ^ property
+#                            ^ keyword.modifier
+uni Either packed align 8 { a: i32; b: f32; }
+# <- keyword.type
+#          ^ keyword.modifier
+#                 ^ keyword.modifier
+#                                      ^ type.builtin
+
+val weights: [3]Weight = {{1, 10}, {2, 20}, {3, 30}};
+#   ^ variable
+#               ^ type
+#                             ^ number
+pub var wide: vec[4, i32] = zero;
+#             ^ type.builtin
+#                    ^ type.builtin
+#                           ^ constant.builtin
+
+ext fun printf(ptr, ...) i32;
+#                   ^ punctuation.special
+ext fun narrow(i8 sext) i16 zext;
+#                 ^ keyword.modifier
+#                           ^ keyword.modifier
+
+pub fun total(items: ptr, n: i64) i64 {
+    br head(0, 0::i64);
+#   ^ function.builtin
+    #  ^ label
+    #           ^ operator
+head(i: i64, acc: i64):
+# <- label
+#    ^ variable.parameter
+    val more: i1 = lt.u(i, n);
+    #              ^ function.builtin
+    cbr(more) body, done;
+    #         ^ label
+    #               ^ label
+body:
+# <- label
+    val item: ptr = ptr.index[[3]Weight](items, i);
+    #                   ^ function.builtin
+    #                            ^ type
+    val field: ptr = ptr.member[Weight, member: w](item);
+    #                                   ^ property
+    #                                           ^ constant
+    val old: i64 = atomic.add[order: seq_cst](?weights, 1) at l0;
+    #                                ^ constant
+    #                                         ^ operator
+    #                                          ^ variable
+    #                                                      ^ keyword.modifier
+    #                                                         ^ constant
+    val t: i64 = call total(field, 3);
+    #            ^ function.builtin
+    #                 ^ function.call
+    bind v0 = ext.s[i64](add(t, 4));
+#   ^ keyword.storage
+    #    ^ constant
+    #         ^ function.builtin
+    #                    ^ function.builtin
+    bind v1 = unavailable;
+    #         ^ constant.builtin
+    val z: i64 = select(more, zero::i64, t);
+    #                         ^ constant.builtin
+    switch(t) done, 4: head(t, acc);
+#   ^ function.builtin
+    #         ^ label
+    #               ^ number
+    #                  ^ label
+done:
+    ret(acc);
+}

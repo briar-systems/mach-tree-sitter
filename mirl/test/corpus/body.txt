@@ -1,0 +1,293 @@
+================================================================================
+body: blocks, branches and a call
+================================================================================
+
+pub fun total(items: ptr, n: i64) i64 {
+    br head(0, 0);
+head(i: i64, acc: i64):
+    val more: i1 = lt.u(i, n);
+    cbr(more) body, done;
+body:
+    val (r: i64, o: i1) = add.ov.s(acc, i);
+    val t: i64 = call holds(r, 1::i64) at l0 in s0;
+    call[fun(ptr[6])] ?bump::ptr[7](?counter);
+    switch(t) done, 4: head(t, r);
+done:
+    ret(acc);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (path
+      (identifier))
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier)))
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    results: (parameter_type
+      type: (type_identifier
+        (identifier)))
+    body: (body
+      (instruction
+        operation: (operation
+          opcode: (path
+            (identifier))
+          target: (target
+            block: (identifier)
+            arguments: (operands
+              (integer)
+              (integer)))))
+      (label
+        name: (identifier)
+        parameters: (label_parameters
+          (parameter
+            name: (identifier)
+            type: (type_identifier
+              (identifier)))
+          (parameter
+            name: (identifier)
+            type: (type_identifier
+              (identifier)))))
+      (instruction
+        results: (result
+          name: (identifier)
+          type: (type_identifier
+            (identifier)))
+        operation: (operation
+          opcode: (path
+            (identifier)
+            (identifier))
+          arguments: (operands
+            (identifier)
+            (identifier))))
+      (instruction
+        operation: (operation
+          opcode: (path
+            (identifier))
+          arguments: (operands
+            (identifier))
+          target: (target
+            block: (identifier))
+          target: (target
+            block: (identifier))))
+      (label
+        name: (identifier))
+      (instruction
+        results: (result_list
+          (result
+            name: (identifier)
+            type: (type_identifier
+              (identifier)))
+          (result
+            name: (identifier)
+            type: (type_identifier
+              (identifier))))
+        operation: (operation
+          opcode: (path
+            (identifier)
+            (identifier)
+            (identifier))
+          arguments: (operands
+            (identifier)
+            (identifier))))
+      (instruction
+        results: (result
+          name: (identifier)
+          type: (type_identifier
+            (identifier)))
+        operation: (call_operation
+          opcode: (path
+            (identifier))
+          callee: (path
+            (identifier))
+          arguments: (operands
+            (identifier)
+            (typed_literal
+              value: (integer)
+              type: (type_identifier
+                (identifier))))
+          (location
+            (identifier))
+          (site
+            (identifier))))
+      (instruction
+        operation: (call_operation
+          opcode: (path
+            (identifier))
+          (immediates
+            (function_type
+              parameters: (parameter_list
+                (parameter_type
+                  type: (generic_type
+                    name: (type_identifier
+                      (identifier))
+                    (integer))))))
+          callee: (typed_literal
+            value: (address_literal
+              symbol: (path
+                (identifier)))
+            type: (generic_type
+              name: (type_identifier
+                (identifier))
+              (integer)))
+          arguments: (operands
+            (address_literal
+              symbol: (path
+                (identifier))))))
+      (instruction
+        operation: (operation
+          opcode: (path
+            (identifier))
+          arguments: (operands
+            (identifier))
+          target: (target
+            block: (identifier))
+          target: (target
+            case: (integer)
+            block: (identifier)
+            arguments: (operands
+              (identifier)
+              (identifier)))))
+      (label
+        name: (identifier))
+      (instruction
+        operation: (operation
+          opcode: (path
+            (identifier))
+          arguments: (operands
+            (identifier)))))))
+
+================================================================================
+body: binding records and immediates
+================================================================================
+
+fun f(vec: vec[4, i32], x: i64) {
+    bind v0 = ext.s[i64](add(x, 4));
+    bind v1 [0, 32] = unavailable;
+    val s: ptr = alloca[i32, pointer: ptr]() holds [v0][64, 64];
+    val d: i64 = asm["nop" {d: out reg(0) i64, a: in imm(12, signed) i64} reads under "rv64i"](x);
+    val q: f32 = target.op[op("GLSL.std.450", "Sqrt", [f32])](x);
+    unreachable();
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (path
+      (identifier))
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (generic_type
+          name: (type_identifier
+            (identifier))
+          (integer)
+          (type_identifier
+            (identifier))))
+      (parameter
+        name: (identifier)
+        type: (type_identifier
+          (identifier))))
+    body: (body
+      (binding
+        variable: (identifier)
+        value: (step
+          opcode: (path
+            (identifier)
+            (identifier))
+          type: (type_identifier
+            (identifier))
+          operand: (step
+            opcode: (path
+              (identifier))
+            operand: (identifier)
+            constant: (integer))))
+      (binding
+        variable: (identifier)
+        (piece
+          offset: (integer)
+          size: (integer))
+        value: (unavailable))
+      (instruction
+        results: (result
+          name: (identifier)
+          type: (type_identifier
+            (identifier)))
+        operation: (operation
+          opcode: (path
+            (identifier))
+          (immediates
+            (type_identifier
+              (identifier))
+            (keyed_immediate
+              key: (identifier)
+              value: (identifier)))
+          arguments: (operands)
+          (holds
+            (identifier)
+            (piece
+              offset: (integer)
+              size: (integer)))))
+      (instruction
+        results: (result
+          name: (identifier)
+          type: (type_identifier
+            (identifier)))
+        operation: (operation
+          opcode: (path
+            (identifier))
+          (immediates
+            (asm_block
+              text: (string
+                (string_content))
+              (asm_operand
+                name: (identifier)
+                constraint: (constraint
+                  (identifier)
+                  (integer))
+                type: (type_identifier
+                  (identifier)))
+              (asm_operand
+                name: (identifier)
+                constraint: (constraint
+                  (identifier)
+                  (integer)
+                  (identifier))
+                type: (type_identifier
+                  (identifier)))
+              selection: (string
+                (string_content))))
+          arguments: (operands
+            (identifier))))
+      (instruction
+        results: (result
+          name: (identifier)
+          type: (type_identifier
+            (identifier)))
+        operation: (operation
+          opcode: (path
+            (identifier)
+            (identifier))
+          (immediates
+            (op_spec
+              set: (string
+                (string_content))
+              op: (string
+                (string_content))
+              (type_identifier
+                (identifier))))
+          arguments: (operands
+            (identifier))))
+      (instruction
+        operation: (operation
+          opcode: (path
+            (identifier))
+          arguments: (operands))))))

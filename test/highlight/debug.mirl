@@ -1,0 +1,54 @@
+debug {
+# <- keyword.directive
+    directory = "/work";
+#   ^ keyword
+    #           ^ string
+    file f0 = "a.mach";
+#   ^ keyword
+    #    ^ constant
+    loc l0 = f0:3:1;
+#   ^ keyword
+    #   ^ constant
+    #        ^ constant
+    #           ^ number
+    site s0 = "inner" at l0;
+#   ^ keyword
+    #    ^ constant
+    #                 ^ keyword.modifier
+    type t0 = "i32" "i32" base(signed, 32);
+#   ^ keyword
+    #    ^ constant
+    #                     ^ keyword
+    #                          ^ constant.builtin
+    type t1 = "point.Point" "point.Point" structure(T0) {"x": t0 field 0};
+    #                                     ^ keyword
+    #                                               ^ type
+    #                                                            ^ keyword
+    var v0 = "x": t0 at l0 parameter 0;
+#   ^ keyword.storage
+    #   ^ constant
+    #                      ^ keyword
+}
+
+fun f(x: i32) i32 {
+    bind v0 = x;
+    val a: i32 = add(x, 1) at l0 in s0;
+    #                      ^ keyword.modifier
+    #                         ^ constant
+    #                            ^ keyword.modifier
+    #                               ^ constant
+    val s: ptr = alloca[i32, pointer: ptr]() holds [v0][32, 32];
+    #            ^ function.builtin
+    #                        ^ property
+    #                                        ^ keyword.modifier
+    #                                               ^ constant
+    val d: i64 = asm["nop" {dst: out reg(0) i64, src: in mem i64} reads under "rv64i"](x);
+    #            ^ function.builtin
+    #                ^ string.special
+    #                       ^ variable.parameter
+    #                            ^ keyword.modifier
+    #                                ^ keyword.modifier
+    #                                                             ^ keyword.modifier
+    #                                                                   ^ keyword.modifier
+    ret(a);
+}

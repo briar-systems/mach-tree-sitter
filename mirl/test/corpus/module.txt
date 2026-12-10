@@ -1,0 +1,171 @@
+================================================================================
+module: version, target and language
+================================================================================
+
+mirl "0.14.0";
+target { arch: "riscv64", sys: "linux", env: "gnu", abi: "lp64d", isa: "rv64gc" };
+language { name: "mach", code: 0x804d };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (version_statement
+    version: (string
+      (string_content)))
+  (target_statement
+    (field_list
+      (field
+        key: (identifier)
+        value: (string
+          (string_content)))
+      (field
+        key: (identifier)
+        value: (string
+          (string_content)))
+      (field
+        key: (identifier)
+        value: (string
+          (string_content)))
+      (field
+        key: (identifier)
+        value: (string
+          (string_content)))
+      (field
+        key: (identifier)
+        value: (string
+          (string_content)))))
+  (language_statement
+    (field_list
+      (field
+        key: (identifier)
+        value: (string
+          (string_content)))
+      (field
+        key: (identifier)
+        value: (integer)))))
+
+================================================================================
+module: structure, union and their options
+================================================================================
+
+rec Weight { id: i32; w: i64 at 8; }
+uni Either packed align 8 { a: i32; b: f32; }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (record_declaration
+    name: (identifier)
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier
+        (identifier)))
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier
+        (identifier))
+      offset: (integer)))
+  (union_declaration
+    name: (identifier)
+    align: (integer)
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier
+        (identifier)))
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier
+        (identifier)))))
+
+================================================================================
+module: globals of every literal form
+================================================================================
+
+val weights: [3]Weight = {{1, 10}, {2, 20}};
+pub var strided: [3, stride 4]i16 = {1, 2, -3};
+pub var lanes: vec[2, i32] = {1, -2};
+pub var record: T4 = {1, ?counter + 4};
+var "has space\"": ^i32 = zero;
+ext var sampled: handle[spirv.sampled_image, handle[spirv.image, f32, 1, 0]];
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (global_declaration
+    name: (path
+      (identifier))
+    type: (array_type
+      count: (integer)
+      element: (type_identifier
+        (identifier)))
+    value: (aggregate_literal
+      (aggregate_literal
+        (integer)
+        (integer))
+      (aggregate_literal
+        (integer)
+        (integer))))
+  (global_declaration
+    name: (path
+      (identifier))
+    type: (array_type
+      count: (integer)
+      stride: (integer)
+      element: (type_identifier
+        (identifier)))
+    value: (aggregate_literal
+      (integer)
+      (integer)
+      (negative_literal
+        (integer))))
+  (global_declaration
+    name: (path
+      (identifier))
+    type: (generic_type
+      name: (type_identifier
+        (identifier))
+      (integer)
+      (type_identifier
+        (identifier)))
+    value: (aggregate_literal
+      (integer)
+      (negative_literal
+        (integer))))
+  (global_declaration
+    name: (path
+      (identifier))
+    type: (type_identifier
+      (identifier))
+    value: (aggregate_literal
+      (integer)
+      (address_literal
+        symbol: (path
+          (identifier))
+        offset: (integer))))
+  (global_declaration
+    name: (string
+      (string_content)
+      (escape_sequence))
+    type: (secret_type
+      (type_identifier
+        (identifier)))
+    value: (zero_literal))
+  (global_declaration
+    name: (path
+      (identifier))
+    type: (generic_type
+      name: (type_identifier
+        (identifier))
+      (path
+        (identifier)
+        (identifier))
+      (generic_type
+        name: (type_identifier
+          (identifier))
+        (path
+          (identifier)
+          (identifier))
+        (type_identifier
+          (identifier))
+        (integer)
+        (integer)))))
