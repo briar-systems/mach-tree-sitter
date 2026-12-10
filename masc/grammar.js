@@ -27,8 +27,9 @@ export default grammar({
     // `comment` covers every set's comments: `#` on x86 and risc-v, `//` on
     // aarch64, `/* */` on the machine sets, `;` on spir-v and `;;` and `(; ;)`
     // on webassembly. the scanner tells a `#` comment from aarch64's immediate
-    // and a `;` comment from the machine sets' separator by position
-    externals: ($) => [$.comment, $._hash, $._separator, $._error_sentinel],
+    // and a `;` comment from the machine sets' separator by position, and
+    // reads a string's text itself, so no comment opens inside a string
+    externals: ($) => [$.comment, $._hash, $._separator, $._string_content, $._error_sentinel],
 
     extras: ($) => [/[ \t\r\f]/, $.comment],
 
@@ -142,7 +143,7 @@ export default grammar({
             ),
 
         string: ($) =>
-            seq('"', repeat(choice(token.immediate(prec(1, /[^"\\\n]+/)), $.escape_sequence)), token.immediate('"')),
+            seq('"', repeat(choice($._string_content, $.escape_sequence)), token.immediate('"')),
 
         escape_sequence: (_) => token.immediate(/\\(x[0-9A-Fa-f]+|[0-7]{1,3}|[0-9A-Fa-f]{2}|.)/),
 

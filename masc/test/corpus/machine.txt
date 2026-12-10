@@ -442,3 +442,44 @@ expressions, characters and strings
       (operand
         (integer)
         (integer)))))
+
+================================================================================
+comment markers inside strings
+================================================================================
+
+    .asciz "# x"
+    .ascii "//x", "a;b", "/* y"
+    OpString "; x"
+(data (i32.const 0) "\00#\00;;x(;")
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (string))))
+  (directive
+    (identifier)
+    (operands
+      (operand
+        (string))
+      (operand
+        (string))
+      (operand
+        (string))))
+  (instruction
+    (identifier)
+    (operands
+      (operand
+        (string))))
+  (module
+    (list
+      (identifier)
+      (list
+        (identifier)
+        (integer))
+      (string
+        (escape_sequence)
+        (escape_sequence)))))

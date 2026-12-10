@@ -12,7 +12,7 @@
 #define SYMBOL_COUNT 87
 #define ALIAS_COUNT 0
 #define TOKEN_COUNT 59
-#define EXTERNAL_TOKEN_COUNT 4
+#define EXTERNAL_TOKEN_COUNT 5
 #define FIELD_COUNT 4
 #define MAX_ALIAS_SEQUENCE_LENGTH 6
 #define MAX_RESERVED_WORD_SET_SIZE 0
@@ -70,13 +70,13 @@ enum ts_symbol_identifiers {
   sym_integer = 48,
   sym_float = 49,
   anon_sym_DQUOTE = 50,
-  aux_sym_string_token1 = 51,
-  anon_sym_DQUOTE2 = 52,
-  sym_escape_sequence = 53,
-  sym_character = 54,
-  sym_comment = 55,
-  sym__hash = 56,
-  sym__separator = 57,
+  anon_sym_DQUOTE2 = 51,
+  sym_escape_sequence = 52,
+  sym_character = 53,
+  sym_comment = 54,
+  sym__hash = 55,
+  sym__separator = 56,
+  sym__string_content = 57,
   sym__error_sentinel = 58,
   sym_source_file = 59,
   sym__line = 60,
@@ -160,13 +160,13 @@ static const char * const ts_symbol_names[] = {
   [sym_integer] = "integer",
   [sym_float] = "float",
   [anon_sym_DQUOTE] = "\"",
-  [aux_sym_string_token1] = "string_token1",
   [anon_sym_DQUOTE2] = "\"",
   [sym_escape_sequence] = "escape_sequence",
   [sym_character] = "character",
   [sym_comment] = "comment",
   [sym__hash] = "#",
   [sym__separator] = "_separator",
+  [sym__string_content] = "_string_content",
   [sym__error_sentinel] = "_error_sentinel",
   [sym_source_file] = "source_file",
   [sym__line] = "_line",
@@ -250,13 +250,13 @@ static const TSSymbol ts_symbol_map[] = {
   [sym_integer] = sym_integer,
   [sym_float] = sym_float,
   [anon_sym_DQUOTE] = anon_sym_DQUOTE,
-  [aux_sym_string_token1] = aux_sym_string_token1,
   [anon_sym_DQUOTE2] = anon_sym_DQUOTE,
   [sym_escape_sequence] = sym_escape_sequence,
   [sym_character] = sym_character,
   [sym_comment] = sym_comment,
   [sym__hash] = sym__hash,
   [sym__separator] = sym__separator,
+  [sym__string_content] = sym__string_content,
   [sym__error_sentinel] = sym__error_sentinel,
   [sym_source_file] = sym_source_file,
   [sym__line] = sym__line,
@@ -493,10 +493,6 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .visible = true,
     .named = false,
   },
-  [aux_sym_string_token1] = {
-    .visible = false,
-    .named = false,
-  },
   [anon_sym_DQUOTE2] = {
     .visible = true,
     .named = false,
@@ -518,6 +514,10 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .named = false,
   },
   [sym__separator] = {
+    .visible = false,
+    .named = true,
+  },
+  [sym__string_content] = {
     .visible = false,
     .named = true,
   },
@@ -829,7 +829,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       ADVANCE_MAP(
         '\n', 29,
         '!', 40,
-        '"', 87,
+        '"', 86,
         '%', 45,
         '&', 49,
         '\'', 6,
@@ -891,10 +891,8 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(70);
       END_STATE();
     case 2:
-      if (lookahead == '"') ADVANCE(87);
+      if (lookahead == '"') ADVANCE(86);
       if (lookahead == '\\') ADVANCE(9);
-      if (lookahead != 0 &&
-          lookahead != '\n') ADVANCE(86);
       END_STATE();
     case 3:
       ADVANCE_MAP(
@@ -933,7 +931,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '\\') ADVANCE(13);
       if (lookahead != 0 &&
           lookahead != '\n' &&
-          lookahead != '\'') ADVANCE(94);
+          lookahead != '\'') ADVANCE(93);
       END_STATE();
     case 7:
       if (lookahead == '_') ADVANCE(82);
@@ -945,14 +943,14 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'o') ADVANCE(17);
       END_STATE();
     case 9:
-      if (lookahead == 'x') ADVANCE(91);
-      if (('0' <= lookahead && lookahead <= '7')) ADVANCE(90);
+      if (lookahead == 'x') ADVANCE(90);
+      if (('0' <= lookahead && lookahead <= '7')) ADVANCE(89);
       if (lookahead == '8' ||
           lookahead == '9' ||
           ('A' <= lookahead && lookahead <= 'F') ||
-          ('a' <= lookahead && lookahead <= 'f')) ADVANCE(92);
+          ('a' <= lookahead && lookahead <= 'f')) ADVANCE(91);
       if (lookahead != 0 &&
-          lookahead != '\n') ADVANCE(88);
+          lookahead != '\n') ADVANCE(87);
       END_STATE();
     case 10:
       if (lookahead == '+' ||
@@ -972,9 +970,9 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == '_') ADVANCE(79);
       END_STATE();
     case 13:
-      if (('0' <= lookahead && lookahead <= '7')) ADVANCE(96);
+      if (('0' <= lookahead && lookahead <= '7')) ADVANCE(95);
       if (lookahead != 0 &&
-          lookahead != '\n') ADVANCE(94);
+          lookahead != '\n') ADVANCE(93);
       END_STATE();
     case 14:
       if (('0' <= lookahead && lookahead <= '7') ||
@@ -1515,58 +1513,51 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       ACCEPT_TOKEN(anon_sym_DQUOTE);
       END_STATE();
     case 86:
-      ACCEPT_TOKEN(aux_sym_string_token1);
-      if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '"' &&
-          lookahead != '\\') ADVANCE(86);
+      ACCEPT_TOKEN(anon_sym_DQUOTE2);
       END_STATE();
     case 87:
-      ACCEPT_TOKEN(anon_sym_DQUOTE2);
+      ACCEPT_TOKEN(sym_escape_sequence);
       END_STATE();
     case 88:
       ACCEPT_TOKEN(sym_escape_sequence);
+      if (('0' <= lookahead && lookahead <= '7')) ADVANCE(87);
       END_STATE();
     case 89:
       ACCEPT_TOKEN(sym_escape_sequence);
       if (('0' <= lookahead && lookahead <= '7')) ADVANCE(88);
-      END_STATE();
-    case 90:
-      ACCEPT_TOKEN(sym_escape_sequence);
-      if (('0' <= lookahead && lookahead <= '7')) ADVANCE(89);
       if (lookahead == '8' ||
           lookahead == '9' ||
           ('A' <= lookahead && lookahead <= 'F') ||
-          ('a' <= lookahead && lookahead <= 'f')) ADVANCE(88);
+          ('a' <= lookahead && lookahead <= 'f')) ADVANCE(87);
+      END_STATE();
+    case 90:
+      ACCEPT_TOKEN(sym_escape_sequence);
+      if (('0' <= lookahead && lookahead <= '9') ||
+          ('A' <= lookahead && lookahead <= 'F') ||
+          ('a' <= lookahead && lookahead <= 'f')) ADVANCE(90);
       END_STATE();
     case 91:
       ACCEPT_TOKEN(sym_escape_sequence);
       if (('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'F') ||
-          ('a' <= lookahead && lookahead <= 'f')) ADVANCE(91);
+          ('a' <= lookahead && lookahead <= 'f')) ADVANCE(87);
       END_STATE();
     case 92:
-      ACCEPT_TOKEN(sym_escape_sequence);
-      if (('0' <= lookahead && lookahead <= '9') ||
-          ('A' <= lookahead && lookahead <= 'F') ||
-          ('a' <= lookahead && lookahead <= 'f')) ADVANCE(88);
+      ACCEPT_TOKEN(sym_character);
       END_STATE();
     case 93:
       ACCEPT_TOKEN(sym_character);
+      if (lookahead == '\'') ADVANCE(92);
       END_STATE();
     case 94:
       ACCEPT_TOKEN(sym_character);
-      if (lookahead == '\'') ADVANCE(93);
+      if (lookahead == '\'') ADVANCE(92);
+      if (('0' <= lookahead && lookahead <= '7')) ADVANCE(93);
       END_STATE();
     case 95:
       ACCEPT_TOKEN(sym_character);
-      if (lookahead == '\'') ADVANCE(93);
+      if (lookahead == '\'') ADVANCE(92);
       if (('0' <= lookahead && lookahead <= '7')) ADVANCE(94);
-      END_STATE();
-    case 96:
-      ACCEPT_TOKEN(sym_character);
-      if (lookahead == '\'') ADVANCE(93);
-      if (('0' <= lookahead && lookahead <= '7')) ADVANCE(95);
       END_STATE();
     default:
       return false;
@@ -1743,17 +1734,17 @@ static const TSLexerMode ts_lex_modes[STATE_COUNT] = {
   [83] = {.lex_state = 0, .external_lex_state = 5},
   [84] = {.lex_state = 0, .external_lex_state = 5},
   [85] = {.lex_state = 0, .external_lex_state = 5},
-  [86] = {.lex_state = 2, .external_lex_state = 2},
+  [86] = {.lex_state = 2, .external_lex_state = 6},
   [87] = {.lex_state = 0, .external_lex_state = 5},
   [88] = {.lex_state = 0, .external_lex_state = 5},
-  [89] = {.lex_state = 2, .external_lex_state = 2},
-  [90] = {.lex_state = 2, .external_lex_state = 2},
-  [91] = {.lex_state = 2, .external_lex_state = 2},
-  [92] = {.lex_state = 2, .external_lex_state = 2},
-  [93] = {.lex_state = 2, .external_lex_state = 2},
-  [94] = {.lex_state = 2, .external_lex_state = 2},
-  [95] = {.lex_state = 2, .external_lex_state = 2},
-  [96] = {.lex_state = 2, .external_lex_state = 2},
+  [89] = {.lex_state = 2, .external_lex_state = 6},
+  [90] = {.lex_state = 2, .external_lex_state = 6},
+  [91] = {.lex_state = 2, .external_lex_state = 6},
+  [92] = {.lex_state = 2, .external_lex_state = 6},
+  [93] = {.lex_state = 2, .external_lex_state = 6},
+  [94] = {.lex_state = 2, .external_lex_state = 6},
+  [95] = {.lex_state = 2, .external_lex_state = 6},
+  [96] = {.lex_state = 2, .external_lex_state = 6},
   [97] = {.lex_state = 0, .external_lex_state = 5},
   [98] = {.lex_state = 0, .external_lex_state = 5},
   [99] = {.lex_state = 0, .external_lex_state = 5},
@@ -1840,6 +1831,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_comment] = ACTIONS(3),
     [sym__hash] = ACTIONS(1),
     [sym__separator] = ACTIONS(1),
+    [sym__string_content] = ACTIONS(1),
     [sym__error_sentinel] = ACTIONS(1),
   },
   [STATE(1)] = {
@@ -4947,12 +4939,12 @@ static const uint16_t ts_small_parse_table[] = {
   [2148] = 4,
     ACTIONS(3), 1,
       sym_comment,
-    ACTIONS(385), 1,
+    ACTIONS(382), 1,
       anon_sym_DQUOTE2,
     STATE(86), 1,
       aux_sym_string_repeat1,
-    ACTIONS(382), 2,
-      aux_sym_string_token1,
+    ACTIONS(384), 2,
+      sym__string_content,
       sym_escape_sequence,
   [2162] = 4,
     ACTIONS(3), 1,
@@ -4977,22 +4969,22 @@ static const uint16_t ts_small_parse_table[] = {
   [2190] = 4,
     ACTIONS(3), 1,
       sym_comment,
-    ACTIONS(395), 1,
+    ACTIONS(393), 1,
       anon_sym_DQUOTE2,
     STATE(90), 1,
       aux_sym_string_repeat1,
-    ACTIONS(393), 2,
-      aux_sym_string_token1,
+    ACTIONS(395), 2,
+      sym__string_content,
       sym_escape_sequence,
   [2204] = 4,
     ACTIONS(3), 1,
       sym_comment,
-    ACTIONS(399), 1,
+    ACTIONS(397), 1,
       anon_sym_DQUOTE2,
     STATE(86), 1,
       aux_sym_string_repeat1,
-    ACTIONS(397), 2,
-      aux_sym_string_token1,
+    ACTIONS(399), 2,
+      sym__string_content,
       sym_escape_sequence,
   [2218] = 4,
     ACTIONS(3), 1,
@@ -5001,28 +4993,28 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_DQUOTE2,
     STATE(86), 1,
       aux_sym_string_repeat1,
-    ACTIONS(397), 2,
-      aux_sym_string_token1,
+    ACTIONS(399), 2,
+      sym__string_content,
       sym_escape_sequence,
   [2232] = 4,
     ACTIONS(3), 1,
       sym_comment,
-    ACTIONS(405), 1,
+    ACTIONS(403), 1,
       anon_sym_DQUOTE2,
     STATE(96), 1,
       aux_sym_string_repeat1,
-    ACTIONS(403), 2,
-      aux_sym_string_token1,
+    ACTIONS(405), 2,
+      sym__string_content,
       sym_escape_sequence,
   [2246] = 4,
     ACTIONS(3), 1,
       sym_comment,
-    ACTIONS(409), 1,
+    ACTIONS(407), 1,
       anon_sym_DQUOTE2,
     STATE(94), 1,
       aux_sym_string_repeat1,
-    ACTIONS(407), 2,
-      aux_sym_string_token1,
+    ACTIONS(409), 2,
+      sym__string_content,
       sym_escape_sequence,
   [2260] = 4,
     ACTIONS(3), 1,
@@ -5031,18 +5023,18 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_DQUOTE2,
     STATE(86), 1,
       aux_sym_string_repeat1,
-    ACTIONS(397), 2,
-      aux_sym_string_token1,
+    ACTIONS(399), 2,
+      sym__string_content,
       sym_escape_sequence,
   [2274] = 4,
     ACTIONS(3), 1,
       sym_comment,
-    ACTIONS(415), 1,
+    ACTIONS(413), 1,
       anon_sym_DQUOTE2,
     STATE(91), 1,
       aux_sym_string_repeat1,
-    ACTIONS(413), 2,
-      aux_sym_string_token1,
+    ACTIONS(415), 2,
+      sym__string_content,
       sym_escape_sequence,
   [2288] = 4,
     ACTIONS(3), 1,
@@ -5051,8 +5043,8 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_DQUOTE2,
     STATE(86), 1,
       aux_sym_string_repeat1,
-    ACTIONS(397), 2,
-      aux_sym_string_token1,
+    ACTIONS(399), 2,
+      sym__string_content,
       sym_escape_sequence,
   [2302] = 2,
     ACTIONS(3), 1,
@@ -5479,23 +5471,23 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [375] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_operands, 2, 0, 0),
   [377] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym__line_repeat1, 2, 0, 0),
   [379] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym__line_repeat1, 2, 0, 0), SHIFT_REPEAT(50),
-  [382] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_string_repeat1, 2, 0, 0), SHIFT_REPEAT(86),
-  [385] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_string_repeat1, 2, 0, 0),
+  [382] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_string_repeat1, 2, 0, 0),
+  [384] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_string_repeat1, 2, 0, 0), SHIFT_REPEAT(86),
   [387] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym__line, 2, 0, 0),
   [389] = {.entry = {.count = 1, .reusable = true}}, SHIFT(50),
   [391] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym__line, 1, 0, 0),
-  [393] = {.entry = {.count = 1, .reusable = true}}, SHIFT(90),
-  [395] = {.entry = {.count = 1, .reusable = true}}, SHIFT(109),
-  [397] = {.entry = {.count = 1, .reusable = true}}, SHIFT(86),
-  [399] = {.entry = {.count = 1, .reusable = true}}, SHIFT(112),
+  [393] = {.entry = {.count = 1, .reusable = true}}, SHIFT(109),
+  [395] = {.entry = {.count = 1, .reusable = true}}, SHIFT(90),
+  [397] = {.entry = {.count = 1, .reusable = true}}, SHIFT(112),
+  [399] = {.entry = {.count = 1, .reusable = true}}, SHIFT(86),
   [401] = {.entry = {.count = 1, .reusable = true}}, SHIFT(42),
-  [403] = {.entry = {.count = 1, .reusable = true}}, SHIFT(96),
-  [405] = {.entry = {.count = 1, .reusable = true}}, SHIFT(68),
-  [407] = {.entry = {.count = 1, .reusable = true}}, SHIFT(94),
-  [409] = {.entry = {.count = 1, .reusable = true}}, SHIFT(32),
+  [403] = {.entry = {.count = 1, .reusable = true}}, SHIFT(68),
+  [405] = {.entry = {.count = 1, .reusable = true}}, SHIFT(96),
+  [407] = {.entry = {.count = 1, .reusable = true}}, SHIFT(32),
+  [409] = {.entry = {.count = 1, .reusable = true}}, SHIFT(94),
   [411] = {.entry = {.count = 1, .reusable = true}}, SHIFT(35),
-  [413] = {.entry = {.count = 1, .reusable = true}}, SHIFT(91),
-  [415] = {.entry = {.count = 1, .reusable = true}}, SHIFT(41),
+  [413] = {.entry = {.count = 1, .reusable = true}}, SHIFT(41),
+  [415] = {.entry = {.count = 1, .reusable = true}}, SHIFT(91),
   [417] = {.entry = {.count = 1, .reusable = true}}, SHIFT(67),
   [419] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_instruction, 2, 0, 2),
   [421] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym__statement, 2, 0, 0),
@@ -5522,21 +5514,24 @@ enum ts_external_scanner_symbol_identifiers {
   ts_external_token_comment = 0,
   ts_external_token__hash = 1,
   ts_external_token__separator = 2,
-  ts_external_token__error_sentinel = 3,
+  ts_external_token__string_content = 3,
+  ts_external_token__error_sentinel = 4,
 };
 
 static const TSSymbol ts_external_scanner_symbol_map[EXTERNAL_TOKEN_COUNT] = {
   [ts_external_token_comment] = sym_comment,
   [ts_external_token__hash] = sym__hash,
   [ts_external_token__separator] = sym__separator,
+  [ts_external_token__string_content] = sym__string_content,
   [ts_external_token__error_sentinel] = sym__error_sentinel,
 };
 
-static const bool ts_external_scanner_states[6][EXTERNAL_TOKEN_COUNT] = {
+static const bool ts_external_scanner_states[7][EXTERNAL_TOKEN_COUNT] = {
   [1] = {
     [ts_external_token_comment] = true,
     [ts_external_token__hash] = true,
     [ts_external_token__separator] = true,
+    [ts_external_token__string_content] = true,
     [ts_external_token__error_sentinel] = true,
   },
   [2] = {
@@ -5554,6 +5549,10 @@ static const bool ts_external_scanner_states[6][EXTERNAL_TOKEN_COUNT] = {
   [5] = {
     [ts_external_token_comment] = true,
     [ts_external_token__separator] = true,
+  },
+  [6] = {
+    [ts_external_token_comment] = true,
+    [ts_external_token__string_content] = true,
   },
 };
 

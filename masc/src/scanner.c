@@ -8,6 +8,7 @@ enum TokenType {
     COMMENT,
     HASH,
     SEPARATOR,
+    STRING_CONTENT,
     ERROR_SENTINEL,
 };
 
@@ -80,6 +81,19 @@ static bool wasm_block(TSLexer *lexer) {
 bool tree_sitter_masc_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
     (void)payload;
     bool recovering = valid_symbols[ERROR_SENTINEL];
+    // a string's text runs to its quote, an escape or the line's end, and
+    // holds no comment
+    if (valid_symbols[STRING_CONTENT] && !recovering) {
+        bool any = false;
+        while (lexer->lookahead != '"' && lexer->lookahead != '\\' && !is_line_end(lexer)) {
+            lexer->advance(lexer, false);
+            any = true;
+        }
+        if (!any) return false;
+        lexer->mark_end(lexer);
+        lexer->result_symbol = STRING_CONTENT;
+        return true;
+    }
     while (is_blank(lexer->lookahead)) lexer->advance(lexer, true);
 
     switch (lexer->lookahead) {
