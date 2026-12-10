@@ -100,6 +100,10 @@
 (secret_type
   marker: "^" @type.qualifier)
 
+; a handle's kind, as the target names it: handle[spirv.image, ...]
+(generic_type
+  (path) @type)
+
 (variadic_parameter) @punctuation.special
 
 ; Module statement fields
@@ -147,6 +151,9 @@
 
 (step
   (identifier) @variable)
+
+(binding
+  value: (identifier) @variable)
 
 (keyed_immediate
   key: (identifier) @property)
