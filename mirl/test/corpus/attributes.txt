@@ -168,3 +168,122 @@ pub fun probe(p: ptr) i64 {
             (identifier))
           arguments: (operands
             (identifier)))))))
+
+================================================================================
+mirl 0.15: its test/ct/case/select.mirl, decorators on lines of their own
+================================================================================
+
+# batch 8
+# a choice by a secret condition through select, never a branch
+#[constant_time(soft)]
+#[secret_parameters(0)]
+#[secret_result]
+pub fun probe(x: ^i64) i64 {
+    val low: ^i64 = and(x, 255);
+    val zero_1: ^i1 = eq(low, 0);
+    val a: ^i64 = xor(x, -6148914691236517206);
+    val b: ^i64 = add(x, 7);
+    val r: ^i64 = select(zero_1, a, b);
+    ret(r);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (function_declaration
+    (decorator
+      (path
+        (identifier))
+      (decorator_arguments
+        (path
+          (identifier))))
+    (decorator
+      (path
+        (identifier))
+      (decorator_arguments
+        (integer)))
+    (decorator
+      (path
+        (identifier)))
+    (path
+      (identifier))
+    (parameter_list
+      (parameter
+        (identifier)
+        (secret_type
+          (type_identifier
+            (identifier)))))
+    (parameter_type
+      (type_identifier
+        (identifier)))
+    (body
+      (instruction
+        (result
+          (identifier)
+          (secret_type
+            (type_identifier
+              (identifier))))
+        (operation
+          (path
+            (identifier))
+          (operands
+            (identifier)
+            (integer))))
+      (instruction
+        (result
+          (identifier)
+          (secret_type
+            (type_identifier
+              (identifier))))
+        (operation
+          (path
+            (identifier))
+          (operands
+            (identifier)
+            (integer))))
+      (instruction
+        (result
+          (identifier)
+          (secret_type
+            (type_identifier
+              (identifier))))
+        (operation
+          (path
+            (identifier))
+          (operands
+            (identifier)
+            (negative_literal
+              (integer)))))
+      (instruction
+        (result
+          (identifier)
+          (secret_type
+            (type_identifier
+              (identifier))))
+        (operation
+          (path
+            (identifier))
+          (operands
+            (identifier)
+            (integer))))
+      (instruction
+        (result
+          (identifier)
+          (secret_type
+            (type_identifier
+              (identifier))))
+        (operation
+          (path
+            (identifier))
+          (operands
+            (identifier)
+            (identifier)
+            (identifier))))
+      (instruction
+        (operation
+          (path
+            (identifier))
+          (operands
+            (identifier)))))))
